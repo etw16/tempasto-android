@@ -691,3 +691,43 @@
 #aa9636	`Enfría ${g(c.P.R.water)} g de agua antes de las ${tm(wc)}.`
 #b5f951	'Sigue siendo tu turno. Toca para abrir el modo horneado.'
 #ffefc9	`<span class="kr-l">Empieza en</span><b class="kr-n kr-v" id="krCd" style="--n:5"></b><span class="kr-u">a las ${tm(d)}</span>`
+#f2ddfc	'De esto dependen los pasos del modo horneado.'
+#942325	'De esto dependen la temperatura, el tiempo de horneado y el precalentado.'
+#0ee9c8	`<p class="set-hint">${GEAR}<span>Puedes cambiarlo luego en Más → Ajustes</span></p>`
+#516ab7	`<p class="set-hint">${GEAR}<span>Prefermento, harina y temperaturas están en Más → Ajustes.</span></p>`
+#5f5fdb	`<div class="go-r"><span>Amasar</span><div class="chips">${[['m','Amasadora'],['h','A mano']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${km===k}">${l}</button>`).join('')}</div></div><div class="go-r"><span>Horno</span><div class="chips go-ovs">${Object.keys(OVENS).map(k=>`<button class="chip" data-ov="${k}" aria-pressed="${ov===k}">${{gas:'Horno de gas',holz:'Horno de leña',elek:'Horno eléctrico',home:'Horno + piedra',blech:'Horno + bandeja'}[k]}</button>`).join('')}</div></div>`
+#92fe20	`<li class="go-ch"><b>Amasar</b><div class="chips">${[['m','Amasadora'],['h','A mano']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${km===k}">${l}</button>`).join('')}</div></li>`
+#e57495	`<li class="go-ch"><b>Horno</b><div class="chips go-ovs">${Object.keys(OVENS).map(k=>`<button class="chip" data-ov="${k}" aria-pressed="${ov===k}">${{gas:'Horno de gas',holz:'Horno de leña',elek:'Horno eléctrico',home:'Horno + piedra',blech:'Horno + bandeja'}[k]}</button>`).join('')}</div></li>`
+#d57331	`<span class="spin" aria-hidden="true"></span>Creando la carta …`
+#b762fa	`<span>Faltan menos de ${S.h} h para ${dn}.</span><button data-alt-h="${alt}">Cambiar a ${alt} h</button>`
+#9faed8	`${wt}Luego: ${A[0].t}.`
+#a74441	`${x.s.id==='bake'||!x.s.wait||/^La masa reposa/.test(x.s.wait)?'':x.s.wait+'. '}Luego: ${A[0].t}.`
+#80f3a0	`Calentando: ${ovenP().ut} a ${ovenP().t}. Luego: hornear.`
+#25b1a1	`Pon ${g(wCold(c.P.R))} g de agua en la nevera. A las ${tm(new Date(st))} empiezas con la masa.`
+#8ed0d2	`Enfría ${g(wCold(c.P.R))} g de agua antes de las ${tm(wc)}.`
+'kalten'	'fría'
+'lauwarmen'	'tibia'
+#264d3b	`<div class="alert"><span>Indica cuánta levadura lleva la masa.</span></div>`
+'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'Puedes cambiar el prefermento cuando no haya un plan en marcha.'
+#7c92d8	'Tú dices cuándo hay pizza.'
+#c90904	' cdta.'
+'Plan läuft'	'Plan en marcha'
+#49a763	`Te toca: ${t}`
+#b030a2	`Siguiente paso: ${t} · ${tm(d)}`
+#331107	`Disuelve la levadura en el agua ${t}. Si tu báscula solo pesa gramos enteros: disuelve ${tk.G} g de levadura en <b>${tk.D} g</b> de agua, usa <b>${tk.w} g</b> y tira el resto.${tk.rest?` Añade además <b>${tk.rest} g</b> de agua.`:''}`
+#66ac94	` Añade además <b>${tk.rest} g</b> de agua.`
+#922c7b	`Enfría ${g(wCold(c.P.R))} g de agua antes de ${at(wc)}.`
+'Kühlstellen'	'A la nevera'
+#60dd33	`De ello, prefermento (${R.pf.k==='biga'?'biga':'poolish'}), el día antes`
+#2d0ae8	`Agua, ${R.pf.w} ${g(R.pf.W)} g`
+'Zeitplan'	'Horario'
+#0cc646	'La masa fermenta en una sola pieza, antes de dividirla en bollos.'
+#7c3a83	`Siguiente paso: ${t} · ${tm(d)}`
+#f9073c	`Paso ${i+1} de ${n}`
+#fe8678	`${dw}, ${hrTxt} · ${S.n} ${S.n===1?'bollo':'bollos'} · ${S.h} h`
+#27f022	`Se guardará: ${DAYL[b.getDay()]} ${tm(b)} · ${S.n} ${S.n===1?'bollo':'bollos'} · ${S.h} h · pizzas y receta.`
+#667db9	`Con la báscula, divide en <b>${p.n} ${p.n===1?'pieza':'piezas'} de ${p.w} g</b>.`
+#3e9d3d	`Vista previa para ${S.n} ${S.n===1?'pizza':'pizzas'} con ${S.h} h de fermentación. «Preparar la masa» abre el modo horneado.`
+#821891	`<div class="tpl-r"><button class="tpl-go" data-tpl="${i}"><b>${escH(t.name)}</b><span>${DAYL[t.wd]} ${String(t.hh).padStart(2,'0')}:${String(t.mm).padStart(2,'0')} · ${t.n} ${t.n===1?'pizza':'pizzas'} · ${t.h} h</span><small>${nx?'próxima fecha: '+at(nx):'ninguna fecha posible en 2 semanas'}</small></button><button class="tpl-x" data-tdel="${i}" aria-label="Borrar la plantilla">✕</button></div>`
+#eda1c3	`en ${m} min`
+#a195e4	`en ${Math.round(m/60)} h`

@@ -1,6 +1,7 @@
 # Code-Patches Französisch
 import en_code
 _N={
+"const qName":"const qName=(q,n)=>/\\d/.test(q)?q+(/^[aeiouyhâéèêî]/i.test(n)?' d’':' de ')+n.toLowerCase():q+' '+n.toLowerCase();",
 "const HAND":"const HAND=t=>kmNow()==='h'?String(t).replace(/se détache bien de la cuve du pétrin/g,'colle à peine aux mains').replace(/de la cuve du pétrin/g,'du saladier').replace(/la cuve du pétrin/g,'le saladier').replace(/cuve du pétrin/g,'saladier').replace(/en vitesse 1/g,'à la cuillère').replace(/Vitesse 1/g,'À la main').replace(/\\(3–4 min\\)/g,'(8–10 min)'):t;",
 "const POST":"const POST=/Roquette|Prosciutto|Burrata|Mortadelle|Pistaches|Miel|Fraises|Sucre glace|Nutella|Noisettes|truffe/;",
 "const AISLE":"const AISLE=n=>/levure$|^Levure fraîche|Fior di Latte|Burrata|Ricotta|Gorgonzola|Provola|Parmigiano|Pecorino|Salami|Salame|Salsiccia|Nduja|Prosciutto|Mortadella/.test(n)&&!/Levure sèche/.test(n)?'cold':/Basilic|Champignons|Roquette|Tomates cerises|Courgettes|Poivron|Aubergine|Brocoli|Oignon|Pommes de terre|Ail|Persil|Romarin|Citron|Fraises|Friarielli/.test(n)?'fresh':'dry';",

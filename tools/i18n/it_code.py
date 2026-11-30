@@ -2,6 +2,7 @@
 import en_code
 _O={a:n for a,b,n in en_code.P}
 _N={
+"const qName":"const qName=(q,n)=>/\\d/.test(q)?q+' di '+n.toLowerCase():q+' '+n.toLowerCase();",
 "const HAND":"const HAND=t=>kmNow()==='h'?String(t).replace(/si stacca bene dalla ciotola dell’impastatrice/g,'si attacca appena alle mani').replace(/ciotola dell’impastatrice/g,'ciotola').replace(/a velocità 1/g,'con un cucchiaio').replace(/Velocità 1/g,'A mano').replace(/\\(3–4 min\\)/g,'(8–10 min)'):t;",
 "const POST":"const POST=/Rucola|Prosciutto|Burrata|Mortadella|Pistacchi|Miele|Fragole|Zucchero a velo|Nutella|Nocciole|tartufo/;",
 "const AISLE":"const AISLE=n=>/lievito$|^Lievito fresco|Fior di Latte|Burrata|Ricotta|Gorgonzola|Provola|Parmigiano|Pecorino|Salami|Salame|Salsiccia|Nduja|Prosciutto|Mortadella/.test(n)&&!/Lievito secco/.test(n)?'cold':/Basilico|Funghi|Rucola|Pomodorini|Zucchine|Peperone|Melanzana|Broccoli|Cipolla|Patate|Aglio|Prezzemolo|Rosmarino|Limone|Fragole|Friarielli/.test(n)?'fresh':'dry';",

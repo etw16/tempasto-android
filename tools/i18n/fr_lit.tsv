@@ -349,7 +349,7 @@
 #f68624	'Pâtons au frigo'
 #416aab	'Pâtons hors du frigo'
 #b99a69	'Diviser la pâte'
-#65ef47	`Ensuite ${r.wait.ph} ${r.wait.txt}.`
+#65ef47	`Ensuite ${r.wait.ph.toLowerCase()} ${r.wait.txt}.`
 #90a844	'Fichier calendrier enregistré – ouvre-le pour l’ajouter'
 #4ce29b	'Ce n’est pas une sauvegarde Tempasto'
 #bdbbfb	'comme l’appareil'
@@ -689,3 +689,43 @@
 #aa9636	`Mets ${g(c.P.R.water)} g d’eau au frigo avant ${tm(wc)}.`
 #b5f951	'C’est toujours à toi. Touche pour ouvrir le mode cuisson.'
 #ffefc9	`<span class="kr-l">Début dans</span><b class="kr-n kr-v" id="krCd" style="--n:5"></b><span class="kr-u">à ${tm(d)}</span>`
+#f2ddfc	'Les gestes du mode cuisson en dépendent.'
+#942325	'Température, temps de cuisson et préchauffage en dépendent.'
+#0ee9c8	`<p class="set-hint">${GEAR}<span>Modifiable plus tard dans Plus → Réglages</span></p>`
+#516ab7	`<p class="set-hint">${GEAR}<span>Préferment, farine et températures se trouvent dans Plus → Réglages.</span></p>`
+#5f5fdb	`<div class="go-r"><span>Pétrir</span><div class="chips">${[['m','Pétrin'],['h','À la main']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${km===k}">${l}</button>`).join('')}</div></div><div class="go-r"><span>Four</span><div class="chips go-ovs">${Object.keys(OVENS).map(k=>`<button class="chip" data-ov="${k}" aria-pressed="${ov===k}">${{gas:'Four au gaz',holz:'Four à bois',elek:'Four électrique',home:'Four + pierre',blech:'Four + plaque'}[k]}</button>`).join('')}</div></div>`
+#92fe20	`<li class="go-ch"><b>Pétrir</b><div class="chips">${[['m','Pétrin'],['h','À la main']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${km===k}">${l}</button>`).join('')}</div></li>`
+#e57495	`<li class="go-ch"><b>Four</b><div class="chips go-ovs">${Object.keys(OVENS).map(k=>`<button class="chip" data-ov="${k}" aria-pressed="${ov===k}">${{gas:'Four au gaz',holz:'Four à bois',elek:'Four électrique',home:'Four + pierre',blech:'Four + plaque'}[k]}</button>`).join('')}</div></li>`
+#d57331	`<span class="spin" aria-hidden="true"></span>Création du menu …`
+#b762fa	`<span>Moins de ${S.h} h d’ici ${dn}.</span><button data-alt-h="${alt}">Passer à ${alt} h</button>`
+#9faed8	`${wt}Ensuite : ${A[0].t}.`
+#a74441	`${x.s.id==='bake'||!x.s.wait||/^La pâte repose/.test(x.s.wait)?'':x.s.wait+'. '}Ensuite : ${A[0].t}.`
+#80f3a0	`${ovenP().ut} à ${ovenP().t}. Ensuite : enfourner.`
+#25b1a1	`Mets ${g(wCold(c.P.R))} g d’eau au frigo. Tu lanceras la pâte à ${tm(new Date(st))}.`
+#8ed0d2	`Mets ${g(wCold(c.P.R))} g d’eau au frigo avant ${tm(wc)}.`
+'kalten'	'froide'
+'lauwarmen'	'tiède'
+#264d3b	`<div class="alert"><span>Indique la quantité de levure dans la pâte.</span></div>`
+'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'Tu pourras changer le préferment quand aucun plan n’est en cours.'
+#7c92d8	'Tu dis quand on mange.'
+#c90904	' c. à café'
+'Plan läuft'	'Plan en cours'
+#49a763	`À toi : ${t}`
+#b030a2	`Prochaine étape : ${t} · ${tm(d)}`
+#331107	`Dissous la levure dans l’eau ${t}. Si ta balance ne pèse que des grammes entiers : dissous ${tk.G} g de levure dans <b>${tk.D} g</b> d’eau, prends-en <b>${tk.w} g</b> et jette le reste.${tk.rest?` Ajoute encore <b>${tk.rest} g</b> d’eau.`:''}`
+#66ac94	` Ajoute encore <b>${tk.rest} g</b> d’eau.`
+#922c7b	`Mets ${g(wCold(c.P.R))} g d’eau au frigo avant ${at(wc)}.`
+'Kühlstellen'	'Mise au frais'
+#60dd33	`Dont préferment (${R.pf.k==='biga'?'biga':'poolish'}), la veille`
+#2d0ae8	`Eau, ${R.pf.w} ${g(R.pf.W)} g`
+'Zeitplan'	'Planning'
+#0cc646	'La pâte lève en un seul morceau, avant d’être divisée en pâtons.'
+#7c3a83	`Prochaine étape : ${t} · ${tm(d)}`
+#f9073c	`Étape ${i+1} sur ${n}`
+#fe8678	`${dw}, ${hrTxt} · ${S.n} ${S.n===1?'pâton':'pâtons'} · ${S.h} h`
+#27f022	`Sera enregistré : ${DAYL[b.getDay()]} ${tm(b)} · ${S.n} ${S.n===1?'pâton':'pâtons'} · ${S.h} h · pizzas et recette.`
+#667db9	`Avec la balance, divise en <b>${p.n} ${p.n===1?'morceau':'morceaux'} de ${p.w} g</b>.`
+#3e9d3d	`Aperçu pour ${S.n} ${S.n===1?'pizza':'pizzas'} avec ${S.h} h de fermentation. « Lancer la pâte » ouvre le mode cuisson.`
+#821891	`<div class="tpl-r"><button class="tpl-go" data-tpl="${i}"><b>${escH(t.name)}</b><span>${DAYL[t.wd]} ${String(t.hh).padStart(2,'0')}:${String(t.mm).padStart(2,'0')} · ${t.n} ${t.n===1?'pizza':'pizzas'} · ${t.h} h</span><small>${nx?'prochaine date : '+at(nx):'aucune date possible dans les 2 semaines'}</small></button><button class="tpl-x" data-tdel="${i}" aria-label="Supprimer le modèle">✕</button></div>`
+#eda1c3	`dans ${m} min`
+#a195e4	`dans ${Math.round(m/60)} h`

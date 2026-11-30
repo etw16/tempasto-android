@@ -1,6 +1,7 @@
 # Code-Patches Spanisch
 import en_code
 _N={
+"const qName":"const qName=(q,n)=>/\\d/.test(q)?q+' de '+n.toLowerCase():q+' '+n.toLowerCase();",
 "const HAND":"const HAND=t=>kmNow()==='h'?String(t).replace(/se despega bien de la cuba de la amasadora/g,'apenas se pega a las manos').replace(/de la cuba de la amasadora/g,'del bol').replace(/a la cuba de la amasadora/g,'al bol').replace(/la cuba de la amasadora/g,'el bol').replace(/cuba de la amasadora/g,'bol').replace(/a velocidad 1/g,'con una cuchara').replace(/Velocidad 1/g,'A mano').replace(/\\(3–4 min\\)/g,'(8–10 min)'):t;",
 "const POST":"const POST=/Rúcula|Prosciutto|Burrata|Mortadela|Pistachos|Miel|Fresas|Azúcar glas|Nutella|Avellanas|trufa/;",
 "const AISLE":"const AISLE=n=>/levadura$|^Levadura fresca|Fior di Latte|Burrata|Ricotta|Gorgonzola|Provola|Parmigiano|Pecorino|Salami|Salame|Salsiccia|Nduja|Prosciutto|Mortadella/.test(n)&&!/Levadura seca/.test(n)?'cold':/Albahaca|Setas|Rúcula|Tomates cherry|Calabacín|Pimiento|Berenjena|Brócoli|Cebolla|Patatas|Ajo|Perejil|Romero|Limón|Fresas|Friarielli/.test(n)?'fresh':'dry';",

@@ -2,7 +2,7 @@
 
 **Der Teigplaner für neapolitanische Pizza.** Du sagst, wann gegessen wird, und Tempasto sagt dir, wann du was tun musst: vom Wasser-Kaltstellen bis zur letzten Pizza aus dem Ofen.
 
-Kostenlos, ohne Werbung, ohne Konto. Deine Daten bleiben auf dem Handy. Auf Deutsch und Englisch.
+Kostenlos, ohne Werbung, ohne Konto. Deine Daten bleiben auf dem Handy. Auf Deutsch, Englisch, Italienisch, Französisch und Spanisch.
 
 <p>
   <img src="docs/start.png" width="180" alt="Startseite">
@@ -63,9 +63,11 @@ Tempasto macht genau eine Sache: neapolitanische Pizza. Keine Pinsa, kein Blech-
 - Erinnerungen auch bei geschlossener App, mit *Erledigt* und *+10 Min* direkt in der Benachrichtigung
 - Antippen der Erinnerung öffnet den aktuellen Schritt
 - Bildschirm bleibt im Backmodus an
-- Teig versehentlich abgebrochen? 10 Sekunden lang lässt sich das rückgängig machen
+- Wecker, der bis zu einer Minute klingelt und nach 10 Minuten erneut erinnert
+- Countdown zum nächsten Schritt dauerhaft in der Benachrichtigungsleiste, auch auf dem Sperrbildschirm
+- Teig versehentlich abgebrochen? 3 Sekunden lang lässt sich das rückgängig machen
 - Passt sich an Handy und Tablet an, läuft komplett offline
-- Deutsch oder Englisch: richtet sich nach der Gerätesprache, umschaltbar oben unter *Mehr*
+- Fünf Sprachen: richtet sich nach der Gerätesprache, umschaltbar unter *Mehr → Sprache*
 
 ## Das Rezept
 
@@ -86,15 +88,9 @@ Ablauf: Teig ansetzen, Autolyse, Kneten, Falten und ab in den Kühlschrank, Port
 
 ## Installieren
 
-Tempasto gibt es (noch) nicht im Play Store. Die fertige APK liegt unter **[Releases](../../releases)**.
+Tempasto kommt über Google Play (Paketname `com.tempasto`). Die Builds unter **[Releases](../../releases)** sind für Entwicklung und Tests gedacht: Sie sind mit einem anderen Schlüssel signiert als die Play-Version und bekommen deshalb keine Updates aus dem Play Store.
 
-1. Die neueste `Tempasto-….apk` auf dem Handy herunterladen
-2. Beim ersten Mal erlauben, dass der Browser Apps installieren darf
-3. Installieren und Benachrichtigungen zulassen
-
-Updates werden über die installierte Version gespielt, die Daten bleiben erhalten.
-
-**Umstieg von der alten Impasto-App:** Die App heißt jetzt `com.tempasto` und wird neben der alten installiert. Plan, eigene Pizzen und Vorlagen legst du in Tempasto neu an, danach kann die alte App weg.
+Beim ersten Planstart fragt die App nach Benachrichtigungen und nach der Erlaubnis für pünktliche Wecker („Wecker und Erinnerungen“).
 
 ## Technik
 
