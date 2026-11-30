@@ -7,7 +7,7 @@ android {
         applicationId "com.tempasto"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // +100, damit Builds aus dem neuen Repository höher zählen als die alten Versionen
+        // Versionsnummer = Laufnummer des GitHub-Workflows (steigt bei jedem Lauf)
         versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
         versionName("1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0"))
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
