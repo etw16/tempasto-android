@@ -65,7 +65,7 @@ Tempasto macht genau eine Sache: neapolitanische Pizza. Keine Pinsa, kein Blech-
 - Bildschirm bleibt im Backmodus an
 - Wecker, der bis zu einer Minute klingelt und nach 10 Minuten erneut erinnert
 - Countdown zum nächsten Schritt dauerhaft in der Benachrichtigungsleiste, auch auf dem Sperrbildschirm
-- Teig versehentlich abgebrochen? 3 Sekunden lang lässt sich das rückgängig machen
+- Teig versehentlich abgebrochen? 10 Sekunden lang lässt sich das rückgängig machen
 - Passt sich an Handy und Tablet an, läuft komplett offline
 - Fünf Sprachen: richtet sich nach der Gerätesprache, umschaltbar unter *Mehr → Sprache*
 

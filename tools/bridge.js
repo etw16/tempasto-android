@@ -29,9 +29,9 @@
     var seen={},used={};
     var list=ev.slice().sort(function(a,b){return a.at-b.at;}).slice(0,40).map(function(e){
       var base=e.key||e.title||'x';seen[base]=(seen[base]||0)+1;var id=nid(base+(seen[base]>1?'#'+seen[base]:''));while(used[id])id++;used[id]=1;
-      var s2=[e.at,e.title,e.body,ex?1:0].join('|');
+      var s2=[e.at,e.title,e.body,ex?1:0,e.pid||''].join('|');
       var n={id:id,title:e.title,body:e.body,largeBody:e.body,schedule:{at:new Date(e.at),allowWhileIdle:true},channelId:e.sid?CA:CH,smallIcon:'ic_stat_tempasto',iconColor:'#C2281B',sound:e.sid?'wecker.ogg':'gong.wav',isExactNotification:ex,extra:{sig:s2}};
-      if(e.sid){n.actionTypeId='step';n.extra.sid=e.sid;}return n;});
+      if(e.sid){n.actionTypeId='step';n.extra.sid=e.sid;n.extra.pid=e.pid||'';}return n;});
     var want={};list.forEach(function(n){want[n.id]=n;});
     var keep={},drop=[];
     pend.forEach(function(p){var w=want[p.id];if(w&&p.extra&&p.extra.sig===w.extra.sig)keep[p.id]=1;else drop.push({id:p.id});});
@@ -81,9 +81,9 @@
   // Zurück-Taste: erst Fenster schließen, dann Backmodus, dann zur Startseite
   // Tipp auf eine Erinnerung öffnet direkt den Backmodus
   // Tipp auf eine Erinnerung: warten, bis die App geladen ist (Kaltstart), dann ausführen
-  LN.addListener('localNotificationActionPerformed',function(r){var sid=r&&r.notification&&r.notification.extra&&r.notification.extra.sid,n=0;
+  LN.addListener('localNotificationActionPerformed',function(r){var sid=r&&r.notification&&r.notification.extra&&r.notification.extra.sid,pid=sid&&r.notification.extra.pid,n=0;
     (function go(){var A=window.TEMPASTO_APP;if(!A){if(n++<50)setTimeout(go,200);return;}
-      setTimeout(function(){if(r&&r.actionId==='done'&&sid)A.stepDone(sid);else if(r&&r.actionId==='later'&&sid)A.snooze(sid);else A.openCook();LN.removeAllDeliveredNotifications().catch(function(){});},300);})();});
+      setTimeout(function(){if(r&&r.actionId==='done'&&sid)A.stepDone(sid,pid);else if(r&&r.actionId==='later'&&sid)A.snooze(sid,pid);else A.openCook();LN.removeAllDeliveredNotifications().catch(function(){});},300);})();});
   // App offen: der Wecker in der App übernimmt, die Benachrichtigung soll nicht zusätzlich klingeln
   LN.addListener('localNotificationReceived',function(n){if(!document.hidden&&n&&n.extra&&n.extra.sid){LN.removeDeliveredNotificationsById({ids:[n.id]}).catch(function(){});}});
   AP.addListener('backButton',function(){var A=window.TEMPASTO_APP;try{if(A&&A.back())return;}catch(e){}AP.minimizeApp();});

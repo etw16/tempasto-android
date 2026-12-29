@@ -19,7 +19,7 @@ window.TP_LANG='de';
 :root{
   --bg:#F3F4EF; --sunk:#ECEDE6; --ink:#1E1C1A; --muted:#6A675F;
   --accent:#C2281B; --accent-soft:#F8E1DD; --accent-ink:#FFFFFF;
-  --good:#2D6A3A; --good-soft:#DDEBDD; --warn:#9A5B0C; --warn-soft:#F6E6CC; --cold:#1E5D8C; --cold-soft:#DCE8F2;
+  --good:#2D6A3A; --good-soft:#DDEBDD; --warn:#94570B; --warn-soft:#F6E6CC; --cold:#1E5D8C; --cold-soft:#DCE8F2;
   --rot:#D3302A; --rosa:#E58FA8; --gelb:#E2B227;
   --dough:#F0E1C4; --dough-shade:#D9C29A; --crust:#E2B676; --char:#3B2A1F; --mozz:#FFFCF3; --basil:#3E8A47; --kraft:#DCC8A5; --kraft-dark:#B89E74; --steel:#B9BEC2;
   --f-display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
@@ -550,7 +550,7 @@ body.has-mini #v-rezept .invite{height:clamp(170px,calc(100dvh - 490px),360px)}
 .ov-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:8px 14px 8px 8px;text-align:left;cursor:pointer;color:var(--ink);min-height:64px}
 .ov-pz svg{width:48px;height:48px;display:block}
 .ov-n{display:grid;gap:5px;min-width:0}.ov-n b{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ov-dots{display:flex;gap:4px;flex-wrap:wrap}.ov-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}.ov-dots i.d{background:var(--accent);border-color:var(--accent)}
+.ov-dots{display:flex;gap:4px;flex-wrap:wrap}.ov-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}.ov-dots i.d{background:var(--accent);border-color:var(--accent)}.ov-dots i.r{border-color:var(--accent)}
 .ov-c{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
 .ov-row.full{background:transparent}.ov-row.full .ov-n b{color:var(--muted);text-decoration:line-through}.ov-row.full .ov-c{color:var(--accent)}
 .ov-reset{justify-self:center;border:0;background:none;color:var(--muted);font:600 .88rem var(--f-body);text-decoration:underline;cursor:pointer;padding:8px}
@@ -2304,6 +2304,14 @@ html.tp-meas *{transform:none!important;rotate:none!important;scale:none!importa
 :root:root:root #cook.tightest .ck-title{font-size:22px!important}
 #cook.nzlow .nz-wrap{top:-24px!important}
 #cook.nzoff .nz-wrap{visibility:hidden}
+/* Kein Platz für den Zettel: gleicher Inhalt über den Knopf in der unteren Reihe, der Platz geht an „Fertig, wenn“ */
+#cook.nzoff>.ck-body{padding-bottom:12px!important}
+:root:root:root:root:root:root #cook.nzoff .kr{width:112px!important}
+:root:root:root:root:root:root #cook.nzoff .ck-title{font-size:22px!important}
+:root:root:root:root:root:root #cook.nzoff .ck-txt{gap:4px!important}
+:root:root:root:root:root:root #cook.nzoff .ck-d{font-size:14px!important;line-height:1.35!important;margin:0!important}
+:root:root:root:root:root:root #cook.nzoff .ck-crit{margin-top:0!important}
+#cook.more>.ck-body{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 /* QA-Feinschliff */
 :root:root:root:root:root #cook .kr-c span.kr-l{white-space:nowrap;font-size:min(12px,8.4cqw)!important;letter-spacing:.05em}
 :root:root:root #cook .kr-v small{font-size:max(12px,.42em)}
@@ -2774,7 +2782,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
 <div class="cook" id="cook" role="region" aria-label="Backmodus" hidden>
   <div class="ck-top"><div class="ck-bar"><button class="x" id="ckClose" aria-label="Backmodus einklappen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="ck-prev" id="ckPrev" hidden aria-label="Schritt zurück">←</button><button class="cnt ck-tl" id="ckCnt" aria-label="Zeitplan ansehen"></button><span class="ck-rt"><button class="ck-end" id="ckEnd">Beenden</button></span></div></div>
   <div class="ck-body" id="ckBody"><div class="ck-in" id="ckIn"></div></div>
-  <div class="ck-foot" id="ckFoot"><div class="nz-wrap" id="nzWrap" hidden><button class="nz" id="nz" aria-label="Nonnas Tipp öffnen"><span class="k">Nonnas Tipp</span><span class="t" id="nzT"></span></button></div><div class="ck-row"><button class="ck-how" id="ckInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg>So geht’s</button><button class="cta" id="ckNext">Erledigt</button></div><div class="ck-sec"><button id="ckBack">← Zurück</button><button id="ckShift" hidden>Später dran?</button><button id="ckOven" hidden>Ofen &amp; Belag</button></div></div>
+  <div class="ck-foot" id="ckFoot"><div class="nz-wrap" id="nzWrap" hidden><button class="nz" id="nz" aria-label="Nonnas Tipp öffnen"><span class="k">Nonnas Tipp</span><span class="t" id="nzT"></span></button></div><div class="ck-row"><button class="ck-how" id="ckInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg>So geht’s</button><button class="cta" id="ckNext">Erledigt</button></div><div class="ck-sec"><button id="ckBack">← Zurück</button><button id="ckShift" hidden>Später dran?</button><button id="ckOven" hidden>Ofen &amp; Belag</button><button id="nzMini" hidden aria-label="Nonnas Tipp öffnen">Nonnas Tipp ›</button></div></div>
   <div class="ck-sheet" id="ckSheet" hidden><div class="ck-sh-in"><div class="ck-sh-hd"><div><span class="ck-sh-k" id="ckShK">So geht’s</span><b id="ckShT"></b></div><button class="x" id="ckShX" aria-label="Schließen">✕</button></div><div id="ckShB"></div><div class="ck-tools"><button class="ck-tool ck-voice" id="ckVoice" aria-label="Vorlesen" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="vw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="vx" d="M17 9l5 6M22 9l-5 6"/></svg><span>Vorlesen</span></button><button class="ck-tool ck-mic" id="ckMic" aria-label="Sprachbefehl Weiter" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Sprachbefehl „Weiter“</span></button></div></div></div>
 </div>
 
@@ -2886,11 +2894,15 @@ const save=()=>{if(window.tpWipe)return;try{localStorage.setItem(KEY,JSON.string
 // Erinnerungen für die Android-App: alle anstehenden Schritte mit Uhrzeit
 // Dauer-Benachrichtigung (Android): nächster Schritt mit Countdown
 function liveInfo(){if(!S.cook)return null;const c=cookPlan();if(!c)return null;const i=c.tl.findIndex(y=>y.cur),x=c.tl[i];if(!x)return null;const d=effDue(x),now=Date.now(),t=actsOf(x.s)[0].t,n=c.tl.length,sub=`Schritt ${i+1} von ${n}`;
+  const w=notifEvents().find(e=>e.key==='water');
+  if(w&&w.at<+d)return {title:'Plan läuft',text:`${w.title} ${tm(new Date(w.at))} · ${t} ${tm(d)}`,at:w.at,step:i,total:n,sub};
   if(+d<=now+30000)return {title:'Plan läuft',text:`Jetzt dran: ${t}`,at:0,step:i,total:n,sub};
   return {title:'Plan läuft',text:`Nächster Schritt: ${t} · ${tm(d)}`,at:+d,step:i,total:n,sub};}
 const wCold=R=>R.pf?R.wA+R.wY:R.water;
 function notifEvents(){const ev=[],now=Date.now();
   if(S.cook){const c=cookPlan();if(!c)return ev;if(!S.cook.done.mix&&(S.cook.pre||c.P.R.pf)){const mx=c.tl.find(t=>t.s.id==='mix'),st=+(mx?mx.due:new Date(S.cook.start)),wc=st-2*H;if(wc>now)ev.push({key:'water',at:wc,title:'Wasser kalt stellen',body:`${g(wCold(c.P.R))} g Wasser in den Kühlschrank. Um ${tm(new Date(st))} Uhr setzt du den Teig an.`});}c.tl.forEach(x=>{if(x.doneAt||!x.s.wait||(S.cook.early&&S.cook.early[x.s.id]))return;if(x.s.ovenAt&&+x.s.ovenAt>now)ev.push({key:'ovenAt',at:+x.s.ovenAt,title:'Ofen anheizen',body:`${ovenP().ut} auf ${ovenP().t}. In ${ovenP().pre} Minuten wird gebacken.`});const d=effDue(x);if(+d>now)ev.push({key:x.s.id,at:+d,title:x.s.t,body:'Jetzt dran. Tippe, um den Backmodus zu öffnen.',sid:x.s.id});if(!(S.cook.ack&&S.cook.ack[x.s.id]))[1,2].forEach(k=>{const at=+d+k*11*M;if(at>now)ev.push({key:x.s.id+'+'+k,at,title:x.s.t,body:'Immer noch dran. Tippe, um den Backmodus zu öffnen.',sid:x.s.id});});});}
+  // Kennung des Plans: eine alte Meldung darf keinen neuen Plan ändern
+  if(S.cook&&S.cook.pid)ev.forEach(e=>{e.pid=S.cook.pid;});
   // Vor dem Start keine Erinnerungen: erst wenn der Teig läuft
   return ev;}
 
@@ -3174,7 +3186,9 @@ function autoPick(){
 $('whenTip')&&($('whenTip').onclick=e=>{const b=e.target.closest('[data-alt-h]');if(!b)return;S.h=+b.dataset.altH;save();render();toast(`Gehzeit ${S.h} h`);});
 function renderWhen(){
   let b=new Date(S.bake);
-  if(!S.cook&&!feasible(b)){b=autoPick();S.bake=isoLocal(b);}
+  if(!S.cook&&!feasible(b)){b=autoPick();S.bake=isoLocal(b);
+    // Selbst gewählter Termin geht nicht mehr: sagen, statt still zu verschieben
+    if(S.bakeOwn){S.bakeOwn=0;const go=()=>{if(document.getElementById('splash')){setTimeout(go,300);return;}if(!S.cook)toast(`Backtermin auf ${at(new Date(S.bake))} gelegt, damit ${S.h} h passen`,6000);};setTimeout(go,0);}}
   const t0=new Date();t0.setHours(0,0,0,0);
   let html='';
   for(let i=0;i<12;i++){
@@ -3352,7 +3366,9 @@ let booted=false, cookOpen=false, view=null, wake=null, iv=null;
 function flourBurst(){const L=document.createElement('div');L.className='flour-lay';let h='';for(let i=0;i<46;i++){const x=40+Math.random()*20,y=78+Math.random()*10,dx=(Math.random()-.5)*120,dy=-(30+Math.random()*70),s2=2+Math.random()*6;h+=`<i style="left:${x}vw;top:${y}vh;width:${s2}px;height:${s2}px;--dx:${dx}vw;--dy:${dy}vh;animation-delay:${Math.random()*150}ms;opacity:${.5+Math.random()*.5}"></i>`;}L.innerHTML=h;document.body.appendChild(L);setTimeout(()=>L.remove(),1700);}
 function startCook(){
   if(!S.cook&&window.TEMPASTO_NATIVE&&TEMPASTO_NATIVE.exactOk)TEMPASTO_NATIVE.exactOk().then(ok=>{if(!ok&&cookOpen){$('wkSheet').hidden=false;}});
-  if(!S.cook){const pre=+P.sc.start-Date.now()>60*1000;S.cook={start:(pre?new Date(P.sc.start):new Date()).toISOString(),pre:pre?1:0,snap:{pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:S.bake,yt:S.yt||'f',wz:S.wz||0,km:S.km||'m',room:S.room||21},done:{},subs:{},alerted:{}};save();}
+  // Neuer Teig: „Rückgängig“ vom alten darf ihn nicht überschreiben
+  {const u=document.querySelector('.toast .t-undo');if(u&&!S.cook)u.closest('.toast').hidden=true;}
+  if(!S.cook){const pre=+P.sc.start-Date.now()>60*1000;S.cook={pid:Date.now().toString(36),start:(pre?new Date(P.sc.start):new Date()).toISOString(),pre:pre?1:0,snap:{pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:S.bake,yt:S.yt||'f',wz:S.wz||0,km:S.km||'m',room:S.room||21},done:{},subs:{},alerted:{}};save();}
   openCook();
 }
 function openCook(){cookOpen=true;otRestore();if(!S.nonnaHi){S.nonnaHi=1;save();setTimeout(()=>{if(cookOpen)nzOpen(NZ_HI);},900);}if(S.view!=='rezept')setView('rezept');setTimeout(voiceUI,0);$('mini').hidden=true;document.body.classList.remove('has-mini');$('cook').hidden=false;document.body.classList.add('lock');view=null;renderCook();wakeOn();if(!iv)iv=setInterval(tickCook,1000);render();}
@@ -3395,7 +3411,7 @@ function renderMini(){try{abNextUI();}catch(e){}
     if(st==='act'){b='Jetzt: '+nx;sm=`Schritt ${c.tl.indexOf(x)+1} von ${c.tl.length} · antippen`;}
     else if(st==='alarm'){b='Pause vorbei: '+A[0].t;sm='Antippen und loslegen';}
     else{frac=clamp(1-(d-now)/Math.max(1,d-x.from),0,1);
-      if(x===c.tl[0]&&S.cook.pre){b=`${x.s.t} ${tnDay(d)} ${tm(d)}`;sm=`Plan läuft · noch ${cdLong(d-now)}`;}
+      if(x===c.tl[0]&&S.cook.pre){b=`${x.s.t} ${tnDay(d)} ${tm(d)}`;sm=`Plan läuft · noch ${cdLong(d-now)}`;const w=notifEvents().find(e=>e.key==='water');if(w)sm=`${w.title} ${tnDay(new Date(w.at))} ${tm(new Date(w.at))}`;}
       else if(st==='wait'){b=`${x.s.wait||'Pause'} · noch ${cdLong(d-now)}`;sm=`Danach: ${A[0].t}`;}
       else if(!(x===c.tl[0]&&S.cook.pre)){const r=rel(d);b=`Wieder dran: ${r==='Heute'?'heute':r==='Morgen'?'morgen':r} ${tm(d)}`;sm=`${x.s.wait||'Pause'} · danach ${A[0].t}`;}}}
   $('miniB').textContent=b;$('miniS').textContent=sm;
@@ -3414,7 +3430,9 @@ function phaseOf(x,st,now){if(!x||st==='fin')return '';if(st==='long'||st==='wai
 function fitCook(){const b=$('ckBody'),ck=$('cook'),i=$('ckIn');if(!b||!ck)return;ck.classList.remove('tight','tighter','tightest','nzlow','nzoff');
   const nzHit=()=>{const w=document.querySelector('#cook .nz-wrap');if(!w||w.hidden||!i)return false;const c=[...i.querySelectorAll('.ck-txt>*')].filter(e=>e.offsetHeight&&e.textContent.trim()).pop();return !!c&&c.getBoundingClientRect().bottom>w.getBoundingClientRect().top-4;};
   const over=()=>b.scrollHeight>b.clientHeight+2||(i&&i.scrollHeight>i.clientHeight+2)||nzHit();
-  if(over()){ck.classList.add('tight');if(over()){ck.classList.add('tighter');if(over()){ck.classList.add('tightest');if(nzHit()){ck.classList.add('nzlow');if(nzHit())ck.classList.add('nzoff');}}}}}
+  if(over()){ck.classList.add('tight');if(over()){ck.classList.add('tighter');if(over()){ck.classList.add('tightest');if(nzHit()){ck.classList.add('nzlow');if(nzHit())ck.classList.add('nzoff');}}}}
+  $('nzMini').hidden=!ck.classList.contains('nzoff');ckMore();}
+function ckMore(){const b=$('ckBody');$('cook').classList.toggle('more',b.scrollHeight-b.clientHeight-b.scrollTop>6);}
 function setCook(st,x,c,now){nzUpd(st,x);setTimeout(()=>{glossify($('ckD'));glossify($('ckT'));glossify($('ckCrit'));},0);
   const ck=$('cook'), ring=$('kr'), cen=$('krC'), arc=$('krArc');arc.style.stroke='';arc.style.filter='';
   ck.dataset.st=st; ck.dataset.ph=phaseOf(x,st,now); ring.className='kr '+st;ck.classList.remove('same');
@@ -3490,12 +3508,12 @@ function tickCook(full){
 }
 function cookNext(){
   const act=$('ckNext').dataset.act;
-  if(act==='finish'){S.cook=null;save();closeCook();setView('rezept');return;}
+  if(act==='finish'){S.cook=null;S.bakeOwn=0;save();closeCook();setView('rezept');return;}
   const c=cookPlan(); const x=c.tl.find(y=>y.cur); if(!x)return;
   try{navigator.vibrate&&navigator.vibrate(24);}catch(_){}
   unlockAudio();
   if(act==='ack'){S.cook.ack[x.s.id]=1;save();renderCook();return;}
-  if(act==='done'&&x&&x.s.id==='bake'&&pzTotal()>0){const got=PIZZAS.reduce((a,p)=>a+Math.min((S.cook.oven||{})[p.id]||0,S.pz[p.id]||0),0),tot=pzTotal(),bn=$('ckNext');if(got<tot&&!bn.dataset.sure){bn.dataset.sure=1;bn.textContent=`Erst ${got} von ${tot}. Trotzdem fertig?`;setTimeout(()=>{delete bn.dataset.sure;if(bn.dataset.act==='done')bn.innerHTML=ICON.check+'Erledigt';},3000);return;}delete bn.dataset.sure;}
+  if(act==='done'&&x&&x.s.id==='bake'&&pzTotal()>0){const got=PIZZAS.reduce((a,p)=>a+ovDone(p.id),0),tot=pzTotal(),bn=$('ckNext');if(got<tot&&!bn.dataset.sure){bn.dataset.sure=1;bn.textContent=`Erst ${got} von ${tot}. Trotzdem fertig?`;setTimeout(()=>{delete bn.dataset.sure;if(bn.dataset.act==='done')bn.innerHTML=ICON.check+'Erledigt';},3000);return;}delete bn.dataset.sure;}
   {const pre1=S.cook.pre&&x===c.tl[0]&&+effDue(x)-Date.now()>30*M;if(act==='early'&&(pre1||cookState(x,new Date())==='long')&&!$('ckNext').dataset.sure){const bn=$('ckNext');bn.dataset.sure=1;bn.textContent='Sicher? Nochmal tippen';setTimeout(()=>{delete bn.dataset.sure;if(bn.dataset.act==='early')bn.textContent=pre1?'Jetzt schon anfangen':'Früher weiter';},3000);return;}}
   if(act==='early'){delete $('ckNext').dataset.sure;S.cook.early[x.s.id]=1;S.cook.ack[x.s.id]=1;save();renderCook();return;}
   const A=actsOf(x.s), i=subIdx(x.s.id);
@@ -3628,12 +3646,13 @@ async function shareMenu(ready){
 }
 function openOven(){otRestore();
   S.cook.oven=S.cook.oven||{};
-  const list=PIZZAS.filter(p=>S.pz[p.id]), tot=pzTotal(), got=list.reduce((a,p)=>a+Math.min(S.cook.oven[p.id]||0,S.pz[p.id]),0);
+  const list=PIZZAS.filter(p=>S.pz[p.id]), tot=pzTotal(), got=list.reduce((a,p)=>a+ovDone(p.id),0);
   $('ckShK').textContent='Ofen & Belag';$('ckShT').textContent=got>=tot&&tot?'Alle gebacken':`${got} von ${tot} gebacken`;
-  $('ckShB').innerHTML=`<div class="ots" id="ovTimer" ${OTS.length?'':'hidden'}></div><p class="hw-p">Tipp eine Pizza an, wenn sie in den Ofen geht. Der Timer läuft ${bsTxt().replace(' s',' Sekunden').replace(' min',' Minuten')} und meldet sich zum Drehen.</p><div class="ov-list">${list.map(p=>{const n=S.pz[p.id],d=Math.min(S.cook.oven[p.id]||0,n);return `<button class="ov-row${d>=n?' full':''}" data-ov="${p.id}"><span class="ov-pz">${pizzaSVG(p)}</span><span class="ov-n"><b>${p.n}</b><span class="ov-dots">${Array.from({length:n},(_,j)=>`<i class="${j<d?'d':''}"></i>`).join('')}</span><small class="ov-b">${belagOf(p,1)}</small></span><span class="ov-c">${d?`<i class="ov-m" data-ovm="${p.id}" role="button" aria-label="Eine zurück">−</i>`:''}${d}/${n}</span></button>`;}).join('')}</div>${got?'<button class="ov-reset" id="ovReset">Zurücksetzen</button>':''}`;
+  $('ckShB').innerHTML=`<div class="ots" id="ovTimer" ${OTS.length?'':'hidden'}></div><p class="hw-p">Tipp eine Pizza an, wenn sie in den Ofen geht. Der Timer läuft ${bsTxt().replace(' s',' Sekunden').replace(' min',' Minuten')} und meldet sich zum Drehen.</p><div class="ov-list">${list.map(p=>{const n=S.pz[p.id],d=ovDone(p.id),r=ovRun(p.id);return `<button class="ov-row${d>=n?' full':''}" data-ov="${p.id}"><span class="ov-pz">${pizzaSVG(p)}</span><span class="ov-n"><b>${p.n}</b><span class="ov-dots">${Array.from({length:n},(_,j)=>`<i class="${j<d?'d':j<d+r?'r':''}"></i>`).join('')}</span><small class="ov-b">${belagOf(p,1)}</small></span><span class="ov-c">${d+r?`<i class="ov-m" data-ovm="${p.id}" role="button" aria-label="Eine zurück">−</i>`:''}${d}/${n}</span></button>`;}).join('')}</div>${got||OTS.length?'<button class="ov-reset" id="ovReset">Zurücksetzen</button>':''}`;
   $('ckSheet').classList.remove('info');$('ckSheet').hidden=false;drawOT();
 }
-let OTS=[];function otSave(){if(S.cook){S.cook.ots=OTS.map(o=>({id:o.id,name:o.name,t0:o.t0,m:o.m}));save();}}
+let OTS=[];const ovRun=id=>OTS.filter(o=>o.id===id&&!o.m.end).length, ovDone=id=>Math.max(0,Math.min(((S.cook&&S.cook.oven)||{})[id]||0,S.pz[id]||0)-ovRun(id));
+function otSave(){if(S.cook){S.cook.ots=OTS.map(o=>({id:o.id,name:o.name,t0:o.t0,m:o.m}));save();}}
 function otRestore(){if(!OTS.length&&S.cook&&S.cook.ots&&S.cook.ots.length){OTS=S.cook.ots.map(o=>Object.assign({},o,{m:Object.assign({},o.m)}));if(!otIv)otIv=setInterval(drawOT,250);}}
 function startOT(p){OT={id:p.id,name:p.n,t0:Date.now(),m:{}};OTS.push(OT);otSave();unlockAudio();say(`${p.n} ist drin. ${bsTxt().replace(' s',' Sekunden').replace(' min',' Minuten')}.`);if(!otIv)otIv=setInterval(drawOT,250);drawOT();}
 function chirp(n){try{unlockAudio();const C=actx;for(let i=0;i<n;i++){const o=C.createOscillator(),g2=C.createGain();o.frequency.value=988;o.connect(g2);g2.connect(C.destination);const t=C.currentTime+i*.18;g2.gain.setValueAtTime(.22,t);g2.gain.exponentialRampToValueAtTime(.001,t+.14);o.start(t);o.stop(t+.15);}}catch(e){}try{navigator.vibrate&&navigator.vibrate(n>1?[90,60,90]:120);}catch(e){}}
@@ -3644,7 +3663,7 @@ function drawOT(){
   const C=2*Math.PI*26, T3=BS/3;
   const rows=OTS.map((o,i)=>{const t=(now-o.t0)/1000, left=Math.max(0,BS-t);
     [Math.round(BS/3),Math.round(BS*2/3)].forEach(k=>{if(t>=k&&!o.m[k]){o.m[k]=1;chirp(2);say(o.name+' drehen');}});
-    if(t>=BS&&!o.m.end){o.m.end=1;otSave();beep();say(o.name+': raus damit!');}
+    if(t>=BS&&!o.m.end){o.m.end=1;otSave();setTimeout(()=>{if(cookOpen&&$('ovTimer')&&!$('ckSheet').hidden)openOven();},0);beep();say(o.name+': raus damit!');}
     const msg=t>=BS?'Raus damit!':((t%T3>=T3-3&&t<BS-3)||(t>=T3&&t%T3<2.5))?'Drehen!':'im Ofen', L=Math.ceil(left);
     return `<div class="ot${t>=BS?' done':''}${msg==='Drehen!'?' turn':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#E7E4DA" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(left/BS)).toFixed(1)}" transform="rotate(-90 30 30)"/></svg><div><b>${o.name}</b><span>${msg}</span></div><span class="ot-n">${Math.floor(L/60)}:${String(L%60).padStart(2,'0')}</span><button class="ot-x" data-ots="${i}" aria-label="Timer stoppen">✕</button></div>`;}).join('');
   if(!el)return; el.hidden=false; el.className='ots'; el.innerHTML=rows;
@@ -3903,13 +3922,13 @@ function copyList(){
   const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Einkaufsliste kopiert');}catch(e){toast('Kopieren nicht möglich');}ta.remove();};
   try{navigator.clipboard.writeText(t).then(()=>toast('Einkaufsliste kopiert'),fb);}catch(e){fb();}
 }
-function undoToast(m,fn){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML=`<span>${m}</span><button class="t-undo">Rückgängig</button>`;el.hidden=false;el.querySelector('.t-undo').onclick=()=>{el.hidden=true;fn();};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3000);}
+function undoToast(m,fn){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML=`<span>${m}</span><button class="t-undo">Rückgängig</button>`;el.hidden=false;el.querySelector('.t-undo').onclick=()=>{el.hidden=true;fn();};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,10000);}
 const GLOSS={'Poolish':'Flüssiger Vorteig aus gleich viel Mehl und Wasser mit sehr wenig Hefe. Er reift am Vortag und bringt mehr Aroma und eine lockere Krume.','Biga':'Fester Vorteig mit etwa halb so viel Wasser wie Mehl. Er bleibt krümelig, reift kühl am Vortag und gibt dem Teig Kraft und ein leicht nussiges Aroma.','Nachtruhe':'In diesem Zeitfenster plant Tempasto keine Handgriffe für dich. Fällt das Portionieren in die Nacht, legt die App es auf den Abend davor oder den Morgen danach, die Gehzeit im Kühlschrank passt sich an. Würde schon das Teigansetzen in die Nacht fallen, siehst du einen Hinweis und kannst die Essenszeit verschieben. Ein Nicht-stören-Modus ist es nicht: Weil nachts kein Schritt fällig ist, kommt auch keine Erinnerung.','Autolyse':'Mehl und Wasser ruhen 30 Minuten ohne Hefe und Salz. Das Mehl saugt sich voll, der Teig wird später glatter und leichter zu kneten.','Stockgare':'Der Teig geht am Stück, also bevor er in einzelne Teiglinge geteilt wird.','Stückgare':'Die einzelnen Teiglinge gehen nach dem Portionieren weiter, meist im Kühlschrank.','Teiglinge':'Die abgewogenen Teigkugeln, aus jeder wird eine Pizza.','Teigling':'Eine abgewogene Teigkugel, aus der eine Pizza wird.','Gare':'So weit ist der Teig gegangen. 100 % heißt: reif zum Backen. Prüfen kannst du das mit der Fingerprobe.','akklimatisieren':'Die Teiglinge kommen aus dem Kühlschrank und werden bei Raumtemperatur warm und weich, damit sie sich gut formen lassen.','Fenstertest':'Ein Stück Teig zwischen den Fingern dünn ziehen. Wird es fast durchsichtig, ohne zu reißen, ist genug geknetet.','Fingerprobe':'Mit dem Finger leicht in den Teigling drücken. Kommt die Delle langsam zurück, ist er reif. Springt sie sofort zurück: noch warten. Bleibt sie stehen: sofort backen.','rund schleifen':'Den Teigling mit beiden Händen auf der Arbeitsfläche zu sich ziehen und drehen, bis die Oberfläche straff ist.','Semola':'Fein gemahlener Hartweizen (Semola rimacinata). Im Teig für Biss, auf der Fläche und dem Schieber, damit nichts klebt.'};
 const GLRE=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÄÖÜäöüß])','');
 function glossify(el){if(!el)return;const seen=new Set(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.gl,button,b.kr-n,svg,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const L=[];let n;while(n=w.nextNode())L.push(n);
   L.forEach(t=>{const m=t.nodeValue.match(GLRE);if(!m||seen.has(m[2]))return;seen.add(m[2]);const i=m.index+m[1].length,a=t.splitText(i);a.nodeValue=a.nodeValue.slice(m[2].length);const b=document.createElement('button');b.className='gl';b.dataset.gl=m[2];b.textContent=m[2];t.after(b);});}
 document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;e.stopPropagation();$('glT').textContent=b.dataset.gl;$('glB').textContent=GLOSS[b.dataset.gl]||'';$('glSheet').hidden=false;},true);
-window.tpToast=m=>toast(m);let tt;function toast(m){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2000);}
+window.tpToast=m=>toast(m);let tt;function toast(m,ms){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,ms||2000);}
 document.addEventListener('pointerdown',e=>{const el=document.querySelector('.toast');if(el&&!el.hidden&&!e.target.closest('.toast')){clearTimeout(tt);el.hidden=true;}},true);
 
 /* ---------- Ereignisse ---------- */
@@ -3919,11 +3938,11 @@ $('hOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const b0=S.
 $('days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;if(b.getAttribute('aria-disabled')==='true'){toast(`Mit ${S.h} h Gehzeit zu knapp. Kürzere Gehzeit wählen.`);return;}const d=new Date(+b.dataset.t);const cur=new Date(S.bake);
   let x=withTime(d,cur.getHours(),cur.getMinutes());
   if(!feasible(x)){const sl=SLOTS.find(([,h])=>feasible(withTime(d,h,0)));if(sl)x=withTime(d,sl[1],0);else{const lt=lateFeasible(d);if(lt)x=lt;}}
-  S.bake=isoLocal(x);render();};
+  S.bake=isoLocal(x);S.bakeOwn=1;render();};
 $('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;
   if(b.dataset.h==='x'){const el=$('bTime');el.hidden=false;{const d=new Date(S.bake);el.value=pad(d.getHours())+':'+pad(d.getMinutes());}try{el.showPicker&&el.showPicker();}catch(_){}el.focus();return;}
-  S.bake=isoLocal(withTime(new Date(S.bake),+b.dataset.h,0));$('bTime').hidden=true;render();};
-$('bTime').onchange=()=>{const v=$('bTime').value;if(!v)return;const [h,m]=v.split(':').map(Number);const x=withTime(new Date(S.bake),h,m);if(!feasible(x)){toast('So früh reicht die Gehzeit nicht');return;}S.bake=isoLocal(x);render();};
+  S.bake=isoLocal(withTime(new Date(S.bake),+b.dataset.h,0));S.bakeOwn=1;$('bTime').hidden=true;render();};
+$('bTime').onchange=()=>{const v=$('bTime').value;if(!v)return;const [h,m]=v.split(':').map(Number);const x=withTime(new Date(S.bake),h,m);if(!feasible(x)){toast('So früh reicht die Gehzeit nicht');return;}S.bake=isoLocal(x);S.bakeOwn=1;render();};
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='kochen'){openPlan();}else setView(v);});
 function planText(){const c=cookPlan(),P0=c?c.P:P,R=P0.R,p=P0.p,B=new Date(p.bake),DL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
   const L=[`Pizzateig für ${p.n} × ${p.w} g, ${p.h} h Gehzeit`,`Essen: ${DL[B.getDay()]}, ${B.getDate()}.${B.getMonth()+1}., ${tm(B)} Uhr`,'','Zutaten',
@@ -3966,7 +3985,7 @@ function nzOpen(c){const o=$('nzo'),card=$('nzCard'),red=matchMedia('(prefers-re
   const a=card.animate(fr,{duration:red?1:(c.greet?1300:760),easing:c.greet?'ease-out':'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});
   a.onfinish=()=>card.classList.add('show');}
 function nzClose(){if(!nzOpenNow)return;nzOpenNow=false;const o=$('nzo'),card=$('nzCard');card.classList.remove('show');card.getAnimations().forEach(x=>x.cancel());o.hidden=true;$('nzWrap').style.visibility='';if(!cookOpen)document.body.classList.remove('lock');}
-$('nz').onclick=openInfo;$('nzX').onclick=nzClose;$('nzOk').onclick=nzClose;$('nzDim').onclick=nzClose;
+$('nz').onclick=openInfo;$('nzMini').onclick=openInfo;$('ckBody').addEventListener('scroll',ckMore,{passive:true});$('nzX').onclick=nzClose;$('nzOk').onclick=nzClose;$('nzDim').onclick=nzClose;
 $('nzMeet').onclick=()=>nzOpen(NZ_HI);
 $('nzB').addEventListener('click',e=>{if(e.target.closest('[data-nz-close]')){nzClose();return;}
  if(e.target.closest('[data-nz-never]')){S.supNever=1;save();nzClose();toast('Nonna fragt nicht mehr. Unter Mehr findest du sie trotzdem.');return;}
@@ -4083,9 +4102,11 @@ $('ckBack').onclick=cookBack;
 // Ellbogen-Modus: lange irgendwo drücken = Erledigt
 (function(){let t=null;const body=$('ckBody');
   const stop=()=>{clearTimeout(t);t=null;$('cook').classList.remove('pressing');};
-  body.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input'))return;const a=$('ckNext').dataset.act;if(!['done','ack'].includes(a))return;
+  body.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.target.closest('button,a,input'))return;const a=$('ckNext').dataset.act;if(!['done','ack'].includes(a))return;
     $('cook').classList.add('pressing');t=setTimeout(()=>{stop();$('ckNext').click();},650);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>body.addEventListener(ev,stop));
+  // Zweiter Finger: kein „Erledigt“
+  document.addEventListener('pointerdown',e=>{if(!e.isPrimary)stop();},true);
   body.addEventListener('contextmenu',e=>e.preventDefault());
 })();
 $('ckIn').addEventListener('click',e=>{const b=e.target.closest('[data-sheet-open]');if(b){$(b.dataset.sheetOpen).hidden=false;}});
@@ -4115,7 +4136,7 @@ $('introNext').onclick=()=>{if(introI<INTRO.length-1){introI++;drawIntro();}else
 $('introSkip').onclick=endIntro;
 $('introSl').addEventListener('click',e=>{const k=e.target.closest('[data-km]');if(k){S.km=k.dataset.km;save();render();drawIntro();return;}const b=e.target.closest('[data-ov]');if(!b)return;S.oven=b.dataset.ov;save();render();drawIntro();});
 $('introOpen').onclick=()=>{closeSet();showIntro();};
-$('ckShB').addEventListener('click',e=>{const mm=e.target.closest('[data-ovm]');if(mm){const id=mm.dataset.ovm;S.cook.oven[id]=Math.max(0,(S.cook.oven[id]||0)-1);{const k=OTS.map(o=>o.id).lastIndexOf(id);if(k>=0)OTS.splice(k,1);}otSave();openOven();return;}const r=e.target.closest('[data-ov]');if(r){const id=r.dataset.ov;if((S.cook.oven[id]||0)>=S.pz[id])return;S.cook.oven[id]=(S.cook.oven[id]||0)+1;try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}save();startOT(PIZZAS.find(p=>p.id===id));openOven();return;}{const x=e.target.closest('[data-ots]');if(x){OTS.splice(+x.dataset.ots,1);otSave();drawOT();return;}}{const m=e.target.closest('[data-ovm]');if(m){e.stopPropagation();const id=m.dataset.ovm;S.cook.oven[id]=Math.max(0,(S.cook.oven[id]||0)-1);save();openOven();return;}}if(e.target.closest('#ovReset')){S.cook.oven={};OTS=[];OT=null;save();openOven();}});
+$('ckShB').addEventListener('click',e=>{const mm=e.target.closest('[data-ovm]');if(mm){const id=mm.dataset.ovm;S.cook.oven[id]=Math.max(0,(S.cook.oven[id]||0)-1);{const k=OTS.map(o=>o.id).lastIndexOf(id);if(k>=0)OTS.splice(k,1);}otSave();openOven();return;}const r=e.target.closest('[data-ov]');if(r){const id=r.dataset.ov;if((S.cook.oven[id]||0)>=S.pz[id])return;S.cook.oven[id]=(S.cook.oven[id]||0)+1;try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}save();startOT(PIZZAS.find(p=>p.id===id));openOven();return;}{const x=e.target.closest('[data-ots]');if(x){const o=OTS.splice(+x.dataset.ots,1)[0];if(o&&!o.m.end)S.cook.oven[o.id]=Math.max(0,(S.cook.oven[o.id]||0)-1);otSave();openOven();return;}}{const m=e.target.closest('[data-ovm]');if(m){e.stopPropagation();const id=m.dataset.ovm;S.cook.oven[id]=Math.max(0,(S.cook.oven[id]||0)-1);save();openOven();return;}}if(e.target.closest('#ovReset')){S.cook.oven={};OTS=[];OT=null;save();openOven();}});
 $('ckShX').onclick=()=>$('ckSheet').hidden=true;
 $('ckSheet').onclick=e=>{if(e.target===$('ckSheet'))$('ckSheet').hidden=true;};
 $('ckKnead').onchange=()=>{S.ckKnead=$('ckKnead').value||null;renderCheck();save();};
@@ -4221,7 +4242,7 @@ function renderTpl(){const L=S.tpl||[];
   const b=new Date(S.bake);$('tplHint').textContent=`Gespeichert wird: ${DAYL[b.getDay()]} ${tm(b)} · ${S.n} ${S.n===1?'Teigling':'Teiglinge'} · ${S.h} h · Pizzen und Rezept.`;}
 $('tplAdd').onclick=()=>{const n=cleanName($('tplName').value);if(!n){$('tplName').focus();return;}const b=new Date(S.bake);S.tpl=S.tpl||[];S.tpl.push({name:n,wd:b.getDay(),hh:b.getHours(),mm:b.getMinutes(),n:S.n,h:S.h,pz:{...S.pz},rec:{mix:S.mix,mixOwn:S.mixOwn,otx:S.otx,bsx:S.bsx,w:S.w,hy:S.hy,k:S.k,yt:S.yt,wz:S.wz,km:S.km,room:S.room,oven:S.oven}});$('tplName').value='';save();renderTpl();toast(`Vorlage „${n}“ gespeichert`);};
 $('tplL').addEventListener('click',e=>{const d=e.target.closest('[data-tdel]');if(d){S.tpl.splice(+d.dataset.tdel,1);save();renderTpl();return;}
-  const g=e.target.closest('[data-tpl]');if(!g)return;const t=S.tpl[+g.dataset.tpl];S.n=t.n;S.h=t.h;S.pz={...t.pz};if(t.rec)Object.entries(t.rec).forEach(([k,v])=>{if(v!=null)S[k]=v;});const nx=tplNext(t);if(nx)S.bake=isoLocal(nx);
+  const g=e.target.closest('[data-tpl]');if(!g)return;const t=S.tpl[+g.dataset.tpl];S.n=t.n;S.h=t.h;S.pz={...t.pz};if(t.rec)Object.entries(t.rec).forEach(([k,v])=>{if(v!=null)S[k]=v;});const nx=tplNext(t);if(nx){S.bake=isoLocal(nx);S.bakeOwn=1;}
   save();$('tplSheet').hidden=true;document.body.classList.remove('lock');render();renderShop();setView('rezept');toast(nx?`${t.name}: ${at(nx)}`:`${t.name} übernommen, Termin bitte wählen`);});
 if($('tplRow'))$('tplRow').addEventListener('click',renderTpl);
 renderTpl();
@@ -4292,8 +4313,8 @@ renderTpl();
 window.__tempasto={schedule,yeastPct,recipe,readyHours,buildSteps,timeline,planOf};
 // Für die Android-App: Erinnerungen und Zurück-Taste
 window.TEMPASTO_APP={notifEvents,live:liveInfo,openCook(){if(S.cook&&!cookOpen)openCook();},
-  stepDone(id){if(!S.cook)return;const c=cookPlan(),x=c&&c.tl.find(y=>y.cur);if(!x||x.s.id!==id)return;S.cook.ack[x.s.id]=1;S.cook.done[x.s.id]=new Date().toISOString();delete S.cook.subs[x.s.id];save();if(cookOpen)renderCook();else render();toast(`${x.s.t}: erledigt`);},
-  snooze(id){if(!S.cook)return;S.cook.snz=S.cook.snz||{};S.cook.snz[id]=new Date(Date.now()+10*M).toISOString();delete S.cook.alerted[id];save();if(cookOpen)renderCook();},back(){
+  stepDone(id,pid){if(!S.cook||(pid||'')!==(S.cook.pid||''))return;const c=cookPlan(),x=c&&c.tl.find(y=>y.cur);if(!x||x.s.id!==id)return;S.cook.ack[x.s.id]=1;S.cook.done[x.s.id]=new Date().toISOString();delete S.cook.subs[x.s.id];save();if(cookOpen)renderCook();else render();toast(`${x.s.t}: erledigt`);},
+  snooze(id,pid){if(!S.cook||(pid||'')!==(S.cook.pid||''))return;S.cook.snz=S.cook.snz||{};S.cook.snz[id]=new Date(Date.now()+10*M).toISOString();delete S.cook.alerted[id];save();if(cookOpen)renderCook();},back(){
   if(nzOpenNow){nzClose();return true;}
   if(!$('menuOv').hidden){$('menuOv').hidden=true;return true;}
   if(!$('intro').hidden){$('introSkip').click();return true;}

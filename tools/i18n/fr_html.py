@@ -156,6 +156,7 @@ P=[('<span>Sprache</span><b id="langCur">', '<span>Langue</span><b id="langCur">
 ('aria-label="Schritt zurück"', 'aria-label="Étape précédente"'),
 ('aria-label="Zeitplan ansehen"', 'aria-label="Voir le planning"'),
 ('id="ckEnd">Beenden</button>', 'id="ckEnd">Arrêter</button>'),
+('<button id="nzMini" hidden aria-label="Nonnas Tipp öffnen">Nonnas Tipp ›</button>', '<button id="nzMini" hidden aria-label="Ouvrir le mot de Nonna">Nonna dit ›</button>'),
 ('aria-label="Nonnas Tipp öffnen"><span class="k">Nonnas Tipp</span>', 'aria-label="Ouvrir le mot de Nonna"><span class="k">Nonna dit</span>'),
 ('<button id="ckBack">← Zurück</button><button id="ckShift" hidden>Später dran?</button><button id="ckOven" hidden>Ofen &amp; Belag</button>', '<button id="ckBack">← Retour</button><button id="ckShift" hidden>En retard\xa0?</button><button id="ckOven" hidden>Four et garnitures</button>'),
 ('id="ckShK">So geht’s</span>', 'id="ckShK">Comment faire</span>'),
