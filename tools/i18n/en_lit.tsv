@@ -217,7 +217,7 @@
 #6f0d6b	'base browned underneath'
 #2940c3	'Go easy on the toppings. Too much sauce makes the middle soggy.'
 #6d584b	'You say when you want to eat.'
-#01b16a	'Tempasto tells you when to do what: from mixing the dough to the oven.'
+#4f0048	'The dough planner for Neapolitan pizza. You say when you want to eat, Tempasto tells you what to do and when.'
 #5154ad	'When are you baking?'
 #f5b805	'Pick a day and time. The app works backwards to when you mix the dough.'
 #dc2059	'Choose pizzas'
@@ -736,7 +736,7 @@
 'lauwarmen'	'lukewarm'
 #264d3b	`<div class="alert"><span>Enter how much yeast is in the dough.</span></div>`
 'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'You can change the preferment when no plan is running.'
-#7c92d8	'You say when you want to eat.'
+#d7cf24	'Your pizzeria in your pocket.'
 #c90904	' tsp'
 'Plan läuft'	'Plan in progress'
 #49a763	`Your turn: ${t}`

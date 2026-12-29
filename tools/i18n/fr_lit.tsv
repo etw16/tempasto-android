@@ -205,7 +205,7 @@
 #6f0d6b	'dessous bien doré'
 #2940c3	'Garnis léger : trop de sauce, et le centre devient mou.'
 #6d584b	'Tu dis quand on mange.'
-#01b16a	'Tempasto te dit quoi faire, et quand, de la pâte jusqu’au four.'
+#4f0048	'Le planificateur de pâte pour la pizza napolitaine. Tu dis quand on mange, Tempasto te dit quoi faire, et quand.'
 #f5b805	'Choisis le jour et l’heure. L’appli compte à rebours et te dit quand lancer la pâte.'
 #dc2059	'Choisir les pizzas'
 #d04d6d	'Choisis ce qui va dessus. La liste de courses se fait toute seule.'
@@ -707,7 +707,7 @@
 'lauwarmen'	'tiède'
 #264d3b	`<div class="alert"><span>Indique la quantité de levure dans la pâte.</span></div>`
 'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'Tu pourras changer le préferment quand aucun plan n’est en cours.'
-#7c92d8	'Tu dis quand on mange.'
+#d7cf24	'Ta pizzeria dans la poche.'
 #c90904	' c. à café'
 'Plan läuft'	'Plan en cours'
 #49a763	`À toi : ${t}`

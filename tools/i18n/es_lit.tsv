@@ -205,7 +205,7 @@
 #6f0d6b	'base dorada por debajo'
 #2940c3	'Sin pasarte con los ingredientes: demasiada salsa empapa el centro.'
 #6d584b	'Tú dices cuándo hay pizza.'
-#01b16a	'Tempasto te dice qué hacer y cuándo, desde la masa hasta el horno.'
+#4f0048	'El planificador de masa para pizza napolitana. Tú dices cuándo hay pizza, Tempasto te dice qué hacer y cuándo.'
 #f5b805	'Elige día y hora. La app calcula hacia atrás cuándo preparar la masa.'
 #dc2059	'Elige tus pizzas'
 #d04d6d	'Elige qué lleva cada una. La lista de la compra se escribe sola.'
@@ -709,7 +709,7 @@
 'lauwarmen'	'tibia'
 #264d3b	`<div class="alert"><span>Indica cuánta levadura lleva la masa.</span></div>`
 'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'Puedes cambiar el prefermento cuando no haya un plan en marcha.'
-#7c92d8	'Tú dices cuándo hay pizza.'
+#d7cf24	'Tu pizzería en el bolsillo.'
 #c90904	' cdta.'
 'Plan läuft'	'Plan en marcha'
 #49a763	`Te toca: ${t}`

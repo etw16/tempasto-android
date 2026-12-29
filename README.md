@@ -138,3 +138,7 @@ Der Code steht unter der [MIT-Lizenz](LICENSE). Die Schriften (Bricolage Grotesq
 ---
 
 *Tempasto · fatto a mano* von Maximilian Welter
+
+## Bilder
+
+`tempasto/img/` enthält die Fotos für Einstieg und Abschluss (704 × 524, WebP). `tools/make_www.py` kopiert sie nach `www/img/`. Die Motive sind KI-generiert. Die Pizzen selbst zeichnet `pizzaArt()` in der Quelldatei aus den Belägen.

@@ -198,7 +198,7 @@
 #6f0d6b	'fondo ben dorato'
 #2940c3	'Condisci con parsimonia: troppa salsa e il centro diventa molle.'
 #6d584b	'Tu dici quando si mangia.'
-#01b16a	'Tempasto ti dice quando fare cosa: dall’impasto al forno.'
+#4f0048	'Il planner dell’impasto per la pizza napoletana. Tu dici quando si mangia, Tempasto ti dice cosa fare e quando.'
 #f5b805	'Scegli giorno e ora della cena. Tempasto fa i conti all’indietro e ti dice quando impastare.'
 #dc2059	'Scegli le pizze'
 #d04d6d	'Scegli i condimenti. La lista della spesa si scrive da sola.'
@@ -708,7 +708,7 @@
 'lauwarmen'	'tiepida'
 #264d3b	`<div class="alert"><span>Inserisci quanto lievito c’è nell’impasto.</span></div>`
 'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'Puoi cambiare il prefermento quando non c’è un piano in corso.'
-#7c92d8	'Tu dici quando si mangia.'
+#d7cf24	'La tua pizzeria in tasca.'
 #c90904	' cucchiaino'
 'Plan läuft'	'Piano in corso'
 #49a763	`Tocca a te: ${t}`

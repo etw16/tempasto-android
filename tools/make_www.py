@@ -19,6 +19,7 @@ for fam,pkg,ws in F:
         css+=f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{fn}) format('woff2')}}\n"
 shutil.copy(os.path.join(root,'node_modules','@capacitor','core','dist','capacitor.js'),os.path.join(www,'capacitor.js'))
 shutil.copy(os.path.join(root,'tools','bridge.js'),os.path.join(www,'bridge.js'))
+shutil.copytree(os.path.join(root,'tempasto','img'),os.path.join(www,'img'),dirs_exist_ok=True)
 def page(srcfile,out,lang):
     src=open(srcfile,encoding='utf-8').read()
     # Google Fonts raus, lokale Schriften rein
