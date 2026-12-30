@@ -8,6 +8,8 @@ TITLE={'en':'Tempasto · Pizza dough planner','it':'Tempasto · Pianifica l’im
 LBL={'en':'Choose language','it':'Scegli la lingua','fr':'Choisir la langue','es':'Elegir idioma'}
 code=importlib.import_module(LANG+'_code');hm=importlib.import_module(LANG+'_html')
 src=open(SRC,encoding='utf-8').read()
+# Zutatentabelle ZT enthält alle Sprachen und bleibt in jeder Fassung gleich
+ZT=re.search(r"const ZT='[^']*';",src).group(0);src=src.replace(ZT,"const ZT='#';")
 warn=[]
 for a,b,n in code.P+[("window.TP_LANG='de';",f"window.TP_LANG='{LANG}';",1),
   ('<title>Tempasto · Pizzateig planen</title>',f'<title>{TITLE[LANG]}</title>',1)]:
@@ -41,7 +43,7 @@ src=html+rest
 if LANG=='en':
     import en_us;src,_nd=en_us.apply(src)
 src=src.replace('<html lang="de"','<html lang="'+LANG+'"')
-open(OUT,'w',encoding='utf-8').write(src)
+open(OUT,'w',encoding='utf-8').write(src.replace("const ZT='#';",ZT))
 G=re.compile(r'[äöüÄÖÜß]|\b(und|der|die|das|nicht|mit|Teig|wenn|noch|Uhr|Pizzen|Kühlschrank|Backen|Erledigt|Später|Weiter|Zurück|Schritt)\b')
 hp=src.index('<script',src.index('</script>'))
 txt=re.sub(r'<style>.*?</style>|<svg.*?</svg>','',src[:hp],flags=re.S)

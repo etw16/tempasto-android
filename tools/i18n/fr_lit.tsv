@@ -729,3 +729,20 @@
 #821891	`<div class="tpl-r"><button class="tpl-go" data-tpl="${i}"><b>${escH(t.name)}</b><span>${DAYL[t.wd]} ${String(t.hh).padStart(2,'0')}:${String(t.mm).padStart(2,'0')} · ${t.n} ${t.n===1?'pizza':'pizzas'} · ${t.h} h</span><small>${nx?'prochaine date : '+at(nx):'aucune date possible dans les 2 semaines'}</small></button><button class="tpl-x" data-tdel="${i}" aria-label="Supprimer le modèle">✕</button></div>`
 #eda1c3	`dans ${m} min`
 #a195e4	`dans ${Math.round(m/60)} h`
+#7ee9a8	`<button class="shift-o" data-sh="${v}" aria-pressed="${shPend?shPend.sh===v:v===cur}"${ok(v)?'':' disabled'}><b>${v===0?'comme prévu':(v>0?'+':'−')+Math.abs(v)+' h'}</b><span>Dîner ${DAY[B.getDay()]} ${tm(B)}</span></button>`
+#60e3c7	`<button class="shift-o" data-late="${v}" aria-pressed="${shPend?shPend.late===v:Math.abs(late-v*H)<60000}"><b>+${v<1?'30 min':v+' h'}</b><span>Début ${tm(new Date(+base.sc.start+cur*H+v*H))}</span></button>`
+#0d146e	'Dîner'
+#7c8537	`<div class="sh-k">Ce qui change</div>`
+#1cba75	'Ta date est passée.'
+#f51c12	`${S.h} h, c’est trop juste.`
+#025ca1	`C’était prévu ${essTxt(b)}.`
+#01d93d	`Ton repas reste prévu<br><b>${essTxt(b)}</b>.`
+#67a876	'Que veux-tu changer ?'
+#28dfed	'Choisis une nouvelle date.'
+#e9fd5c	'Même une levée plus courte ne suffit plus. Il faut une date plus tardive.'
+#9ff645	`Tu peux choisir ce qui tient encore : repas ${essTxt(bk)}.`
+#b16a74	'Choisir une nouvelle date'
+#3ef417	'Ta date n’est plus tenable.'
+#eeec03	'Ajuste la levée ou l’heure'
+#8e719a	'Vérifier la date'
+#f90507	'Tes données étaient abîmées. Une copie reste sur l’appareil.'
