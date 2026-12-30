@@ -2355,6 +2355,14 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
 :root:root:root #v-hilfe span.fn-sig,:root:root:root #nzCard div.nz-sig{font-size:16px!important}
 :root:root:root .nz-b .hw-how,:root:root:root .nz-lines{font-size:16px!important;padding-bottom:4px}
 :root:root:root .nz-b .hw-how li,:root:root:root .nz-lines li,:root:root:root #nzCard ul.nz-lines>li{font-size:inherit!important;line-height:inherit!important}
+/* Lehrbilder: ganzes Bild, nie beschnitten; die Anleitung steht immer auch im Text */
+.lehr{display:block;width:min(100%,210px,calc(46dvh*.6534));height:auto;aspect-ratio:575/880;margin:0 auto;border-radius:12px;background:var(--line)}
+.figrow.eins{grid-template-columns:1fr}
+#glP:not(:empty){margin:4px 0 14px}
+#glP .lehr{width:min(100%,210px,calc((100dvh - 410px)*.6534))}
+/* Begriff liegt über Nonnas Zettel; das Kreuz bleibt beim Scrollen erreichbar */
+#glSheet{z-index:65}
+#nzCard .nz-x{position:sticky;float:right;top:-16px!important;right:auto!important;margin:-20px -18px 0 0;z-index:2;background:#FFFDF6}
 /* Markenfotos: nur im Einstieg und nach dem letzten Schritt, Seitenverhältnis bleibt erhalten */
 .foto{display:block;width:min(100%,calc(40dvh*1.3435));height:auto;aspect-ratio:704/524;border-radius:20px;background:var(--line)}
 #cook[data-st=fin] #kr{width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:auto!important;container-type:normal!important}
@@ -2700,7 +2708,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
   <div class="sh-bg" data-close></div>
   <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Terme">
     <div class="sh-hd"><h2 id="glT"></h2><button class="sh-x" data-close aria-label="Fermer">✕</button></div>
-    <div class="sh-in"><p class="gl-b" id="glB"></p><button class="cta" data-close>Compris</button></div>
+    <div class="sh-in"><div id="glP"></div><p class="gl-b" id="glB"></p><button class="cta" data-close>Compris</button></div>
   </div>
 </div>
 <div class="sheet" id="planSheet" hidden>
@@ -2815,6 +2823,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
 </div>
 
 <template id="fig-fp">
+  <img class="lehr" src="img/02_fingerprobe.webp" width="575" height="880" alt="Un doigt appuie légèrement sur un pâton.">
   <svg class="fig" viewBox="0 0 300 130" role="img" aria-label="Test du doigt : remonte tout de suite, remonte lentement, reste marqué">
     <ellipse cx="50" cy="104" rx="40" ry="6" class="s-sunk"/><path d="M14 102c0-34 16-54 36-54s36 20 36 54z" class="s-dough"/>
     <path d="M44 50q6 6 12 0" fill="none" class="st-shade" stroke-width="3" stroke-linecap="round"/>
@@ -2839,7 +2848,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
   </svg>
 </template>
 <template id="fig-knead">
-  <div class="figrow">
+  <div class="figrow eins">
     <div>
       <svg class="fig" viewBox="0 0 160 100" role="img" aria-label="Pâte rugueuse et lisse">
         <ellipse cx="42" cy="88" rx="34" ry="6" class="s-sunk"/><path d="M10 84c0-30 14-52 32-52s32 22 32 52z" class="s-dough"/>
@@ -2852,13 +2861,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
       <p class="cap">Après le repos et le rabat, elle doit être lisse.</p>
     </div>
     <div>
-      <svg class="fig" viewBox="0 0 160 100" role="img" aria-label="Test du voile : pâte étirée finement et translucide">
-        <path d="M30 26c20-16 80-16 100 0 12 22 12 50 0 66-20 12-80 12-100 0-12-18-12-44 0-66z" class="s-shade"/>
-        <path d="M42 36c18-10 58-10 76 0 8 16 8 36 0 46-18 8-58 8-76 0-8-12-8-32 0-46z" class="s-dough"/>
-        <ellipse cx="80" cy="59" rx="30" ry="18" class="s-mozz"/>
-        <g class="st-shade" stroke-width="1.2"><path d="M58 52l44 14M62 68l36-20M80 42v34"/></g>
-        <text x="80" y="14" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--good)">Voile</text>
-      </svg>
+      <img class="lehr" src="img/01_fenstertest.webp" width="575" height="880" alt="Deux mains étirent finement un petit morceau de pâte.">
       <p class="cap">Étire finement : la lumière passe, rien ne se déchire.</p>
     </div>
   </div>
@@ -2877,6 +2880,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
   </svg>
 </template>
 <template id="fig-shape">
+  <img class="lehr" src="img/03_teig_ausziehen.webp" width="575" height="880" alt="Deux mains sont posées sur la pâte aplatie.">
   <svg class="fig" viewBox="0 0 300 140" role="img" aria-label="Appuie sur la pâte du centre vers l’extérieur, ne touche pas au bord">
     <circle cx="150" cy="70" r="64" class="s-crust"/><circle cx="150" cy="70" r="50" class="s-dough"/>
     <g class="st-acc" stroke-width="3" stroke-linecap="round" fill="none"><path d="M150 70h32M174 64l8 6-8 6M150 70h-32M126 64l-8 6 8 6M150 70v-30M144 46l6-8 6 8M150 70v30M144 94l6 8 6-8"/></g>
@@ -4000,11 +4004,12 @@ function copyList(){
   try{navigator.clipboard.writeText(t).then(()=>toast('Liste de courses copiée'),fb);}catch(e){fb();}
 }
 function undoToast(m,fn){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML=`<span>${m}</span><button class="t-undo">Annuler</button>`;el.hidden=false;el.querySelector('.t-undo').onclick=()=>{el.hidden=true;fn();};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,10000);}
+const GL_FOTO={'Test du voile':'fig-knead','Test du doigt':'fig-fp'};
 const GLOSS={'Poolish':'Préferment liquide à parts égales de farine et d’eau avec très peu de levure. Il mûrit la veille et apporte plus d’arômes et une mie aérée.','Biga':'Préferment ferme avec environ moitié moins d’eau que de farine. Il reste grumeleux, mûrit au frais la veille et donne de la force à la pâte et un léger goût de noisette.','Repos nocturne':'Pendant cette plage horaire, Tempasto ne te prévoit aucune étape. Si le boulage tombe la nuit, l’appli le place la veille au soir ou le lendemain matin, et le temps au frigo s’ajuste. Si c’est le lancement de la pâte qui tombe la nuit, tu vois un message et tu peux décaler le dîner. Ce n’est pas un mode Ne pas déranger : comme aucune étape n’est prévue la nuit, aucun rappel n’arrive non plus.','Autolyse':'Farine et eau reposent 30 minutes sans levure ni sel. La farine s’imbibe, et la pâte devient ensuite plus lisse et plus facile à pétrir.','Pointage':'La pâte lève en un seul morceau, avant d’être divisée en pâtons.','Apprêt':'Les pâtons continuent de lever après la division, en général au frigo.','Pâtons':'Les boules de pâte pesées : chacune deviendra une pizza.','Pâton':'Une boule de pâte pesée qui devient une pizza.','Pousse':'Jusqu’où la pâte a levé. À 100 %, elle est prête à enfourner. Tu le vérifies avec le test du doigt.','tempérer':'Les pâtons sortent du frigo et reviennent à température ambiante. Ils deviennent souples et se façonnent bien.','Test du voile':'Étire un morceau de pâte finement entre tes doigts. S’il devient presque transparent sans se déchirer, c’est assez pétri.','Test du doigt':'Enfonce légèrement un doigt dans le pâton. Si le creux remonte lentement, il est prêt. S’il remonte tout de suite : attends encore. S’il reste marqué : enfourne tout de suite.','bouler':'Tire le pâton vers toi sur le plan avec les deux mains en le tournant, jusqu’à ce que la surface soit tendue.','Semola':'Blé dur moulu finement (semola rimacinata). Dans la pâte pour le croquant, sur le plan et la pelle pour que rien ne colle.'};
 const GLRE=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÀ-ÿ])','i');
 function glossify(el){if(!el)return;const seen=new Set(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.gl,button,b.kr-n,svg,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const L=[];let n;while(n=w.nextNode())L.push(n);
   L.forEach(t=>{const m=t.nodeValue.match(GLRE);if(!m||seen.has(m[2]))return;seen.add(m[2]);const i=m.index+m[1].length,a=t.splitText(i);a.nodeValue=a.nodeValue.slice(m[2].length);const b=document.createElement('button');b.className='gl';b.dataset.gl=m[2];b.textContent=m[2];t.after(b);});}
-document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;e.stopPropagation();{const gk=Object.keys(GLOSS).find(k=>k.toLowerCase()===b.dataset.gl.toLowerCase())||b.dataset.gl;$('glT').textContent=gk.charAt(0).toUpperCase()+gk.slice(1);$('glB').textContent=GLOSS[gk]||'';}$('glSheet').hidden=false;},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;e.stopPropagation();{const gk=Object.keys(GLOSS).find(k=>k.toLowerCase()===b.dataset.gl.toLowerCase())||b.dataset.gl;$('glT').textContent=gk.charAt(0).toUpperCase()+gk.slice(1);$('glB').textContent=GLOSS[gk]||'';}{const f=GL_FOTO[b.dataset.gl];$('glP').innerHTML=f?$(f).content.querySelector('.lehr').outerHTML:'';}$('glSheet').hidden=false;},true);
 window.tpToast=m=>toast(m);let tt;function toast(m,ms){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,ms||2000);}
 document.addEventListener('pointerdown',e=>{const el=document.querySelector('.toast');if(el&&!el.hidden&&!e.target.closest('.toast')){clearTimeout(tt);el.hidden=true;}},true);
 
@@ -4068,7 +4073,7 @@ $('nzB').addEventListener('click',e=>{if(e.target.closest('[data-nz-close]')){nz
  if(e.target.closest('[data-nz-never]')){S.supNever=1;save();nzClose();toast('Nonna n’en reparlera plus. Tu la retrouves quand même dans Plus.');return;}
  if(e.target.closest('[data-nz-don]')){S.supNext=(S.bakes||0)+8;S.supUntil=Date.now()+180*864e5;save();if(SUPPORT_URL){try{window.open(SUPPORT_URL,'_blank','noopener');}catch(_){} }else toast('Le lien de don arrive bientôt');nzClose();}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet="supSheet"],[data-sheet-open="supSheet"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const ps=b.closest('.sheet');if(ps)ps.hidden=true;nzOpen(NZ_SUP);},true);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nzOpenNow){nzClose();return;}if(!$('intro').hidden){$('introSkip').click();}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nzOpenNow&&$('glSheet').hidden){nzClose();return;}if(!$('intro').hidden){$('introSkip').click();}});
 // Fenster: Fokus hinein und beim Schließen zurück zum Auslöser
 {const back=new WeakMap();document.querySelectorAll('.sheet').forEach(sh=>new MutationObserver(()=>{if(!sh.hidden){back.set(sh,document.activeElement);const f=sh.querySelector('.sh-x,button,input,[tabindex]');if(f)setTimeout(()=>{try{f.focus({preventScroll:true});}catch(_){}},30);}else{const b=back.get(sh);if(b&&b.focus&&document.contains(b))try{b.focus({preventScroll:true});}catch(_){}}}).observe(sh,{attributes:true,attributeFilter:['hidden']}));}
 $('hyR').addEventListener('input',e=>{S.hy=+e.target.value;$('hyV').textContent=S.hy+'\u202f%';render();});
@@ -4301,7 +4306,7 @@ document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList
 
 /* Barrierefreiheit: Fokus bleibt im offenen Fenster, beim Öffnen auf das erste Bedienelement */
 (function(){const SEL='button:not([disabled]),a[href],input:not([type=hidden]):not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
-  const topDlg=()=>{for(const q of ['#nzo:not([hidden])','#menuOv:not([hidden])','#ckSheet:not([hidden])']){const e=document.querySelector(q);if(e)return e;}const sh=[...document.querySelectorAll('.sheet:not([hidden]) .sh-pan')].pop();if(sh)return sh;return document.querySelector('#intro:not([hidden])');};
+  const topDlg=()=>{for(const q of ['#glSheet:not([hidden]) .sh-pan','#nzo:not([hidden])','#menuOv:not([hidden])','#ckSheet:not([hidden])']){const e=document.querySelector(q);if(e)return e;}const sh=[...document.querySelectorAll('.sheet:not([hidden]) .sh-pan')].pop();if(sh)return sh;return document.querySelector('#intro:not([hidden])');};
   document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=topDlg();if(!d)return;const f=[...d.querySelectorAll(SEL)].filter(x=>x.offsetParent&&!x.closest('[hidden]'));if(!f.length)return;const a=f[0],z=f[f.length-1],cur=document.activeElement;
     if(e.shiftKey&&(cur===a||!d.contains(cur))){e.preventDefault();z.focus();}else if(!e.shiftKey&&(cur===z||!d.contains(cur))){e.preventDefault();a.focus();}});
   new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(el.hidden||!(el.classList.contains('sheet')||['nzo','intro','ckSheet','menuOv'].includes(el.id)))continue;
@@ -4392,6 +4397,7 @@ window.__tempasto={schedule,yeastPct,recipe,readyHours,buildSteps,timeline,planO
 window.TEMPASTO_APP={notifEvents,live:liveInfo,openCook(){if(S.cook&&!cookOpen)openCook();},
   stepDone(id,pid){if(!S.cook||(pid||'')!==(S.cook.pid||''))return;const c=cookPlan(),x=c&&c.tl.find(y=>y.cur);if(!x||x.s.id!==id)return;S.cook.ack[x.s.id]=1;S.cook.done[x.s.id]=new Date().toISOString();delete S.cook.subs[x.s.id];save();if(cookOpen)renderCook();else render();toast(`${x.s.t} : fait`);},
   snooze(id,pid){if(!S.cook||(pid||'')!==(S.cook.pid||''))return;S.cook.snz=S.cook.snz||{};S.cook.snz[id]=new Date(Date.now()+10*M).toISOString();delete S.cook.alerted[id];save();if(cookOpen)renderCook();},back(){
+  if(!$('glSheet').hidden){$('glSheet').hidden=true;if(!cookOpen&&!nzOpenNow)document.body.classList.remove('lock');return true;}
   if(nzOpenNow){nzClose();return true;}
   if(!$('menuOv').hidden){$('menuOv').hidden=true;return true;}
   if(!$('intro').hidden){$('introSkip').click();return true;}

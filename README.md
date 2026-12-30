@@ -141,4 +141,4 @@ Der Code steht unter der [MIT-Lizenz](LICENSE). Die Schriften (Bricolage Grotesq
 
 ## Bilder
 
-`tempasto/img/` enthält die Fotos für Einstieg und Abschluss (704 × 524, WebP). `tools/make_www.py` kopiert sie nach `www/img/`. Die Motive sind KI-generiert. Die Pizzen selbst zeichnet `pizzaArt()` in der Quelldatei aus den Belägen.
+`tempasto/img/` enthält die Fotos für Einstieg und Abschluss (704 × 524, WebP) und die Lehrbilder für Nonnas Zettel und die Begriffserklärungen. `tools/make_www.py` kopiert sie nach `www/img/`. Die Motive sind KI-generiert. Die Pizzen selbst zeichnet `pizzaArt()` in der Quelldatei aus den Belägen. Die drei Lehrbilder (`01_fenstertest`, `02_fingerprobe`, `03_teig_ausziehen`, 575 × 880) hat der Autor am 30.12.2026 fachlich freigegeben.
