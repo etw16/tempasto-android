@@ -18,12 +18,13 @@ public class MainActivity extends BridgeActivity {
         fixTextSize();
     }
 
-    // Schriftgröße fest auf 100 %, damit das Layout auf jedem Handy gleich aussieht
+    // Schrift wächst mit der Android-Einstellung, bis 130 % (so weit ist das Layout geprüft)
     private void fixTextSize() {
         try {
             WebView wv = getBridge() != null ? getBridge().getWebView() : null;
             if (wv != null) {
-                wv.getSettings().setTextZoom(100);
+                float scale = getResources().getConfiguration().fontScale;
+                wv.getSettings().setTextZoom(Math.round(100 * Math.max(1f, Math.min(1.3f, scale))));
                 // Tablets: die App skaliert sich über das viewport-Meta-Tag
                 wv.getSettings().setUseWideViewPort(true);
                 wv.getSettings().setLoadWithOverviewMode(true);

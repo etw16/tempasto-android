@@ -2364,6 +2364,22 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
 .tk-row:not(.pan)[aria-pressed=true] .n small,.tk-row:not(.pan)[aria-pressed=true] .q *{color:#6A675F!important}
 .tk-row:not(.pan)[aria-pressed=true] .bx{background:#2D6A3A!important;border-color:#2D6A3A!important}
 .tk-row:not(.pan)[aria-pressed=true] .bx::after{width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+/* Sehr große Schrift: nichts läuft seitlich aus dem Bild */
+#v-rezept .ptop .logo,#v-hilfe .logo{max-width:100%;font-size:min(3rem,14vw)}
+#v-hilfe .logo{font-size:min(1.5rem,12vw)}
+@media (max-height:700px){#v-rezept .ptop .logo{font-size:min(2.6rem,14vw)}}
+#v-mehr .mtile{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.day{min-width:0}
+.shift-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shift-o{min-width:0}.shift-o span{white-space:normal}
+.cook{grid-template-columns:minmax(0,1fr)}
+:root:root #cook #ckCnt.ck-tl{flex:0 1 auto!important;min-width:0!important;overflow:hidden}
+#ckCnt .pb{flex:0 1 auto;min-width:0;overflow:hidden}#ckCnt .pl{flex:0 0 auto}
+.own-f,.own-f input{min-width:0;box-sizing:border-box}.own-sw{min-width:0;flex-wrap:wrap}
+.own-in>*{min-width:0}
+#v-einkauf>*{min-width:0;max-width:100%}
+.ticket,#tkBody,.tk-sec,.tk-done,.ck-top{grid-template-columns:minmax(0,1fr)}
+.tk-row .n{min-width:0;overflow-wrap:anywhere}
 /* Start mit laufendem Plan */
 .lv{display:grid;gap:14px;padding:20px 0 16px}
 .lv p,.lv h2,.lv h3{margin:0}
@@ -2396,7 +2412,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
 .kf-2{width:100%;min-height:56px;border:1px solid #D9D5CA;background:transparent;border-radius:16px;font:600 17px Figtree,sans-serif;color:var(--ink)}
 .go-later{min-height:48px}
 #v-rezept.konf #spIn{display:none}
-#v-rezept.konf .st-main{padding-bottom:92px}
+@media (max-width:599px){.st-gap.last{min-height:72px;flex-shrink:0}.st-main>*{flex-shrink:0}}
 .kf-card b{font-size:16px!important}.kf-card .al-t>span{font-size:14px!important}
 #hOpts .opt:disabled{opacity:.45}
 .sv{margin:14px 0 4px}
