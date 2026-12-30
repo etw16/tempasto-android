@@ -2325,8 +2325,12 @@ html.tp-meas *{transform:none!important;rotate:none!important;scale:none!importa
 /* Kein Platz für den Zettel: gleicher Inhalt über den Knopf in der unteren Reihe, der Platz geht an „Fertig, wenn“ */
 #cook.nzoff>.ck-body{padding-bottom:12px!important}
 :root:root:root:root:root:root #cook.nzoff .kr{width:112px!important}
-:root:root:root:root:root:root #cook.nzoff .ck-title{font-size:22px!important}
-:root:root:root:root:root:root #cook.nzoff .ck-txt{gap:4px!important}
+:root:root:root:root:root:root #cook.nzoff #ckT{font-size:24px!important;line-height:1.1}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr-v+.kr-u{white-space:nowrap;max-width:none;margin-top:2px;line-height:1.15;font-size:min(12px,9.8cqw)!important}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr-c:has(.kr-v){grid-template-rows:auto auto auto;align-content:center;inset:0}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr-c:has(.kr-v) span.kr-l{margin-bottom:3px}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr>svg{transform:scale(1.1)}
+:root:root:root:root:root:root #cook.nzoff .ck-txt{gap:3px!important}
 :root:root:root:root:root:root #cook.nzoff .ck-d{font-size:14px!important;line-height:1.35!important;margin:0!important}
 :root:root:root:root:root:root #cook.nzoff .ck-crit{margin-top:0!important}
 #cook.more>.ck-body{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
@@ -3612,8 +3616,13 @@ let introI=0;
 /* Markenfoto (704 × 524, lokal): rein dekorativ, Fläche ist vor dem Laden reserviert */
 function fotoHTML(n){return `<img class="foto" src="img/${n}.webp" width="704" height="524" alt="">`;}
 function showIntro(){introI=0;$('intro').hidden=false;document.body.classList.add('lock');drawIntro();}
+/* Große Schrift oder kleines Display: Das Foto gibt so viel Höhe ab, dass Text und Knopf ganz sichtbar bleiben */
+function fitFoto(){const i=$('introSl').querySelector('.foto');if(!i||$('intro').hidden)return;i.style.width='';i.style.display='';
+  const over=()=>Math.ceil($('introNext').getBoundingClientRect().bottom+16-innerHeight);let o=over();if(o<=0||!i.offsetHeight)return;
+  const h=i.offsetHeight-o-2;if(h<72)i.style.display='none';else i.style.width=Math.floor(h*704/524)+'px';}
+window.addEventListener('resize',fitFoto);
 function drawIntro(){const it=INTRO[introI];$('introSl').innerHTML=(it.foto?fotoHTML(it.foto):`<div class="intro-ill">${it.i||pizzaSVG(PIZZAS[0])}</div>`)+`<h2>${it.h}</h2><p>${it.p}</p>`+(it.oven?`<div class="chips intro-ov">${Object.entries(OVENS).map(([k,o])=>`<button class="chip" data-ov="${k}" aria-pressed="${(S.oven||'gas')===k}">${{gas:'Gas-Pizzaofen',holz:'Holz-Pizzaofen',elek:'Elektro-Pizzaofen',home:'Backofen + Stein',blech:'Backofen + Blech'}[k]||o.n}</button>`).join('')}</div>`:'')+(it.km?`<div class="chips intro-ov">${[['m','Mit Knetmaschine'],['h','Von Hand']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${(S.km||'m')===k}">${l}</button>`).join('')}</div>`:'')+(it.set?SET_LATER():'')+(it.more?SET_MORE():'');$('introSl').style.animation='none';void $('introSl').offsetWidth;$('introSl').style.animation='';
-  $('introDots').innerHTML=INTRO.map((_,j)=>`<i class="${j===introI?'c':''}"></i>`).join('');$('introNext').textContent=introI===INTRO.length-1?'Los geht’s':'Weiter';$('introSkip').style.visibility=introI===INTRO.length-1?'hidden':'visible';}
+  $('introDots').innerHTML=INTRO.map((_,j)=>`<i class="${j===introI?'c':''}"></i>`).join('');$('introNext').textContent=introI===INTRO.length-1?'Los geht’s':'Weiter';$('introSkip').style.visibility=introI===INTRO.length-1?'hidden':'visible';fitFoto();}
 function endIntro(){$('intro').hidden=true;document.body.classList.remove('lock');S.intro=1;save();}
 const REC_K='Ein Zettel von Nonna',REC_HELP='Nonnas Tomatensoße';
 const REC=[

@@ -707,7 +707,7 @@
 'lauwarmen'	'tiède'
 #264d3b	`<div class="alert"><span>Indique la quantité de levure dans la pâte.</span></div>`
 'Den Vorteig kannst du ändern, wenn kein Plan läuft.'	'Tu pourras changer le préferment quand aucun plan n’est en cours.'
-#d7cf24	'Ta pizzeria dans la poche.'
+#d7cf24	'Ta pizzeria dans ta poche.'
 #c90904	' c. à café'
 'Plan läuft'	'Plan en cours'
 #49a763	`À toi : ${t}`

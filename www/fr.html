@@ -2325,8 +2325,12 @@ html.tp-meas *{transform:none!important;rotate:none!important;scale:none!importa
 /* Kein Platz für den Zettel: gleicher Inhalt über den Knopf in der unteren Reihe, der Platz geht an „Fertig, wenn“ */
 #cook.nzoff>.ck-body{padding-bottom:12px!important}
 :root:root:root:root:root:root #cook.nzoff .kr{width:112px!important}
-:root:root:root:root:root:root #cook.nzoff .ck-title{font-size:22px!important}
-:root:root:root:root:root:root #cook.nzoff .ck-txt{gap:4px!important}
+:root:root:root:root:root:root #cook.nzoff #ckT{font-size:24px!important;line-height:1.1}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr-v+.kr-u{white-space:nowrap;max-width:none;margin-top:2px;line-height:1.15;font-size:min(12px,9.8cqw)!important}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr-c:has(.kr-v){grid-template-rows:auto auto auto;align-content:center;inset:0}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr-c:has(.kr-v) span.kr-l{margin-bottom:3px}
+:root:root:root:root:root:root #cook:is(.tight,.nzoff) .kr>svg{transform:scale(1.1)}
+:root:root:root:root:root:root #cook.nzoff .ck-txt{gap:3px!important}
 :root:root:root:root:root:root #cook.nzoff .ck-d{font-size:14px!important;line-height:1.35!important;margin:0!important}
 :root:root:root:root:root:root #cook.nzoff .ck-crit{margin-top:0!important}
 #cook.more>.ck-body{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
@@ -3599,7 +3603,7 @@ function celebrate(fn){
   setTimeout(()=>{celeb=false;b.classList.remove('pop');fn();const t=document.querySelector('.ck-txt'),r=$('kr');t&&t.classList.add('in');r&&r.classList.add('in');},260);
 }
 const INTRO=[
- {h:'Ta pizzeria dans la poche.',p:'Le planificateur de pâte pour la pizza napolitaine. Tu dis quand on mange, Tempasto te dit quoi faire, et quand.',foto:'01_teig_kneten'},
+ {h:'Ta pizzeria dans ta poche.',p:'Le planificateur de pâte pour la pizza napolitaine. Tu dis quand on mange, Tempasto te dit quoi faire, et quand.',foto:'01_teig_kneten'},
  {h:'On mange quand ?',p:'Choisis le jour et l’heure. L’appli compte à rebours et te dit quand lancer la pâte.',i:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="8" fill="#fff" stroke="#1E1C1A" stroke-width="3"/><path d="M8 24h48" stroke="#1E1C1A" stroke-width="3"/><path d="M20 6v10M44 6v10" stroke="#1E1C1A" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="40" r="9" fill="#C2281B"/><path d="M32 35v5l3 2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'},
  {h:'Choisir les pizzas',p:'Choisis ce qui va dessus. La liste de courses se fait toute seule.',i:null},
  {h:'Comment pétris-tu ?',p:'Les gestes du mode cuisson en dépendent.',km:1,set:1,i:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 40c0-10 8-16 18-16s18 6 18 16v6H14z" fill="#fff" stroke="#1E1C1A" stroke-width="3"/><path d="M22 30c4-4 16-4 20 0" stroke="#C2281B" stroke-width="3" stroke-linecap="round"/></svg>'},
@@ -3612,8 +3616,13 @@ let introI=0;
 /* Markenfoto (704 × 524, lokal): rein dekorativ, Fläche ist vor dem Laden reserviert */
 function fotoHTML(n){return `<img class="foto" src="img/${n}.webp" width="704" height="524" alt="">`;}
 function showIntro(){introI=0;$('intro').hidden=false;document.body.classList.add('lock');drawIntro();}
+/* Große Schrift oder kleines Display: Das Foto gibt so viel Höhe ab, dass Text und Knopf ganz sichtbar bleiben */
+function fitFoto(){const i=$('introSl').querySelector('.foto');if(!i||$('intro').hidden)return;i.style.width='';i.style.display='';
+  const over=()=>Math.ceil($('introNext').getBoundingClientRect().bottom+16-innerHeight);let o=over();if(o<=0||!i.offsetHeight)return;
+  const h=i.offsetHeight-o-2;if(h<72)i.style.display='none';else i.style.width=Math.floor(h*704/524)+'px';}
+window.addEventListener('resize',fitFoto);
 function drawIntro(){const it=INTRO[introI];$('introSl').innerHTML=(it.foto?fotoHTML(it.foto):`<div class="intro-ill">${it.i||pizzaSVG(PIZZAS[0])}</div>`)+`<h2>${it.h}</h2><p>${it.p}</p>`+(it.oven?`<div class="chips intro-ov">${Object.entries(OVENS).map(([k,o])=>`<button class="chip" data-ov="${k}" aria-pressed="${(S.oven||'gas')===k}">${{gas:'Four au gaz',holz:'Four à bois',elek:'Four électrique',home:'Four + pierre',blech:'Four + plaque'}[k]||o.n}</button>`).join('')}</div>`:'')+(it.km?`<div class="chips intro-ov">${[['m','Au pétrin'],['h','À la main']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${(S.km||'m')===k}">${l}</button>`).join('')}</div>`:'')+(it.set?SET_LATER():'')+(it.more?SET_MORE():'');$('introSl').style.animation='none';void $('introSl').offsetWidth;$('introSl').style.animation='';
-  $('introDots').innerHTML=INTRO.map((_,j)=>`<i class="${j===introI?'c':''}"></i>`).join('');$('introNext').textContent=introI===INTRO.length-1?'C’est parti':'Suivant';$('introSkip').style.visibility=introI===INTRO.length-1?'hidden':'visible';}
+  $('introDots').innerHTML=INTRO.map((_,j)=>`<i class="${j===introI?'c':''}"></i>`).join('');$('introNext').textContent=introI===INTRO.length-1?'C’est parti':'Suivant';$('introSkip').style.visibility=introI===INTRO.length-1?'hidden':'visible';fitFoto();}
 function endIntro(){$('intro').hidden=true;document.body.classList.remove('lock');S.intro=1;save();}
 const REC_K='Un mot de Nonna',REC_HELP='La sauce tomate de Nonna';
 const REC=[
