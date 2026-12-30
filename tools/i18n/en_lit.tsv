@@ -790,3 +790,15 @@
 #36b925	`${tot} of ${n}`
 #85e153	`${tot} of ${n} pizzas planned, open selection`
 #e28f68	'<p class="sel-e">No pizza selected yet.</p>'
+#7ce54e	`<span class="fin-k">Plan complete</span>${fotoHTML('04_buon_appetito')}`
+#623f15	`Your plan is complete.<span class="fin-p">${c.P.p.n} ${c.P.p.n===1?'pizza':'pizzas'} · ${c.P.p.h} hours</span>`
+#186b6a	`<button class="sup-link" data-sheet-open="supSheet">Support Tempasto</button>`
+#17c5ef	`<b>${a.a||'By hand'}</b>${a.u?`<span>${a.u}</span>`:''}`
+#0c615b	`<b>Ready when …</b><ul>${hw.crit.map(t=>`<li>${t}</li>`).join('')}</ul>`
+#ff35ca	`<div class="hw-sec"><span class="hw-k">You need</span><div class="hw-need">${h.need.map(r=>`<div><span>${r[2]?`<i style="background:${r[2]}"></i>`:''}${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div>`
+#1a6541	`<div class="hw-sec"><span class="hw-k">How to</span><ol class="hw-how">${h.how.map(t=>`<li><span>${t}</span></li>`).join('')}</ol></div>`
+#26eeeb	`<div class="hw-sec hw-crit"><span class="hw-k">Ready when …</span><ul>${h.crit.map(t=>`<li>${t}</li>`).join('')}</ul></div>`
+#e96f1d	`<div class="hw-tip"><b>Nonna’s tip</b><p>${h.tip}</p></div>`
+#7fc17a	'Nonna’s note'
+#6594ec	`${kopf}\n\nAll bought.`
+#a6807a	'<ul class="nz-lines"><li>I live above the pizzeria.</li><li>At every step I leave</li><li>a note for you.</li><li>Tap it when you’re unsure.</li></ul>'

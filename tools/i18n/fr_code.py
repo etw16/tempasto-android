@@ -17,7 +17,6 @@ _N={
 "function spk":"function spk(t){return t.replace(/(\\d)[\\s\\u202f\\u00a0](\\d{3})/g,'$1$2').replace(/(\\d)\\s?g\\b/g,'$1 grammes').replace(/°C/g,' degrés').replace(/\\bmin\\b/g,'minutes').replace(/×/g,' fois ').replace(/(\\d)\\s?s\\b/g,'$1 secondes').replace(/–/g,' à ').replace(/·/g,', ');}",
 "${msg==='Drehen!'":"${msg==='Tourne-la !'?' turn':''}",
 'aria-label="Timer stoppen"':'aria-label="Arrêter le minuteur"',
-'<p><b>Tipp</b>':'<p><b>Astuce</b>${h.tip}</p>',
 "${S.pantry[x.k]?'hab ich da'":"${S.pantry[x.k]?'j’en ai':''}",
 '<span class="dn">':'<span class="dn">${d.getDate()}</span>',
 "$('glT')":None,
