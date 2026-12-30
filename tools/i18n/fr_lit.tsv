@@ -773,3 +773,32 @@
 #7fc17a	'Le mot de Nonna'
 #6594ec	`${kopf}\n\nTout est acheté.`
 #a6807a	'<ul class="nz-lines"><li>J’habite au-dessus de la pizzeria.</li><li>À chaque étape, je te laisse</li><li>un petit mot.</li><li>Un doute ? Touche-le.</li></ul>'
+#ad0e22	' Il te faut une balance de précision qui affiche 0,01 g.'
+#eef242	`dissous ${t.G} g de levure dans <b>${t.D} g</b> d’eau, pèses-en <b>${t.k?t.s:nf(t.s,2)} g</b> et jette le reste.${t.rest?` Ajoute encore <b>${t.rest} g</b> d’eau.`:''}`
+#dd4780	' C’est trop peu pour le peser directement : '
+#624e1b	' Le plus précis : une balance de précision. Sinon : '
+#fb9696	' Si peu ne se mesure que dilué, avec une balance de précision : '
+#396ca5	'Le préferment mûrit déjà. En gris : ce qui le ferait mûrir trop peu ou trop longtemps.'
+#e22c3f	'Le préferment tombe pendant ton repos nocturne.'
+#29f130	`Le préferment (${q.n}) mûrit ${q.lo}–${q.hi} h. Pour ce repas, il faudrait le lancer entre ${w[0]} h et ${w[1]} h. Que veux-tu changer ?`
+#1559ce	`Manger à ${tm(nx)}`
+#e0d65a	`Pâte ${p.h} h · ${R.pf.n} ${dur(Math.round((+sc.mixAt-a)/H*2)/2)} · en tout env. ${Math.round((+new Date(p.bake)-a)/H)} h`
+#97b575	'le préferment'
+#bd3412	'la pâte'
+#f4b6bc	'À cette heure, le préferment tombe pendant ton repos nocturne.'
+#91c4bf	` À ${tm(nx)}, ça marche.`
+#b75910	`Trop tard : pour ${S.h} h de fermentation, il aurait fallu lancer ${teig} ${(r=>r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':DAYL[sc.start.getDay()])(rel(sc.start))} à ${tm(sc.start)}. Choisis une heure plus tardive ou une fermentation plus courte.`
+#47bcb5	`Pour ${S.h} h de fermentation, tu lances ${teig} ${(r=>r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':DAYL[sc.start.getDay()])(rel(sc.start))} à ${tm(sc.start)}.`
+#222d03	'Le préferment tombe pendant ton repos nocturne.'
+#4fb936	'Ajuster date, préferment ou repos nocturne'
+#d36d34	` Le préferment est mûr : ${at(tl.find(x=>x.s.id==='mix').due)}.`
+#2713de	` ${vorTxt(P)}. Le préferment est mûr : ${at(P.sc.mixAt)}.`
+#b7a234	`Trop tôt : le préferment peut mûrir ${q.hi} h au plus. Possible dès ${at(fr)}.`
+#21c9c4	`Dissous la levure dans l’eau ${t}.${yHow(yAmtP(R),R.pf.W)}`
+#cd1e92	`Dissous la levure dans <b>${g(R.wY)} g</b> d’eau froide.${yHow(yAmtM(R),R.wY)}`
+#defa6a	`Verse l’eau à la levure en 3 fois à peu près égales (environ <b>${part} g</b> chacune), chaque ajout seulement quand le précédent est absorbé.`
+#f0011c	'1 sachet suffit avec une balance de précision, sinon 2'
+#ca936a	'Pendant cette plage horaire, Tempasto ne te prévoit aucune étape. Si le boulage tombe la nuit, l’appli le place la veille au soir ou le lendemain matin, et le temps au frigo s’ajuste. Si c’est le lancement de la pâte qui tombe la nuit, tu vois un message et tu peux décaler le dîner. Un préferment ne mûrit jamais plus longtemps que prévu juste pour éviter la nuit : l’app te demande alors quoi faire. Ce n’est pas un mode Ne pas déranger : comme aucune étape n’est prévue la nuit, aucun rappel n’arrive non plus.'
+#2e0bcf	`Nouvel horaire : ${at(new Date(S.bake))}`
+#004853	'Planifié sans préferment'
+#3b2a17	`Couvre et laisse mûrir ${R.pf.where} jusqu’à <b>${at(new Date(e))}</b> (environ ${Math.round((e-a)/std)} h).`

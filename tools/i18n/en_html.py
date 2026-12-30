@@ -1,5 +1,7 @@
 # HTML-Texte en (alt, neu)
-P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>Nonna’s note</b><small>Step by step &amp; her tip</small>'),
+P=[('>Ohne Vorteig planen<', '>Plan without preferment<'),
+('>Nachtruhe ändern<', '>Change quiet hours<'),
+('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>Nonna’s note</b><small>Step by step &amp; her tip</small>'),
 ('id="nzMini" hidden>Nonnas Zettel ›<', 'id="nzMini" hidden>Nonna’s note ›<'),
 ('id="nzEnd" hidden>Schließen<', 'id="nzEnd" hidden>Close<'),
 ('<p class="lv-k">Plan läuft</p>', '<p class="lv-k">Plan running</p>'),
@@ -158,7 +160,7 @@ P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<
 ('<span>mild</span>', '<span>mild</span>'),
 ('<span>ausgewogen</span>', '<span>balanced</span>'),
 ('<span>aromatisch</span>', '<span>full-flavoured</span>'),
-('<p class="small muted">Länger heißt aromatischer und bekömmlicher. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Longer means more flavour and easier to digest. The app adjusts the yeast automatically.</p>'),
+('<p class="small muted">Länger gibt in der Regel mehr Aroma. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Longer usually means more flavour. The app adjusts the yeast automatically.</p>'),
 ('aria-label="Backmodus öffnen"', 'aria-label="Open bake mode"'),
 ('id="introSkip">Überspringen</button>', 'id="introSkip">Skip</button>'),
 ('id="introNext">Weiter</button>', 'id="introNext">Next</button>'),

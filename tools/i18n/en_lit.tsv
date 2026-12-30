@@ -802,3 +802,32 @@
 #7fc17a	'Nonna’s note'
 #6594ec	`${kopf}\n\nAll bought.`
 #a6807a	'<ul class="nz-lines"><li>I live above the pizzeria.</li><li>At every step I leave</li><li>a note for you.</li><li>Tap it when you’re unsure.</li></ul>'
+#ad0e22	' You’ll need a precision scale that reads 0.01 g.'
+#eef242	`dissolve ${t.G} g yeast in <b>${t.D} g</b> water, weigh out <b>${t.k?t.s:nf(t.s,2)} g</b> of it and pour away the rest.${t.rest?` Then add <b>${t.rest} g</b> water.`:''}`
+#dd4780	' That’s too little to weigh directly: '
+#624e1b	' A precision scale is most accurate. Without one: '
+#fb9696	' This little only works diluted, on a precision scale: '
+#396ca5	'The preferment is already ripening. Greyed-out options would leave it too short or too long.'
+#e22c3f	'The preferment clashes with your quiet hours.'
+#29f130	`The preferment (${q.n}) ripens for ${q.lo}–${q.hi} h. For this dinner you’d have to start it between ${w[0]%12?w[0]%12:12} ${w[0]?'PM':'AM'} and ${w[1]} AM. What would you like to change?`
+#1559ce	`Eat at ${tm(nx)}`
+#e0d65a	`Main dough ${p.h} h · ${R.pf.n} ${dur(Math.round((+sc.mixAt-a)/H*2)/2)} · total lead time about ${Math.round((+new Date(p.bake)-a)/H)} h`
+#97b575	'the preferment'
+#bd3412	'the dough'
+#f4b6bc	'At this time the preferment falls in your quiet hours.'
+#91c4bf	` ${tm(nx)} works.`
+#b75910	`Too late: for a ${S.h} h rise you’d have needed to mix ${teig} ${(r=>r==='Today'?'today':r==='Tomorrow'?'tomorrow':'on '+DAYL[sc.start.getDay()])(rel(sc.start))} at ${tm(sc.start)}. Pick a later time or a shorter rise.`
+#47bcb5	`For a ${S.h} h rise you mix ${teig} ${(r=>r==='Today'?'today':r==='Tomorrow'?'tomorrow':'on '+DAYL[sc.start.getDay()])(rel(sc.start))} at ${tm(sc.start)}.`
+#222d03	'The preferment falls in your quiet hours.'
+#4fb936	'Adjust date, preferment or quiet hours'
+#d36d34	` The preferment is ripe: ${at(tl.find(x=>x.s.id==='mix').due)}.`
+#2713de	` ${vorTxt(P)}. The preferment is ripe: ${at(P.sc.mixAt)}.`
+#b7a234	`Too early: the preferment can ripen for ${q.hi} h at most. From ${at(fr)} it works.`
+#21c9c4	`Dissolve the yeast in the ${t} water.${yHow(yAmtP(R),R.pf.W)}`
+#cd1e92	`Dissolve the yeast in <b>${g(R.wY)} g</b> cold water.${yHow(yAmtM(R),R.wY)}`
+#defa6a	`Add the yeast water in 3 roughly equal portions (about <b>${part} g</b> each), the next only once the last is absorbed.`
+#f0011c	'1 packet is enough with a precision scale, otherwise 2'
+#ca936a	'During this window Tempasto plans no tasks for you. If dividing the dough falls in the night, the app moves it to the evening before or the morning after, and the time in the fridge adjusts. If even mixing the dough would fall in the night, you’ll see a note and can move dinner. A preferment never ripens longer than intended just to dodge the night: the app asks you instead. It isn’t a do-not-disturb mode: since no step is due at night, no reminder comes either.'
+#2e0bcf	`New time: ${at(new Date(S.bake))}`
+#004853	'Now planned without a preferment'
+#3b2a17	`Cover and leave to ripen ${R.pf.where} until <b>${at(new Date(e))}</b> (about ${Math.round((e-a)/std)} h).`

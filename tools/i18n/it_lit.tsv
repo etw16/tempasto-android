@@ -774,3 +774,32 @@
 #7fc17a	'Il biglietto della Nonna'
 #6594ec	`${kopf}\n\nTutto preso.`
 #a6807a	'<ul class="nz-lines"><li>Abito sopra la pizzeria.</li><li>A ogni passo ti lascio</li><li>un biglietto.</li><li>Hai un dubbio? Toccalo.</li></ul>'
+#ad0e22	' Ti serve una bilancia di precisione che legga 0,01 g.'
+#eef242	`sciogli ${t.G} g di lievito in <b>${t.D} g</b> d’acqua, pesane <b>${t.k?t.s:nf(t.s,2)} g</b> e butta il resto.${t.rest?` Poi aggiungi <b>${t.rest} g</b> d’acqua.`:''}`
+#dd4780	' È troppo poco da pesare direttamente: '
+#624e1b	' La bilancia di precisione è la più accurata. Se non ce l’hai: '
+#fb9696	' Così poco si misura solo diluito, con una bilancia di precisione: '
+#396ca5	'Il prefermento sta già maturando. In grigio ciò che lo farebbe maturare troppo poco o troppo a lungo.'
+#e22c3f	'Il prefermento cade nella pausa notturna.'
+#29f130	`Il prefermento (${q.n}) matura ${q.lo}–${q.hi} h. Per questo appuntamento dovresti prepararlo tra le ${w[0]} e le ${w[1]}. Cosa vuoi cambiare?`
+#1559ce	`Mangiare alle ${tm(nx)}`
+#e0d65a	`Impasto ${p.h} h · ${R.pf.n} ${dur(Math.round((+sc.mixAt-a)/H*2)/2)} · in tutto circa ${Math.round((+new Date(p.bake)-a)/H)} h`
+#97b575	'il prefermento'
+#bd3412	'l’impasto'
+#f4b6bc	'A quest’ora il prefermento cade nella pausa notturna.'
+#91c4bf	` Alle ${tm(nx)} va bene.`
+#b75910	`Troppo tardi: per ${S.h} h di lievitazione avresti dovuto preparare ${teig} ${(r=>r==='Oggi'?'oggi':r==='Domani'?'domani':DAYL[sc.start.getDay()])(rel(sc.start))} alle ${tm(sc.start)}. Scegli un orario più tardo o una lievitazione più breve.`
+#47bcb5	`Per avere ${S.h} h di lievitazione prepari ${teig} ${(r=>r==='Oggi'?'oggi':r==='Domani'?'domani':DAYL[sc.start.getDay()])(rel(sc.start))} alle ${tm(sc.start)}.`
+#222d03	'Il prefermento cade nella pausa notturna.'
+#4fb936	'Modifica data, prefermento o pausa notturna'
+#d36d34	` Il prefermento è maturo: ${at(tl.find(x=>x.s.id==='mix').due)}.`
+#2713de	` ${vorTxt(P)}. Il prefermento è maturo: ${at(P.sc.mixAt)}.`
+#b7a234	`Troppo presto: il prefermento può maturare al massimo ${q.hi} h. Si può da ${at(fr)}.`
+#21c9c4	`Sciogli il lievito nell’acqua ${t}.${yHow(yAmtP(R),R.pf.W)}`
+#cd1e92	`Sciogli il lievito in <b>${g(R.wY)} g</b> d’acqua fredda.${yHow(yAmtM(R),R.wY)}`
+#defa6a	`Aggiungi l’acqua con il lievito in 3 parti più o meno uguali (circa <b>${part} g</b> l’una), la successiva solo quando la precedente è assorbita.`
+#f0011c	'con la bilancia di precisione basta 1 bustina, altrimenti 2'
+#ca936a	'In questa fascia oraria Tempasto non ti fa fare niente. Se lo staglio capita di notte, l’app lo anticipa alla sera prima o lo rimanda alla mattina dopo, e il tempo in frigo si adatta. Se già l’impasto cadesse di notte, vedi un avviso e puoi spostare la cena. Un prefermento non matura mai più del previsto solo per evitare la notte: in quel caso l’app te lo chiede. Non è un “non disturbare”: di notte non c’è niente da fare, quindi non arriva nessun promemoria.'
+#2e0bcf	`Nuovo orario: ${at(new Date(S.bake))}`
+#004853	'Ora pianificato senza prefermento'
+#3b2a17	`Copri e lascia maturare ${R.pf.where} fino a <b>${at(new Date(e))}</b> (circa ${Math.round((e-a)/std)} h).`

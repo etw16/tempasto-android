@@ -1,5 +1,7 @@
 # HTML-Texte fr (alt, neu)
-P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>Le mot de Nonna</b><small>Pas à pas et son astuce</small>'),
+P=[('>Ohne Vorteig planen<', '>Sans préferment<'),
+('>Nachtruhe ändern<', '>Changer le repos nocturne<'),
+('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>Le mot de Nonna</b><small>Pas à pas et son astuce</small>'),
 ('id="nzMini" hidden>Nonnas Zettel ›<', 'id="nzMini" hidden>Le mot de Nonna ›<'),
 ('id="nzEnd" hidden>Schließen<', 'id="nzEnd" hidden>Fermer<'),
 ('<p class="lv-k">Plan läuft</p>', '<p class="lv-k">Plan en cours</p>'),
@@ -159,7 +161,7 @@ P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<
 ('<span>mild</span>', '<span>doux</span>'),
 ('<span>ausgewogen</span>', '<span>équilibré</span>'),
 ('<span>aromatisch</span>', '<span>corsé</span>'),
-('<p class="small muted">Länger heißt aromatischer und bekömmlicher. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Plus long, c’est plus d’arômes et plus digeste. L’appli adapte la levure toute seule.</p>'),
+('<p class="small muted">Länger gibt in der Regel mehr Aroma. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Plus long, c’est en général plus d’arômes. L’appli adapte la levure toute seule.</p>'),
 ('aria-label="Backmodus öffnen"', 'aria-label="Ouvrir le mode cuisson"'),
 ('id="introSkip">Überspringen</button>', 'id="introSkip">Passer</button>'),
 ('id="introNext">Weiter</button>', 'id="introNext">Suivant</button>'),

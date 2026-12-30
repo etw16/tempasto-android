@@ -1,5 +1,7 @@
 # HTML-Texte it (alt, neu)
-P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>Il biglietto della Nonna</b><small>Passo per passo e il suo consiglio</small>'),
+P=[('>Ohne Vorteig planen<', '>Senza prefermento<'),
+('>Nachtruhe ändern<', '>Cambia pausa notturna<'),
+('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>Il biglietto della Nonna</b><small>Passo per passo e il suo consiglio</small>'),
 ('id="nzMini" hidden>Nonnas Zettel ›<', 'id="nzMini" hidden>Il biglietto della Nonna ›<'),
 ('id="nzEnd" hidden>Schließen<', 'id="nzEnd" hidden>Chiudi<'),
 ('<p class="lv-k">Plan läuft</p>', '<p class="lv-k">Piano in corso</p>'),
@@ -159,7 +161,7 @@ P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<
 ('<span>mild</span>', '<span>delicato</span>'),
 ('<span>ausgewogen</span>', '<span>equilibrato</span>'),
 ('<span>aromatisch</span>', '<span>saporito</span>'),
-('<p class="small muted">Länger heißt aromatischer und bekömmlicher. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Più lievita, più è saporito e digeribile. Il lievito lo adatta l’app da sola.</p>'),
+('<p class="small muted">Länger gibt in der Regel mehr Aroma. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Più lievita, più di solito è saporito. Il lievito lo adatta l’app da sola.</p>'),
 ('aria-label="Backmodus öffnen"', 'aria-label="Apri la modalità guidata"'),
 ('id="introSkip">Überspringen</button>', 'id="introSkip">Salta</button>'),
 ('id="introNext">Weiter</button>', 'id="introNext">Avanti</button>'),

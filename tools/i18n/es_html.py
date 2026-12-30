@@ -1,5 +1,7 @@
 # HTML-Texte es (alt, neu)
-P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>La nota de la Nonna</b><small>Paso a paso y su consejo</small>'),
+P=[('>Ohne Vorteig planen<', '>Sin prefermento<'),
+('>Nachtruhe ändern<', '>Cambiar el descanso<'),
+('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<b>La nota de la Nonna</b><small>Paso a paso y su consejo</small>'),
 ('id="nzMini" hidden>Nonnas Zettel ›<', 'id="nzMini" hidden>La nota de la Nonna ›<'),
 ('id="nzEnd" hidden>Schließen<', 'id="nzEnd" hidden>Cerrar<'),
 ('<p class="lv-k">Plan läuft</p>', '<p class="lv-k">Plan en marcha</p>'),
@@ -159,7 +161,7 @@ P=[('<b>Nonnas Zettel</b><small>Schritt für Schritt &amp; ihr Tipp</small>', '<
 ('<span>mild</span>', '<span>suave</span>'),
 ('<span>ausgewogen</span>', '<span>equilibrada</span>'),
 ('<span>aromatisch</span>', '<span>intensa</span>'),
-('<p class="small muted">Länger heißt aromatischer und bekömmlicher. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Cuanto más tiempo, más sabor y mejor digestión. La app ajusta la levadura sola.</p>'),
+('<p class="small muted">Länger gibt in der Regel mehr Aroma. Die Hefemenge passt die App automatisch an.</p>', '<p class="small muted">Más tiempo suele dar más sabor. La app ajusta la levadura sola.</p>'),
 ('aria-label="Backmodus öffnen"', 'aria-label="Abrir el modo horneado"'),
 ('id="introSkip">Überspringen</button>', 'id="introSkip">Saltar</button>'),
 ('id="introNext">Weiter</button>', 'id="introNext">Siguiente</button>'),

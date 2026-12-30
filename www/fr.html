@@ -1381,6 +1381,7 @@ details.box>summary::after{color:var(--muted)!important}
 .st-satz{margin:clamp(20px,5.5dvh,52px) 0 0;font:800 min(1.75rem,7.8vw)/1.3 var(--f-display);letter-spacing:-.02em;color:var(--ink);max-width:22ch;text-wrap:pretty}
 .st-ed{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-skip-ink:none;border-radius:4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .st-ed:active{background:var(--accent-soft)}
+.st-vor{margin:10px 0 0;font:500 14px/1.45 Figtree,sans-serif;color:var(--muted);text-wrap:balance}
 .st-satz.run .st-ed{text-decoration-color:#CFC6B2;pointer-events:none}
 .st-gap{flex:1 1 0;min-height:16px;max-height:72px}
 .st-gap.last{flex-grow:2.2;max-height:none}
@@ -2448,6 +2449,7 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
     <div class="ptop"><div class="topline"><div class="brand"><span class="ciao">Ciao,</span><span class="logo" role="img" aria-label="Tempasto">Tempast<svg class="pz-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.6" fill="#D9A963"/><circle cx="12" cy="12" r="10.6" fill="#E8BE7C"/><circle cx="12" cy="12" r="8.2" fill="#C2281B"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#9E1E14" stroke-width=".6"/><ellipse cx="9" cy="9.4" rx="2.3" ry="2" fill="#FFF8EA"/><ellipse cx="15" cy="14.2" rx="2.1" ry="1.9" fill="#FFF8EA"/><circle cx="14.6" cy="8.2" r="1.4" fill="#FFF8EA"/><circle cx="9.2" cy="15.4" r="1.2" fill="#FFF8EA"/><ellipse cx="11.6" cy="12.2" rx="2.1" ry="1" transform="rotate(-35 11.6 12.2)" fill="#3E8A47"/><ellipse cx="16.6" cy="10.8" rx="1.5" ry=".75" transform="rotate(50 16.6 10.8)" fill="#3E8A47"/><circle cx="3.4" cy="9" r=".75" fill="#3B2A1F" opacity=".55"/><circle cx="19.6" cy="17" r=".65" fill="#3B2A1F" opacity=".55"/><circle cx="17" cy="3.6" r=".55" fill="#3B2A1F" opacity=".55"/></svg><i>.</i></span><span class="brand-sub script">fatto a mano</span></div></div></div>
     <div class="st-main">
       <p class="st-satz" id="stSatz">On mange <span id="stAm"></span> <a class="st-ed" href="#" role="button" data-sheet="whenSheet" id="stWhen">jeudi à 19:00</a>,<br> <a class="st-ed" href="#" role="button" data-sheet="pzSheet" id="stPz">6 pizzas</a>. La pâte<br> lève <a class="st-ed" href="#" role="button" data-sheet="gehSheet" id="stGeh">48 heures</a>.</p>
+      <p class="st-vor" id="stVor" hidden></p>
       <div id="alerts"></div>
       <div class="lv" id="lv" hidden>
         <p class="lv-k">Plan en cours</p>
@@ -2888,7 +2890,10 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
       <p class="kf-b" id="kfB"></p>
       <p class="kf-q" id="kfQ"></p>
       <button class="cta" id="kfGeh">Vérifier la levée</button>
+      <button class="cta" id="kfAlt" hidden></button>
       <button class="btn kf-2" id="kfWhen">Changer la date</button>
+      <button class="btn kf-2" id="kfPf" hidden>Sans préferment</button>
+      <button class="btn kf-2" id="kfNi" hidden>Changer le repos nocturne</button>
       <button class="go-later" data-close>Annuler, ne rien changer</button>
     </div>
   </div>
@@ -2899,7 +2904,8 @@ button.top.more::after,.tk-sauce::after,.when-tip button::after,.of-cur::after,b
     <div class="sh-hd"><h2>Quel temps de pousse ?</h2><button class="sh-x" data-close aria-label="Fermer">✕</button></div>
     <div class="sh-in">
       <div class="opts" id="hOpts"><button class="opt" data-h="24"><svg width="52" height="32" viewBox="0 0 56 36" aria-hidden="true"><path d="M14 34c0-12 6-18 14-18s14 6 14 18z" class="s-dough"/></svg><b>24 h</b><span>doux</span></button><button class="opt" data-h="48"><svg width="52" height="32" viewBox="0 0 56 36" aria-hidden="true"><path d="M9 34c0-15 8-23 19-23s19 8 19 23z" class="s-dough"/></svg><b>48 h</b><span>équilibré</span></button><button class="opt" data-h="72"><svg width="52" height="32" viewBox="0 0 56 36" aria-hidden="true"><path d="M3 34c0-18 11-28 25-28s25 10 25 28z" class="s-dough"/></svg><b>72 h</b><span>corsé</span></button></div>
-      <p class="small muted">Plus long, c’est plus d’arômes et plus digeste. L’appli adapte la levure toute seule.</p>
+      <p class="small muted">Plus long, c’est en général plus d’arômes. L’appli adapte la levure toute seule.</p>
+      <p class="small muted" id="hVor" hidden></p>
       <p class="small muted" id="hKonf" hidden></p>
       <button class="cta" data-close>Terminé</button>
     </div>
@@ -3102,7 +3108,7 @@ function readyAlong(p,target,yPct,ov){ov=ov||{};const need=Math.pow(YC/yPct,1/YP
 const PFS={poolish:{n:'Poolish',share:.3,hy:1,y:.001,h:16,lo:12,hi:20,w:'tiède',where:'dans un endroit frais, 18–20 °C'},biga:{n:'Biga',share:.4,hy:.5,y:.005,h:18,lo:14,hi:22,w:'froide',where:'au frais, à 16–18 °C'}};
 function recipe(p,yPct){
   const q0=PFS[p.pf],yAct=q0?yPct*(1-q0.share)*(p.pf==='biga'?.25:.5)+q0.share*q0.y*100:yPct;
-  const total=p.n*p.w*(1+(p.wz||0)/100), F=total/(1+p.hy/100+SALT/100+OIL/100+yAct/100);
+  const total=p.n*p.w*(1+(p.wz||0)/100), F=total/(1+p.hy/100+SALT/100+OIL/100+(p.rv===2&&p.yt==='t'?yAct/YDRY:yAct)/100); // rv 2: Trockenhefe zählt mit ihrem eigenen Gewicht
   const fl=flours(p).map(f=>Object.assign({},f,{g:F*f.p}));
   const R={total,F,fl,cuoco:F*MIX.cuoco,nuvola:F*MIX.nuvola,sem:F*MIX.sem,water:F*p.hy/100,wA:Math.round(F*p.hy/100*0.9),wY:Math.round(F*p.hy/100)-Math.round(F*p.hy/100*0.9),yeast:F*yPct/100,salt:F*SALT/100,oil:F*OIL/100};
   R.mfl=fl;R.yMain=R.yeast;
@@ -3112,9 +3118,14 @@ function recipe(p,yPct){
 }
 function bakeDur(p){const o=ovenP();return Math.max(10,Math.ceil(p.n*(o.bs+60)/60/5)*5)*M;}
 function planOf(p){const p2=Object.assign({},p,{bake:new Date(+new Date(p.bake)-bakeDur(p)).toISOString()});const sc=schedule(p2),y=yeastPct(sc.eh);
-  const q=PFS[p.pf];if(q){let best=q.h;for(const d of [0,.5,-.5,1,-1,1.5,-1.5,2,-2,2.5,-2.5,3,-3,3.5,-3.5,4,-4,4.5,-4.5,5,-5,5.5,-5.5,6,-6]){const hh=q.h+d;if(hh<q.lo||hh>q.hi)continue;if(!isNight(new Date(+sc.start-hh*H))){best=hh;break;}}if(isNight(new Date(+sc.start-best*H))){for(let hh=q.hi+.25;hh<=q.hi+4;hh+=.25){if(!isNight(new Date(+sc.start-hh*H))){best=hh;break;}}}
+  const q=PFS[p.pf];if(q){const nz=hh=>isNight(new Date(+sc.start-hh*H));let best=q.h;
+    if(p.pfH)best=p.pfH; // laufender Plan: die beim Start festgelegte Reifezeit gilt
+    else{for(const d of [0,.5,-.5,1,-1,1.5,-1.5,2,-2,2.5,-2.5,3,-3,3.5,-3.5,4,-4]){const hh=q.h+d;if(!nz(hh)){best=hh;break;}}
+      // Kein Ansetzen außerhalb der Nachtruhe innerhalb von lo–hi: nicht still überziehen, sondern melden.
+      // Ältere laufende Pläne kennen ihre Reifezeit nicht. Für sie gilt weiter die Rechnung, mit der sie gestartet sind.
+      if(nz(best)){if(S.cook&&p===S.cook.snap){for(let hh=q.hi+.25;hh<=q.hi+4;hh+=.25)if(!nz(hh)){best=hh;break;}}else sc.pfN=1;}}
     // Termin knapp: Vorteig kürzer reifen lassen, solange es reicht (nur beim Planen, nicht im laufenden Teig)
-    if(!S.cook&&+sc.start-best*H<Date.now()){const av=Math.floor((+sc.start-Date.now())/H*2)/2;if(av>=q.lo)best=av;}
+    if(!S.cook&&!p.pfH&&+sc.start-best*H<Date.now()){const av=Math.floor((+sc.start-Date.now())/H*2)/2;if(av>=q.lo&&av<best){best=av;delete sc.pfN;}}
     sc.mixAt=sc.start;sc.pfH=best;sc.start=new Date(+sc.start-best*H);}
   return {p,sc,y,R:recipe(p,y)};}
 const YDRY=3, DIA={250:28,280:30,300:32};
@@ -3159,9 +3170,17 @@ function ytNow(){return (S.cook&&S.cook.snap&&S.cook.snap.yt)||S.yt||'f';}
 function yAmt(R){return ytNow()==='t'?R.yeast/YDRY:R.yeast;}
 function yAmtM(R){return ytNow()==='t'?R.yMain/YDRY:R.yMain;}
 function yAmtP(R){return R.pf?(ytNow()==='t'?R.pf.Y/YDRY:R.pf.Y):0;}
-const yg=v=>nf(v,v<1?2:1);
-// Kleine Hefemenge ohne Feinwaage: ganze Gramm in so viel Wasser lösen, dass genau das Hefewasser die richtige Menge enthält
-function yTrick(y,w,cap){if(!(y>0)||y>=3||Math.abs(y-Math.round(y))<0.05)return null;const G=Math.max(1,Math.ceil(y-0.05));let D=Math.round(w*G/y/5)*5,take=Math.round(w);if(cap&&D>cap){D=cap;take=Math.round(D*y/G);}return {G,D,w:take,rest:Math.max(0,Math.round(w)-take)};}
+const yg=v=>nf(v,v>0&&v<.0995?3:v<1?2:1);
+// Kleine Hefemenge abmessen. G g Hefe + D g Wasser ergeben G+D g Gemisch, davon s g abwiegen: enthält s·G/(G+D) g Hefe, der Rest von s ist Wasser.
+// k: geht mit einer Küchenwaage (1 g). f: nur Feinwaage (0,01 g). Sonst Feinwaage und Verdünnung. null: ganze Gramm genügen.
+function yTrick(y,w,dry){if(!(y>0)||y>=5)return null;let b=null;
+  for(const G of dry?[5]:[5,10])for(let D=20;D<=300;D+=5){const s=Math.round(y*(G+D)/G);if(s<8||s*D/(G+D)>w+.5)continue;const f=Math.abs(s*G/(G+D)/y-1);if(f>.03)continue;const e=f+.5/G+.5/s+D/5000;if(!b||e<b.e)b={G,D,s,e,k:1};}
+  const rest=s=>Math.max(0,Math.round(w-s+y));
+  if(b)return Object.assign(b,{rest:rest(b.s)});if(y>=.0995)return {f:1};
+  const s=Math.round(y*5100)/100;return {G:1,D:50,s,rest:rest(s)};}
+function yHow(y,w){const t=yTrick(y,w,ytNow()==='t');if(!t)return '';if(t.f)return ' Il te faut une balance de précision qui affiche 0,01 g.';
+  const v=`dissous ${t.G} g de levure dans <b>${t.D} g</b> d’eau, pèses-en <b>${t.k?t.s:nf(t.s,2)} g</b> et jette le reste.${t.rest?` Ajoute encore <b>${t.rest} g</b> d’eau.`:''}`;
+  return (t.k?y<.0995?' C’est trop peu pour le peser directement : ':' Le plus précis : une balance de précision. Sinon : ':' Si peu ne se mesure que dilué, avec une balance de précision : ')+v;}
 function cookBegun(){return !!(S.cook&&S.cook.done&&Object.keys(S.cook.done).length);}
 function yName(){return ytNow()==='t'?'Levure sèche':'Levure fraîche';}
 // laufender Teig, ggf. mit verschobenem Backtermin
@@ -3282,6 +3301,7 @@ const SHIFTS=[-3,-1,0,1,2,3,6,12,24];
 function renderShift(){
   if(!S.cook)return;const base=planOf(S.cook.snap), now=Date.now(), cur=S.cook.shift||0, dn=S.cook.done, out=!!dn.out, pre=!dn.mix;
   const ok=v=>{if(v===0)return true;const B=new Date(+base.sc.B+v*H),hr=B.getHours();if(hr<11||hr>=23)return false;
+    if(dn.pf&&!dn.mix&&base.R.pf){const q=PFS[base.R.pf.k],rf=(+base.sc.mixAt+v*H-new Date(dn.pf))/H;if(rf<q.lo||rf>q.hi)return false;}
     if(pre)return +(S.cook.done.pf&&base.sc.mixAt?base.sc.mixAt:base.sc.start)+v*H>now-5*M;if(out)return v>=-1&&v<=2&&+B>now+30*M;if(v>Math.max(6,S.cook.snap.h*.35))return false;return +base.sc.accl+v*H>now+10*M;};
   const E=new Date(S.cook.snap.bake);
   const tile=v=>{const B=new Date(+E+v*H);return `<button class="shift-o" data-sh="${v}" aria-pressed="${shPend?shPend.sh===v:v===cur}"${ok(v)?'':' disabled'}><b>${v===0?'comme prévu':(v>0?'+':'−')+Math.abs(v)+' h'}</b><span>Dîner ${DAY[B.getDay()]} ${tm(B)}</span></button>`;};
@@ -3289,7 +3309,7 @@ function renderShift(){
   if(pre&&!cookBegun()){const late=Math.max(0,+new Date(S.cook.start)-(+base.sc.start+cur*H));h+='<div class="sh-k">Commencer plus tard, dîner à la même heure</div><div class="shift-l">'+[0.5,1,2,3].map(v=>`<button class="shift-o" data-late="${v}" aria-pressed="${shPend?shPend.late===v:Math.abs(late-v*H)<60000}"><b>+${v<1?'30 min':v+' h'}</b><span>Début ${tm(new Date(+base.sc.start+cur*H+v*H))}</span></button>`).join('')+'</div>';}
   h+='<div class="sh-k">Manger plus tôt</div><div class="shift-l">'+[-1,-3].map(tile).join('')+'</div>';
   $('shiftL').innerHTML=h;shPrev();
-  $('shiftTxt').textContent=pre?'« Manger plus tard » décale tout. « Commencer plus tard » garde le dîner à sa place, la pâte a donc un peu moins de temps : fais le test du doigt avant d’enfourner.':out?'Les pâtons sont déjà sortis. À température ambiante, ils tiennent encore 1 à 2 heures au plus, après ils lèvent trop. Fais d’abord le test du doigt.':'Le reste du plan et tous les rappels suivent ; la pâte reste un peu plus ou un peu moins longtemps au frigo. Les options grisées tombent trop tôt ou trop tard dans la journée, ou en demandent trop à la pâte.';
+  $('shiftTxt').textContent=pre?dn.pf?'Le préferment mûrit déjà. En gris : ce qui le ferait mûrir trop peu ou trop longtemps.':'« Manger plus tard » décale tout. « Commencer plus tard » garde le dîner à sa place, la pâte a donc un peu moins de temps : fais le test du doigt avant d’enfourner.':out?'Les pâtons sont déjà sortis. À température ambiante, ils tiennent encore 1 à 2 heures au plus, après ils lèvent trop. Fais d’abord le test du doigt.':'Le reste du plan et tous les rappels suivent ; la pâte reste un peu plus ou un peu moins longtemps au frigo. Les options grisées tombent trop tôt ou trop tard dans la journée, ou en demandent trop à la pâte.';
 }
 // Auswahl wird erst mit „Übernehmen“ wirksam: Plan und Erinnerungen bleiben bis dahin unverändert
 let shPend=null;
@@ -3331,19 +3351,33 @@ function slicesSVG(N,done,cur,size,R,r,top){
 const SLOTS=[['Midi',13],['Après-midi',16],['Soir',19]];
 const withTime=(d,h,m)=>{const x=new Date(d);x.setHours(h,m,0,0);return x;};
 // Vorlauf zwischen Ansetzen und Essen aus dem echten Plan (Ofen, Vorteig, Akklimatisieren …)
-const startFor=b=>{try{const p=planOf({pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:isoLocal(b),wz:S.wz||0,room:S.room||21});if(p&&p.sc&&p.sc.start)return new Date(p.sc.start);}catch(e){}return new Date(+b-S.h*H-50*M);};
+const startFor=b=>{try{const p=planOf({pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:isoLocal(b),wz:S.wz||0,room:S.room||21,yt:S.yt||'f',rv:2});if(p&&p.sc&&p.sc.start)return new Date(p.sc.start);}catch(e){}return new Date(+b-S.h*H-50*M);};
 const feasible=b=>startFor(b)>=new Date(Date.now()-10*M);
 // Selbst gewählter Termin, der mit der Gehzeit nicht mehr aufgeht: Absicht bleibt, der Nutzer entscheidet
-const konflikt=()=>!S.cook&&!!S.bakeOwn&&!!S.bake&&!feasible(new Date(S.bake));
+const zeitKonf=()=>!S.cook&&!!S.bakeOwn&&!!S.bake&&!feasible(new Date(S.bake));
+// Vorteig lässt sich nicht innerhalb seiner Reifezeit außerhalb der Nachtruhe ansetzen
+const RP=b=>({pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:isoLocal(b),wz:S.wz||0,room:S.room||21,yt:S.yt||'f',rv:2});
+const nachtB=b=>!S.cook&&!!PFS[S.pf]&&!!planOf(RP(b)).sc.pfN;
+const nachtKonf=()=>!S.cook&&!!S.bake&&nachtB(new Date(S.bake));
+const konflikt=()=>zeitKonf()||nachtKonf();
+// nächstgelegene Essenszeit am selben Tag, die ohne nächtlichen Handgriff aufgeht
+function nachtAlt(b){for(let m=15;m<=360;m+=15)for(const v of [-m,m]){const x=new Date(+b+v*M);if(isoDate(x)===isoDate(b)&&x.getHours()>=11&&x.getHours()<23&&feasible(x)&&!nachtB(x))return x;}return null;}
 const hPasst=h=>{const h0=S.h;S.h=h;const ok=feasible(new Date(S.bake));S.h=h0;return ok;};
 const essTxt=B=>{const r=rel(B),hr=tm(B);const day=r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':Math.abs(B-Date.now())<6*864e5?DAYL[B.getDay()]:DAYL[B.getDay()]+', '+`${B.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][B.getMonth()]}`;return `${day} à ${hr}`;};
 let konfOn=false;
-function openKonf(){if(!konflikt()){render();return;}const b=new Date(S.bake),vorbei=+b<Date.now(),alt=!vorbei&&[48,24].some(h=>h<S.h&&hPasst(h));
+function openKonf(){if(!konflikt()){render();return;}const nk=!zeitKonf();['kfAlt','kfPf','kfNi'].forEach(i=>$(i).hidden=!nk);if(nk){openNacht();return;}const b=new Date(S.bake),vorbei=+b<Date.now(),alt=!vorbei&&[48,24].some(h=>h<S.h&&hPasst(h));
   $('kfT').textContent=vorbei?'Ta date est passée.':`${S.h} h, c’est trop juste.`;
   $('kfB').innerHTML=vorbei?`C’était prévu ${essTxt(b)}.`:`Ton repas reste prévu<br><b>${essTxt(b)}</b>.`;
   $('kfQ').textContent=alt?'Que veux-tu changer ?':vorbei?'Choisis une nouvelle date.':'Même une levée plus courte ne suffit plus. Il faut une date plus tardive.';
   $('kfGeh').hidden=!alt;$('kfWhen').className=alt?'btn kf-2':'cta';
   document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);$('konfSheet').hidden=false;document.body.classList.add('lock');}
+function openNacht(){const b=new Date(S.bake),q=PFS[S.pf],nx=nachtAlt(b),w=nightW();kfNx=nx;
+  $('kfT').textContent='Le préferment tombe pendant ton repos nocturne.';
+  $('kfB').innerHTML=`Ton repas reste prévu<br><b>${essTxt(b)}</b>.`;
+  $('kfQ').textContent=`Le préferment (${q.n}) mûrit ${q.lo}–${q.hi} h. Pour ce repas, il faudrait le lancer entre ${w[0]} h et ${w[1]} h. Que veux-tu changer ?`;
+  $('kfGeh').hidden=true;$('kfAlt').hidden=!nx;if(nx)$('kfAlt').textContent=`Manger à ${tm(nx)}`;$('kfWhen').className=nx?'btn kf-2':'cta';
+  document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);$('konfSheet').hidden=false;document.body.classList.add('lock');}
+let kfNx=null;
 function lateFeasible(d){for(let h=20;h<=22;h++){const x=withTime(d,h,0);if(feasible(x))return x;}return null;}
 function autoPick(){
   const t0=new Date();t0.setHours(0,0,0,0);
@@ -3376,15 +3410,17 @@ function renderWhen(){
   const sel=$('days').querySelector('[aria-pressed=true]');
   if(sel&&!renderWhen.scrolled){renderWhen.scrolled=1;sel.scrollIntoView({block:'nearest',inline:'center'});}
 }
+// Mit Vorteig: Gehzeit ist nur der Hauptteig. Zeiten aus dem echten Plan.
+function vorTxt(P,st){const {p,sc,R}=P;if(!R.pf)return '';const a=+(st||sc.start);return `Pâte ${p.h} h · ${R.pf.n} ${dur(Math.round((+sc.mixAt-a)/H*2)/2)} · en tout env. ${Math.round((+new Date(p.bake)-a)/H)} h`;}
 function render(){
   renderWhen();
-  P=planOf({pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:S.bake,wz:S.wz||0,room:S.room||21});
+  P=planOf({pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:S.bake,wz:S.wz||0,room:S.room||21,yt:S.yt||'f',rv:2});
   const {sc,R}=P;
   $('nOut').innerHTML=`${S.n}`;
   const bk=new Date(S.bake), rd=rel(bk), hrTxt=tm(bk);
   $('icWhen').innerHTML=`${DAY[bk.getDay()]} ${bk.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][bk.getMonth()]} · ${tm(bk)} <em>›</em>`;
   $('icPz').innerHTML=`${S.n} ${S.n>1?'pizzas':'pizza'} <em>›</em>`;{const DL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],r0=rel(bk),dw=r0==='Aujourd’hui'||r0==='Demain'?r0:DL[bk.getDay()];$('stSum').textContent=`${dw}, ${hrTxt} · ${S.n} ${S.n===1?'pâton':'pâtons'} · ${S.h} h`;$('plWhen').textContent=`${DAY[bk.getDay()]} ${bk.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][bk.getMonth()]} · ${tm(bk)}`;$('plPz').textContent=`${S.n}`;$('plGeh').textContent=`${S.h} h`;}$('icGeh').innerHTML=`${S.h} h de fermentation <em>›</em>`;
-  {const late=!feasible(new Date(S.bake));$('whenHint').textContent=late?`Trop tard : pour ${S.h} h de fermentation, il aurait fallu lancer la pâte ${(r=>r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':DAYL[sc.start.getDay()])(rel(sc.start))} à ${tm(sc.start)}. Choisis une heure plus tardive ou une fermentation plus courte.`:`Pour ${S.h} h de fermentation, tu lances la pâte ${(r=>r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':DAYL[sc.start.getDay()])(rel(sc.start))} à ${tm(sc.start)}.`;$('whenHint').classList.toggle('late',late);}
+  {const late=!feasible(new Date(S.bake));const nk=!late&&nachtKonf(),nx=nk&&nachtAlt(new Date(S.bake)),teig=S.pf&&S.pf!=='none'?'le préferment':'la pâte';$('whenHint').textContent=nk?'À cette heure, le préferment tombe pendant ton repos nocturne.'+(nx?` À ${tm(nx)}, ça marche.`:''):late?`Trop tard : pour ${S.h} h de fermentation, il aurait fallu lancer ${teig} ${(r=>r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':DAYL[sc.start.getDay()])(rel(sc.start))} à ${tm(sc.start)}. Choisis une heure plus tardive ou une fermentation plus courte.`:`Pour ${S.h} h de fermentation, tu lances ${teig} ${(r=>r==='Aujourd’hui'?'aujourd’hui':r==='Demain'?'demain':DAYL[sc.start.getDay()])(rel(sc.start))} à ${tm(sc.start)}.`;$('whenHint').classList.toggle('late',late||nk);}
   document.querySelectorAll('.today').forEach(e=>{const d=new Date();e.textContent=`${DAY[d.getDay()]} ${d.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][d.getMonth()]}`;});
   document.querySelectorAll('#hOpts .opt').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.h===S.h);b.disabled=konfOn&&!hPasst(+b.dataset.h);});$('hKonf').hidden=!konfOn;if(konfOn)$('hKonf').textContent=`Tu peux choisir ce qui tient encore : repas ${essTxt(bk)}.`;
   chips('wOpts',[250,280,300],'w',v=>v+' g');$('wDia').textContent=`env. Ø ${DIA[S.w]||30} cm`;
@@ -3424,13 +3460,14 @@ function render(){
   $('waterHint').textContent=+wc>Date.now()?'':'Un peu juste pour refroidir l’eau : ajoute quelques glaçons, et la pâte sera à la bonne température.';
   const al=[], now=new Date();
   const kf=konflikt();
-  const kfW=+bk<Date.now()?['Ta date est passée.','Choisir une nouvelle date']:['Ta date n’est plus tenable.','Ajuste la levée ou l’heure'];
+  const kfW=kf&&!zeitKonf()?['Le préferment tombe pendant ton repos nocturne.','Ajuster date, préferment ou repos nocturne']:+bk<Date.now()?['Ta date est passée.','Choisir une nouvelle date']:['Ta date n’est plus tenable.','Ajuste la levée ou l’heure'];
   if(kf)al.push(`<button class="al-card kf-card" data-konf><span class="al-t"><b>${kfW[0]}</b><span>${kfW[1]} <em>›</em></span></span></button>`);
   else if(sc.start<now-30*M)al.push(`<div class="alert bad"><b>Trop tard</b><span>Choisis une fermentation plus courte ou une heure plus tardive.</span></div>`);
   else if([sc.start,sc.fridgeIn,sc.portion,sc.accl].some(d=>d&&isNight(new Date(d)))){const NS=[['Pétrissage',sc.start],['Mise au frais',sc.fridgeIn],['Diviser',sc.portion],['Sortir',sc.accl]].filter(([,d])=>d&&isNight(new Date(d))),nw=nightW(),nl=NS[0][0],nt=new Date(NS[0][1]);al.push(`<button class="al-card" data-al-open="recSheet"><span class="al-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="al-t"><b>${nl} à ${tm(nt)} tombe pendant ton repos nocturne</b><span>de ${nw[0]} h à ${nw[1]} h, réglable dans Réglages <em>›</em></span></span></button>`);}
   if(R.total>5000)al.push(`<div class="alert"><b>${nf(R.total/1000,1)} kg de pâte</b><span>Pétris en deux fois.</span></div>`);
   $('alerts').innerHTML=al.join('');setTimeout(fitSatz,0);
   $('v-rezept').classList.toggle('konf',kf);
+  {const vt=vorTxt(P).replace(/ (?=h\b|\d|·)/g,'\u00a0'),v=S.cook||kf?'':vt;$('stVor').textContent=v;$('stVor').hidden=!v;$('hVor').textContent=vt;$('hVor').hidden=!R.pf;}
   $('alerts').onclick=e=>{if(e.target.closest('[data-konf]')){openKonf();return;}const b=e.target.closest('[data-al-open]');if(!b)return;const id=b.dataset.alOpen;$(id).hidden=false;document.body.classList.add('lock');if(id==='whenSheet'){renderWhen.scrolled=0;renderWhen();}};
   const running=!!S.cook;
   $('navDot').hidden=true;
@@ -3485,8 +3522,8 @@ const SHORT={knead:'Pétrir',fold:'Rabattre',fridge:'Au frigo',portion:'Diviser'
 function renderAblauf(){try{abNextUI();}catch(e){}
   const c=cookPlan(), now=new Date();
   let tl, info;
-  if(c){tl=c.tl;info=`Pâte lancée ${at(new Date(S.cook.start))}. Si tu coches une étape plus tôt ou plus tard, les horaires suivent.`;}
-  else{const st=buildSteps(P);tl=timeline(st,P.sc.start,{});tl.forEach(x=>x.cur=false);info=`Aperçu pour ${S.n} ${S.n===1?'pizza':'pizzas'} avec ${S.h} h de fermentation. « Lancer la pâte » ouvre le mode cuisson.`;}
+  if(c){tl=c.tl;info=`Pâte lancée ${at(new Date(S.cook.start))}. Si tu coches une étape plus tôt ou plus tard, les horaires suivent.`+(c.P.R.pf&&!S.cook.done.mix?` Le préferment est mûr : ${at(tl.find(x=>x.s.id==='mix').due)}.`:'');}
+  else{const st=buildSteps(P);tl=timeline(st,P.sc.start,{});tl.forEach(x=>x.cur=false);info=`Aperçu pour ${S.n} ${S.n===1?'pizza':'pizzas'} avec ${S.h} h de fermentation. « Lancer la pâte » ouvre le mode cuisson.`+(P.R.pf?` ${vorTxt(P)}. Le préferment est mûr : ${at(P.sc.mixAt)}.`:'');}
   // Teigschritte zusammenfassen
   const DOUGH=['mix'], rows=[];
   tl.forEach(x=>{
@@ -3539,7 +3576,7 @@ function startCook(){
   if(!S.cook&&window.TEMPASTO_NATIVE&&TEMPASTO_NATIVE.exactOk)TEMPASTO_NATIVE.exactOk().then(ok=>{if(!ok&&cookOpen){$('wkSheet').hidden=false;}});
   // Neuer Teig: „Rückgängig“ vom alten darf ihn nicht überschreiben
   {const u=document.querySelector('.toast .t-undo');if(u&&!S.cook)u.closest('.toast').hidden=true;}
-  if(!S.cook){const pre=+P.sc.start-Date.now()>60*1000;S.cook={pid:Date.now().toString(36),start:(pre?new Date(P.sc.start):new Date()).toISOString(),pre:pre?1:0,snap:{pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:S.bake,yt:S.yt||'f',wz:S.wz||0,km:S.km||'m',room:S.room||21},done:{},subs:{},alerted:{}};save();}
+  if(!S.cook){const pre=+P.sc.start-Date.now()>60*1000;S.cook={pid:Date.now().toString(36),start:(pre?new Date(P.sc.start):new Date()).toISOString(),pre:pre?1:0,snap:{pf:S.pf||'none',mix:S.mix||'tp',mixOwn:S.mixOwn,n:S.n,w:S.w,h:S.h,hy:S.hy,k:S.k,bake:S.bake,yt:S.yt||'f',wz:S.wz||0,km:S.km||'m',room:S.room||21,rv:2,pfH:P.sc.pfH},done:{},subs:{},alerted:{}};save();}
   openCook();
 }
 function openCook(){cookOpen=true;otRestore();if(!S.nonnaHi){S.nonnaHi=1;save();setTimeout(()=>{if(cookOpen)nzOpen(NZ_HI);},900);}if(S.view!=='rezept')setView('rezept');setTimeout(voiceUI,0);$('mini').hidden=true;document.body.classList.remove('has-mini');$('cook').hidden=false;document.body.classList.add('lock');view=null;renderCook();wakeOn();if(!iv)iv=setInterval(tickCook,1000);render();}
@@ -3697,6 +3734,7 @@ function cookNext(){
   if(act==='ack'){S.cook.ack[x.s.id]=1;save();renderCook();return;}
   if(act==='done'&&x&&x.s.id==='bake'&&pzTotal()>0){const got=PIZZAS.reduce((a,p)=>a+ovDone(p.id),0),tot=pzTotal(),bn=$('ckNext');if(got<tot&&!bn.dataset.sure){bn.dataset.sure=1;bn.textContent=`Seulement ${got} sur ${tot}. Terminer quand même ?`;setTimeout(()=>{delete bn.dataset.sure;if(bn.dataset.act==='done')bn.innerHTML=ICON.check+'Fait';},3000);return;}delete bn.dataset.sure;}
   {const pre1=S.cook.pre&&x===c.tl[0]&&+effDue(x)-Date.now()>30*M;if(act==='early'&&(pre1||cookState(x,new Date())==='long')&&!$('ckNext').dataset.sure){const bn=$('ckNext');bn.dataset.sure=1;bn.textContent='Sûr ? Touche encore';setTimeout(()=>{delete bn.dataset.sure;if(bn.dataset.act==='early')bn.textContent=pre1?'Commencer maintenant':'Continuer plus tôt';},3000);return;}}
+  if(act==='early'&&x.s.id==='pf'){const q=PFS[c.P.R.pf.k],fr=new Date(+c.P.sc.mixAt-q.hi*H);if(Date.now()<+fr){delete $('ckNext').dataset.sure;toast(`Trop tôt : le préferment peut mûrir ${q.hi} h au plus. Possible dès ${at(fr)}.`);renderCook();return;}}
   if(act==='early'){delete $('ckNext').dataset.sure;S.cook.early[x.s.id]=1;S.cook.ack[x.s.id]=1;save();renderCook();return;}
   const A=actsOf(x.s), i=subIdx(x.s.id);
   celebrate(()=>{if(i<A.length-1)S.cook.subs[x.s.id]={n:i+1};else S.cook.done[x.s.id]=new Date().toISOString();save();renderCook();});
@@ -3713,13 +3751,15 @@ function cookBack(){
   save(); renderCook();
 }
 function howOf(s,P2){
-  const {p,sc,R}=P2, part=Math.round(R.wY/3);
+  const {p,sc,R}=P2, part=Math.round((R.wY+yAmtM(R))/3);
   const F={cuoco:'#D3302A',nuvola:'#E58FA8',semola:'#E2B227'};
-  const pfY=t=>{const tk=R.pf&&yTrick(yAmtP(R),R.pf.W,200);return tk?`Dissous la levure dans l’eau ${t}. Si ta balance ne pèse que des grammes entiers : dissous ${tk.G} g de levure dans <b>${tk.D} g</b> d’eau, prends-en <b>${tk.w} g</b> et jette le reste.${tk.rest?` Ajoute encore <b>${tk.rest} g</b> d’eau.`:''}`:`Dissous la levure dans l’eau ${t}.`;};
+  const pfY=t=>`Dissous la levure dans l’eau ${t}.${yHow(yAmtP(R),R.pf.W)}`;
+  // wirkliche Reifezeit: ab dem Ansetzen bis zum geplanten Teigansetzen, nie kürzer als das Minimum
+  const pfT=()=>{const std=60*M,c=S.cook,a=c?c.done&&c.done.pf?+new Date(c.done.pf):Math.max(+new Date(c.start),Date.now()):+sc.start,e=Math.max(+sc.mixAt,a+PFS[R.pf.k].lo*std);return `Couvre et laisse mûrir ${R.pf.where} jusqu’à <b>${at(new Date(e))}</b> (environ ${Math.round((e-a)/std)} h).`;};
   const H={
     pf:R.pf?{need:[...R.pf.fl.map(f=>[f.n,`${g(f.g)} g`,f.c]),[`Eau, ${R.pf.w}`,`${g(R.pf.W)} g`],[yName(),`${yg(yAmtP(R))} g`]],
-      how:R.pf.k==='biga'?[pfY('froide'),'Mets la farine dans un saladier, ajoute l’eau avec la levure.','Mélange brièvement du bout des doigts jusqu’à ce que tout soit humide et grumeleux. Ne pétris pas.',`Couvre et laisse mûrir ${dur(sc.pfH)} ${R.pf.where}.`]
-        :[pfY('tiède'),'Incorpore la farine jusqu’à obtenir une pâte lisse et épaisse.',`Couvre et laisse mûrir ${dur(sc.pfH)} ${R.pf.where}.`],
+      how:R.pf.k==='biga'?[pfY('froide'),'Mets la farine dans un saladier, ajoute l’eau avec la levure.','Mélange brièvement du bout des doigts jusqu’à ce que tout soit humide et grumeleux. Ne pétris pas.',pfT()]
+        :[pfY('tiède'),'Incorpore la farine jusqu’à obtenir une pâte lisse et épaisse.',pfT()],
       crit:R.pf.k==='biga'?['grumeleux, sans farine sèche','couvert']:['mélangé et lisse','couvert'],
       tip:R.pf.k==='biga'?'La biga doit rester grumeleuse. Plus tard, elle sent un peu le yaourt : c’est bon signe.':'Le poolish est mûr quand il est plein de bulles et commence tout juste à retomber au centre.'}:{how:[]},
     mix:R.pf?{need:[[R.pf.n,`${g(R.pf.F+R.pf.W)} g`],['Eau, froide',`${g(R.wA+R.wY)} g`],...R.mfl.map(f=>[f.n,`${g(f.g)} g`,f.c]),[yName(),`${yg(yAmtM(R))} g`],['Sel',`${g(R.salt)} g`]],
@@ -3728,7 +3768,7 @@ function howOf(s,P2){
     {need:[['Eau, froide',`${g(R.water)} g`],...R.fl.map(f=>[f.n,`${g(f.g)} g`,f.c]),[yName(),`${yg(yAmt(R))} g`],['Sel',`${g(R.salt)} g`]],
       how:[R.fl.length>1?'Toutes les farines dans la cuve du pétrin.':'La farine dans la cuve du pétrin.',`Ajoute <b>${g(R.wA)} g</b> d’eau froide. Les <b>${g(R.wY)} g</b> restants serviront plus tard pour la levure.`,'2–3 minutes en vitesse 1, jusqu’à ce qu’il ne reste plus de farine sèche. Pas plus.','Couvre la cuve du pétrin et laisse reposer 30 minutes.'],
       crit:['aucune farine sèche','cuve du pétrin couverte'],tip:'Mets l’eau au frigo 2 heures avant. Froide, elle garde la pâte sous 25 °C pendant le pétrissage.'},
-    knead:{how:[...((tk=>tk?[`Dissous la levure dans <b>${g(R.wY)} g</b> d’eau froide. Si ta balance ne pèse que des grammes entiers : dissous ${tk.G} g de levure dans <b>${tk.D} g</b> d’eau froide, prends-en <b>${tk.w} g</b> et jette le reste.`]:[`Dissous la levure dans <b>${g(R.wY)} g</b> d’eau froide.`])(yTrick(yAmtM(R),R.wY))),`Verse l’eau à la levure en 3 fois <b>${part} g</b>, chaque ajout seulement quand le précédent est absorbé.`,'Pétris jusqu’à ce que la pâte se détache de la cuve du pétrin (3–4 min).',`Ajoute <b>${g(R.salt)} g</b> de sel en pluie, pétris 3 minutes.`,'Test du voile : étire la pâte finement. Si elle se déchire, pétris encore une minute et recommence, 4 minutes au plus.','Vérifie la température de la pâte. Entre 23 et 25 °C, c’est parfait.'],
+    knead:{how:[`Dissous la levure dans <b>${g(R.wY)} g</b> d’eau froide.${yHow(yAmtM(R),R.wY)}`,`Verse l’eau à la levure en 3 fois à peu près égales (environ <b>${part} g</b> chacune), chaque ajout seulement quand le précédent est absorbé.`,'Pétris jusqu’à ce que la pâte se détache de la cuve du pétrin (3–4 min).',`Ajoute <b>${g(R.salt)} g</b> de sel en pluie, pétris 3 minutes.`,'Test du voile : étire la pâte finement. Si elle se déchire, pétris encore une minute et recommence, 4 minutes au plus.','Vérifie la température de la pâte. Entre 23 et 25 °C, c’est parfait.'],
       fig:['fig-knead','Rugueuse, lisse, test du voile'],crit:['se détache bien de la cuve du pétrin','le test du voile réussit','pâte à 23–25 °C'],tip:'Le sel seulement quand la pâte se détache de la cuve du pétrin. Trop tôt, il freine le gluten et la pâte reste rugueuse.'},
     fold:{how:['Pose la pâte sur le plan de travail.','Rabats les quatre côtés vers le centre.','Retourne-la, côté lisse dessus, et couvre-la.'],crit:['surface tendue et lisse'],tip:'Encore rugueuse ? Rabats une deuxième fois après 15 minutes.'},
     fridge:{how:[...(sc.rtb?[]:['Rabats la pâte des quatre côtés vers le centre, retourne-la.']),'Toute la pâte dans la boîte huilée, couvercle fermé.','Au fond et en bas du frigo : c’est là que le froid est le plus régulier.'],
@@ -3890,7 +3930,7 @@ function openEnd(){
 function renderCheck(){
   const base=S.cook?cookP():P, {sc,R}=base, kEl=$('ckKnead'), yEl=$('ckYeast');
   const kneadDone=S.cook&&S.cook.done.knead?new Date(S.cook.done.knead):null;
-  const kStr=S.ckKnead||isoLocal(kneadDone||sc.T0), yG=S.ckYeast!=null?S.ckYeast:Math.round(yAmt(R)*100)/100;$('ckYL').textContent=yName()+' dans la pâte (g)';yEl.step='0.01';
+  const kStr=S.ckKnead||isoLocal(kneadDone||sc.T0), yG=S.ckYeast!=null?S.ckYeast:(d=>Math.round(yAmt(R)*d)/d)(yAmt(R)<.0995?1000:100);$('ckYL').textContent=yName()+' dans la pâte (g)';yEl.step=yAmt(R)<.0995?'0.001':'0.01';
   if(document.activeElement!==kEl)kEl.value=kStr;
   if(document.activeElement!==yEl)yEl.value=yG;
   const knead=new Date(kStr), B=new Date(base.p.bake), target=(B-knead)/H, yp=Math.max(0.0005,(ytNow()==='t'?yG*YDRY:yG)/R.F*100), rh0=readyAlong(base.p,target,R.yeast/R.F*100), fK=rh0>0&&target>0?target/rh0:1, RA=(a,b,c,d)=>readyAlong(a,b,c,d)*fK, rh=RA(base.p,target,yp), ready=new Date(+knead+rh*H), diff=target-rh;
@@ -4055,7 +4095,7 @@ function shopDataAll(){
   const dough=[
     ...R.fl.map(f=>({k:f.k,n:f.n,q:g(f.g+(f.k==='semola'?dust:0))+' g',g:'',s:[f.sub,f.k==='semola'?`dont ${dust} g pour fleurer`:''].filter(Boolean).join(' · ')})),
     ...(R.fl.some(f=>f.k==='semola')?[]:[{k:'semola',n:'Semola',q:g(dust)+' g',g:'',s:'Semoule de blé dur pour fleurer'}]),
-    yd?{k:'hefe',n:'Levure sèche',q:nf(ya,1)+' g',g:'',s:'1 sachet suffit'}:{k:'hefe',n:'Levure fraîche',q:nf(ya,1)+' g',g:'',s:'1 cube suffit, congèle le reste'},
+    yd?{k:'hefe',n:'Levure sèche',q:yg(ya)+' g',g:'',s:R.pf?'1 sachet suffit avec une balance de précision, sinon 2':'1 sachet suffit'}:{k:'hefe',n:'Levure fraîche',q:yg(ya)+' g',g:'',s:'1 cube suffit, congèle le reste'},
     {k:'salz',n:'Sel de mer fin',q:g(R.salt+sf.tom/100)+' g',g:'',s:sf.tom?`dont ${g(sf.tom/100)} g pour la sauce`:''},
   ];
   if(S.cook&&S.cook.done&&S.cook.done.mix){dough.splice(0,dough.length,{k:'semola',n:'Semola',q:g(dust)+' g',g:'',s:'Semoule de blé dur pour fleurer'});if(sf.tom)dough.push({k:'salz',n:'Sel de mer fin',q:g(sf.tom/100)+' g',g:'',s:'pour la sauce'});}
@@ -4161,7 +4201,7 @@ function copyList(){
 }
 function undoToast(m,fn){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML=`<span>${m}</span><button class="t-undo">Annuler</button>`;el.hidden=false;el.querySelector('.t-undo').onclick=()=>{el.hidden=true;fn();};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,10000);}
 const GL_FOTO={'Test du voile':'fig-knead','Test du doigt':'fig-fp'};
-const GLOSS={'Poolish':'Préferment liquide à parts égales de farine et d’eau avec très peu de levure. Il mûrit la veille et apporte plus d’arômes et une mie aérée.','Biga':'Préferment ferme avec environ moitié moins d’eau que de farine. Il reste grumeleux, mûrit au frais la veille et donne de la force à la pâte et un léger goût de noisette.','Repos nocturne':'Pendant cette plage horaire, Tempasto ne te prévoit aucune étape. Si le boulage tombe la nuit, l’appli le place la veille au soir ou le lendemain matin, et le temps au frigo s’ajuste. Si c’est le lancement de la pâte qui tombe la nuit, tu vois un message et tu peux décaler le dîner. Ce n’est pas un mode Ne pas déranger : comme aucune étape n’est prévue la nuit, aucun rappel n’arrive non plus.','Autolyse':'Farine et eau reposent 30 minutes sans levure ni sel. La farine s’imbibe, et la pâte devient ensuite plus lisse et plus facile à pétrir.','Pointage':'La pâte lève en un seul morceau, avant d’être divisée en pâtons.','Apprêt':'Les pâtons continuent de lever après la division, en général au frigo.','Pâtons':'Les boules de pâte pesées : chacune deviendra une pizza.','Pâton':'Une boule de pâte pesée qui devient une pizza.','Pousse':'Jusqu’où la pâte a levé. À 100 %, elle est prête à enfourner. Tu le vérifies avec le test du doigt.','tempérer':'Les pâtons sortent du frigo et reviennent à température ambiante. Ils deviennent souples et se façonnent bien.','Test du voile':'Étire un morceau de pâte finement entre tes doigts. S’il devient presque transparent sans se déchirer, c’est assez pétri.','Test du doigt':'Enfonce légèrement un doigt dans le pâton. Si le creux remonte lentement, il est prêt. S’il remonte tout de suite : attends encore. S’il reste marqué : enfourne tout de suite.','bouler':'Tire le pâton vers toi sur le plan avec les deux mains en le tournant, jusqu’à ce que la surface soit tendue.','Semola':'Blé dur moulu finement (semola rimacinata). Dans la pâte pour le croquant, sur le plan et la pelle pour que rien ne colle.'};
+const GLOSS={'Poolish':'Préferment liquide à parts égales de farine et d’eau avec très peu de levure. Il mûrit la veille et apporte plus d’arômes et une mie aérée.','Biga':'Préferment ferme avec environ moitié moins d’eau que de farine. Il reste grumeleux, mûrit au frais la veille et donne de la force à la pâte et un léger goût de noisette.','Repos nocturne':'Pendant cette plage horaire, Tempasto ne te prévoit aucune étape. Si le boulage tombe la nuit, l’appli le place la veille au soir ou le lendemain matin, et le temps au frigo s’ajuste. Si c’est le lancement de la pâte qui tombe la nuit, tu vois un message et tu peux décaler le dîner. Un préferment ne mûrit jamais plus longtemps que prévu juste pour éviter la nuit : l’app te demande alors quoi faire. Ce n’est pas un mode Ne pas déranger : comme aucune étape n’est prévue la nuit, aucun rappel n’arrive non plus.','Autolyse':'Farine et eau reposent 30 minutes sans levure ni sel. La farine s’imbibe, et la pâte devient ensuite plus lisse et plus facile à pétrir.','Pointage':'La pâte lève en un seul morceau, avant d’être divisée en pâtons.','Apprêt':'Les pâtons continuent de lever après la division, en général au frigo.','Pâtons':'Les boules de pâte pesées : chacune deviendra une pizza.','Pâton':'Une boule de pâte pesée qui devient une pizza.','Pousse':'Jusqu’où la pâte a levé. À 100 %, elle est prête à enfourner. Tu le vérifies avec le test du doigt.','tempérer':'Les pâtons sortent du frigo et reviennent à température ambiante. Ils deviennent souples et se façonnent bien.','Test du voile':'Étire un morceau de pâte finement entre tes doigts. S’il devient presque transparent sans se déchirer, c’est assez pétri.','Test du doigt':'Enfonce légèrement un doigt dans le pâton. Si le creux remonte lentement, il est prêt. S’il remonte tout de suite : attends encore. S’il reste marqué : enfourne tout de suite.','bouler':'Tire le pâton vers toi sur le plan avec les deux mains en le tournant, jusqu’à ce que la surface soit tendue.','Semola':'Blé dur moulu finement (semola rimacinata). Dans la pâte pour le croquant, sur le plan et la pelle pour que rien ne colle.'};
 const GLRE=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÀ-ÿ])','i');
 function glossify(el){if(!el)return;const seen=new Set(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.gl,button,b.kr-n,svg,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const L=[];let n;while(n=w.nextNode())L.push(n);
   L.forEach(t=>{const m=t.nodeValue.match(GLRE);if(!m||seen.has(m[2]))return;seen.add(m[2]);const i=m.index+m[1].length,a=t.splitText(i);a.nodeValue=a.nodeValue.slice(m[2].length);const b=document.createElement('button');b.className='gl';b.dataset.gl=m[2];b.textContent=m[2];t.after(b);});}
@@ -4183,7 +4223,7 @@ $('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)retur
 $('bTime').onchange=()=>{const v=$('bTime').value;if(!v)return;const [h,m]=v.split(':').map(Number);const x=withTime(new Date(S.bake),h,m);if(!feasible(x)){toast('Trop tôt pour cette fermentation');return;}S.bake=isoLocal(x);S.bakeOwn=1;render();};
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='kochen'){openPlan();}else setView(v);});
 function planText(){const c=cookPlan(),P0=c?c.P:P,R=P0.R,p=P0.p,B=new Date(p.bake),DL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-  const L=[`Pâte à pizza pour ${p.n} × ${p.w} g, ${p.h} h de fermentation`,`Dîner : ${DL[B.getDay()]} ${B.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][B.getMonth()]}, ${tm(B)}`,'','Ingrédients',
+  const L=[`Pâte à pizza pour ${p.n} × ${p.w} g, ${p.h} h de fermentation`,...(R.pf?[vorTxt(P0,S.cook&&S.cook.start?new Date(S.cook.start):null)]:[]),`Dîner : ${DL[B.getDay()]} ${B.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][B.getMonth()]}, ${tm(B)}`,'','Ingrédients',
     ...R.fl.map(f=>`${f.n} ${g(f.g)} g`),`Eau froide ${g(R.water)} g`,`${yName()} ${yg(yAmt(R))} g`,`Sel ${g(R.salt)} g`,...(R.pf?['',`Dont préferment (${R.pf.k==='biga'?'biga':'poolish'}), la veille`,...R.pf.fl.map(f=>`${f.n} ${g(f.g)} g`),`Eau, ${R.pf.w} ${g(R.pf.W)} g`,`${yName()} ${yg(yAmtP(R))} g`]:[]),'','Planning'];
   (window.__shareRows||[]).forEach(r=>L.push(`${DAY[r.d.getDay()]} ${r.d.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][r.d.getMonth()]} ${tm(r.d)}  ${r.t}`));
   L.push('','Planifié avec Tempasto');return L.join('\n');}
@@ -4300,6 +4340,10 @@ $('helpBack').onclick=()=>setView(lastView||'rezept');
 
 
 $('kfGeh').onclick=()=>{$('konfSheet').hidden=true;konfOn=true;render();$('gehSheet').hidden=false;};
+{const zu=()=>{$('konfSheet').hidden=true;document.body.classList.remove('lock');};
+ $('kfAlt').onclick=()=>{if(!kfNx)return;S.bake=isoLocal(kfNx);S.bakeOwn=1;zu();render();toast(`Nouvel horaire : ${at(new Date(S.bake))}`);};
+ $('kfPf').onclick=()=>{S.pf='none';zu();render();toast('Planifié sans préferment');};
+ $('kfNi').onclick=()=>{$('konfSheet').hidden=true;$('recSheet').hidden=false;};}
 $('kfWhen').onclick=()=>{$('konfSheet').hidden=true;renderWhen.scrolled=0;render();$('whenSheet').hidden=false;};
 new MutationObserver(()=>{if($('gehSheet').hidden&&konfOn){konfOn=false;render();}}).observe($('gehSheet'),{attributes:true,attributeFilter:['hidden']});
 $('v-einkauf').addEventListener('click',e=>{
@@ -4548,7 +4592,7 @@ renderTpl();
   T(fin,4700);
 })();
 
-window.__tempasto={schedule,yeastPct,recipe,readyHours,buildSteps,timeline,planOf};
+window.__tempasto={yTrick,schedule,yeastPct,recipe,readyHours,buildSteps,timeline,planOf};
 // Für die Android-App: Erinnerungen und Zurück-Taste
 window.TEMPASTO_APP={notifEvents,live:liveInfo,openCook(){if(S.cook&&!cookOpen)openCook();},
   stepDone(id,pid){if(!S.cook||(pid||'')!==(S.cook.pid||''))return;const c=cookPlan(),x=c&&c.tl.find(y=>y.cur);if(!x||x.s.id!==id)return;S.cook.ack[x.s.id]=1;S.cook.done[x.s.id]=new Date().toISOString();delete S.cook.subs[x.s.id];save();if(cookOpen)renderCook();else render();toast(`${x.s.t} : fait`);},
