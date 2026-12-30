@@ -1,5 +1,12 @@
 # HTML-Texte es (alt, neu)
-P=[('<button class="go-later" data-close>Abbrechen, nichts ändern</button>', '<button class="go-later" data-close>Cancelar, no cambiar nada</button>'),
+P=[('<p class="lv-k">Plan läuft</p>', '<p class="lv-k">Plan en marcha</p>'),
+('Als Nächstes<i>.</i>', 'A continuación<i>.</i>'),
+('id="lvGo">Backmodus öffnen<', 'id="lvGo">Abrir el modo horneado<'),
+('<span>Ganzer Zeitplan</span>', '<span>Todo el horario</span>'),
+('id="lvShift">Später dran?<', 'id="lvShift">¿Vas con retraso?<'),
+('id="pzOwn">+ Eigene Pizza<', 'id="pzOwn">+ Tu propia pizza<'),
+('id="selT">Deine Auswahl.<', 'id="selT">Tu selección.<'),
+('<button class="go-later" data-close>Abbrechen, nichts ändern</button>', '<button class="go-later" data-close>Cancelar, no cambiar nada</button>'),
 ('id="kfGeh">Gehzeit prüfen<', 'id="kfGeh">Revisar la fermentación<'),
 ('id="kfWhen">Termin ändern<', 'id="kfWhen">Cambiar fecha<'),
 ('id="shiftOk" data-close>Übernehmen<', 'id="shiftOk" data-close>Aplicar<'),

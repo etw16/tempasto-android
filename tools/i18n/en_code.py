@@ -30,7 +30,7 @@ P=[
 (")(?![A-Za-zÄÖÜäöüß])','');",")(?![A-Za-zÄÖÜäöüß])','i');",1),
 ("${bsTxt(o)} pro Pizza</small>","${bsTxt(o)} per pizza</small>",2),
 ("hrTxt=bk.getMinutes()?tm(bk)+' Uhr':bk.getHours()+' Uhr';","hrTxt=tm(bk);",1),
-("hr=B.getMinutes()?tm(B)+' Uhr':B.getHours()+' Uhr';","hr=tm(B);",1),
+("hr=B.getMinutes()?tm(B)+' Uhr':B.getHours()+' Uhr';","hr=tm(B);",2),
 ("$('stAm').textContent=dd===0||dd===1?'':dd>=7&&dd<14?'am nächsten':'am';","$('stAm').textContent=dd===0||dd===1?'':dd>=7&&dd<14?'next':'on';{const vb=$('stAm').previousSibling;if(vb&&vb.nodeType===3)vb.nodeValue=B.getHours()<17?'Lunch is ':'Dinner is ';}",1),
 ("MON=['1.','2.','3.','4.','5.','6.','7.','8.','9.','10.','11.','12.'];","MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];",1),
 ("const tm=d=>pad(d.getHours())+':'+pad(d.getMinutes());","const tm=d=>{const h=d.getHours();return (h%12||12)+':'+pad(d.getMinutes())+' '+(h<12?'AM':'PM');};",1),

@@ -748,3 +748,18 @@
 #eeec03	'Ajusta la fermentación o la hora'
 #8e719a	'Revisar fecha'
 #f90507	'Tus datos estaban dañados. Queda una copia en el dispositivo.'
+#c6ed4c	'Todos los pasos están hechos.'
+#06d2eb	'Hasta el siguiente paso'
+#5e8d38	`Antes: agua a la nevera, ${at(new Date(w.at))}`
+#9a0ba9	'El agua ya debería estar en la nevera.'
+#a7549f	'El horno se está calentando.'
+#f18e5e	'Ahora no tienes que hacer nada.'
+#9d2603	'Se acabó la pausa. Ahora te toca a ti.'
+#605db1	'Ahora toca esto.'
+#ddc821	`La cena: ${hr}`
+#e9f375	`${c.P.p.n} ${c.P.p.n===1?'pizza':'pizzas'} · ${c.P.p.h} horas`
+#4cdf12	`<div class="pzst"><button data-pz="${p.id}" data-d="-1" aria-label="${p.n} una menos"${c?'':' disabled'}>−</button><output>${c}</output><button data-pz="${p.id}" data-d="1" aria-label="${p.n} una más"${pzTotal()>=S.n?' class="full"':''}>+</button></div>`
+#64e51f	`<div class="card${c?' on':''}" data-id="${p.id}"><div class="tagrow"><span class="tag ${tagCls[p.tag]||''}">${p.tag}${p.dessert?' · sin salsa':''}</span><span class="pos mono">${i+1} / ${L.length}</span></div>${pizzaSVG(p)}<h3>${p.n}</h3>${p.by?`<span class="by">${p.by}</span>`:''}${zutTxt(p)}<div class="pz-sel"><span>Elegidas</span>${pzStep(p,c)}</div>${p.own?`<button class="own-del" data-owndel="${p.id}" aria-label="Borrar la pizza propia">Borrar</button>`:''}</div>`
+#36b925	`${tot} de ${n}`
+#85e153	`${tot} de ${n} pizzas planificadas, abrir la selección`
+#e28f68	'<p class="sel-e">Aún no has elegido ninguna pizza.</p>'
