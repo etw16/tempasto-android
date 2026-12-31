@@ -57,7 +57,8 @@
   var SB=reg('SystemBars'), bSig='';
   window.TEMPASTO_NATIVE={
     // Zeichen der Systemleisten: oben und unten getrennt, dunkler Grund = helle Zeichen
-    bars:function(o,u){var g=o+'|'+u;if(g===bSig)return;bSig=g;try{Promise.resolve(SB.setStyle({bar:'StatusBar',style:o?'DARK':'LIGHT'})).catch(function(){});Promise.resolve(SB.setStyle({bar:'NavigationBar',style:u?'DARK':'LIGHT'})).catch(function(){});}catch(e){}},
+    // Vor Version 140 füllt die Webansicht die Leisten nicht. Dort liegt immer der dunkle Fenstergrund, also immer helle Zeichen.
+    bars:function(o,u){if(+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||999)<140)o=u=true;var g=o+'|'+u;if(g===bSig)return;bSig=g;try{Promise.resolve(SB.setStyle({bar:'StatusBar',style:o?'DARK':'LIGHT'})).catch(function(){});Promise.resolve(SB.setStyle({bar:'NavigationBar',style:u?'DARK':'LIGHT'})).catch(function(){});}catch(e){}},
     shareText:async function(t){if(!SH)return false;try{await SH.share({text:t,dialogTitle:T[0]});}catch(e){if(!/cancel/i.test((e&&e.message)||''))return false;}return true;},
     save:async function(name,blob){
       try{var r=await FS.writeFile({path:name,data:await b64(blob),directory:'CACHE'});
