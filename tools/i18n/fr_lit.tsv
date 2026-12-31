@@ -814,7 +814,7 @@
 #94a59e	`À acheter frais · ${freshWhen}`
 #8b7fbd	'Pause'
 #e255fc	`<span>${DAYL[B.getDay()]}, ${tm(B)}</span>${PZ_O}`
-#69158e	`Une bonne pâte demande du temps. Maintenant, la soirée est à vous.<span class="fin-z"><span><b class="mono">${c.P.p.h} h</b><small>Levée</small></span><span><b class="mono">${c.P.p.n}</b><small>${c.P.p.n===1?'pizza':'pizzas'}</small></span></span>`
+#69158e	`Une bonne pâte demande du temps. Maintenant, la soirée est à vous.<span class="fin-z"><span><b class="mono">${c.P.p.h} h</b><small>Fermentation</small></span><span><b class="mono">${c.P.p.n}</b><small>${c.P.p.n===1?'pizza':'pizzas'}</small></span></span>`
 #297053	`C’est parti · ${rr}`
 #92e5b6	`Début à ${tm(d)}`
 #a9698c	`${rr} · encore ${cdLong(d-now)}`

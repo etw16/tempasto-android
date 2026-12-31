@@ -4267,7 +4267,7 @@ function setCook(st,x,c,now){nzUpd(st,x);setTimeout(()=>{glossify($('ckD'));glos
   $('ckEnd').hidden=st==='fin';
   if(st==='fin'){
     cen.innerHTML=fotoHTML('04_buon_appetito');
-    $('ckT').textContent='Buon appetito!';$('ckD').innerHTML=`Une bonne pâte demande du temps. Maintenant, la soirée est à vous.<span class="fin-z"><span><b class="mono">${c.P.p.h} h</b><small>Levée</small></span><span><b class="mono">${c.P.p.n}</b><small>${c.P.p.n===1?'pizza':'pizzas'}</small></span></span>`+(SUPPORT_URL?`<button class="sup-link" data-sheet-open="supSheet">Soutenir Tempasto</button>`:'');
+    $('ckT').textContent='Buon appetito!';$('ckD').innerHTML=`Une bonne pâte demande du temps. Maintenant, la soirée est à vous.<span class="fin-z"><span><b class="mono">${c.P.p.h} h</b><small>Fermentation</small></span><span><b class="mono">${c.P.p.n}</b><small>${c.P.p.n===1?'pizza':'pizzas'}</small></span></span>`+(SUPPORT_URL?`<button class="sup-link" data-sheet-open="supSheet">Soutenir Tempasto</button>`:'');
     btn.className='cta';btn.textContent='Planifier une nouvelle pâte';btn.dataset.act='finish';arc.style.strokeDashoffset=0;
     if(!S.cook.counted){S.cook.counted=1;S.bakes=(S.bakes||0)+1;save();}
     return;
