@@ -831,3 +831,14 @@
 #2e0bcf	`New time: ${at(new Date(S.bake))}`
 #004853	'Now planned without a preferment'
 #3b2a17	`Cover and leave to ripen ${R.pf.where} until <b>${at(new Date(e))}</b> (about ${Math.round((e-a)/std)} h).`
+#9d0f78	`<span class="st-d">${day} at</span> <span class="st-t">${z[0]}</span><span class="st-u"> ${z[1]||''}</span>`
+#7f99a0	'Eat pizza'
+#6d9652	`<span class="st-r ${n.st}${late?' late':''}" data-ph="${n.ph||''}">${n.st==='ziel'?PZ_O:'<i></i>'}<span><b>${n.l}</b><span class="mono">${late&&!on?'now':dShort(n.d)}</span></span></span>`
+#e4a8d6	`<div class="pk-r${r.done?' done':''}${r.cur?' cur':''}${r.hl?' hl':''}" data-ph="${r.wait?r.wait.cold?'cold':'warm':r.hl?'hot':''}"><span class="bn">${r.t==='Take out'?(sub?'Take out':'Out of the fridge'):r.t==='Fold, into the fridge'?'Fold':(NAME[r.t]||r.t)} ${sub}</span><i></i><span class="bt">${tm(r.d)}</span></div>`
+#d5172c	`<div class="pk-r ziel"><span class="bn">Eat pizza</span>${PZ_O}<span class="bt">${tm(ziel)}</span></div></div>`
+#895a12	` · ${n} ${n===1?'pizza':'pizzas'}`
+#d709e8	`${c.P.p.h} h rise`
+#6e22c0	'Plan complete'
+#d3696e	'Buy now'
+#94a59e	`Buy fresh · ${freshWhen}`
+#8b7fbd	'Rest'

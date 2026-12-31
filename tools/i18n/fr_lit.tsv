@@ -802,3 +802,14 @@
 #2e0bcf	`Nouvel horaire : ${at(new Date(S.bake))}`
 #004853	'Planifié sans préferment'
 #3b2a17	`Couvre et laisse mûrir ${R.pf.where} jusqu’à <b>${at(new Date(e))}</b> (environ ${Math.round((e-a)/std)} h).`
+#9d0f78	`<span class="st-d">${day} à</span> <span class="st-t">${z[0]}</span><span class="st-u"> ${z[1]||''}</span>`
+#7f99a0	'À table'
+#6d9652	`<span class="st-r ${n.st}${late?' late':''}" data-ph="${n.ph||''}">${n.st==='ziel'?PZ_O:'<i></i>'}<span><b>${n.l}</b><span class="mono">${late&&!on?'maintenant':dShort(n.d)}</span></span></span>`
+#e4a8d6	`<div class="pk-r${r.done?' done':''}${r.cur?' cur':''}${r.hl?' hl':''}" data-ph="${r.wait?r.wait.cold?'cold':'warm':r.hl?'hot':''}"><span class="bn">${r.t==='Sortir'?(sub?'Sortir':'Sortir du frigo'):r.t==='Rabattre, au frigo'?'Rabattre':(NAME[r.t]||r.t)} ${sub}</span><i></i><span class="bt">${tm(r.d)}</span></div>`
+#d5172c	`<div class="pk-r ziel"><span class="bn">À table</span>${PZ_O}<span class="bt">${tm(ziel)}</span></div></div>`
+#895a12	` · ${n} ${n===1?'pizza':'pizzas'}`
+#d709e8	`${c.P.p.h} h de fermentation`
+#6e22c0	'Plan terminé'
+#d3696e	'À acheter maintenant'
+#94a59e	`À acheter frais · ${freshWhen}`
+#8b7fbd	'Pause'

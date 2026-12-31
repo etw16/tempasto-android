@@ -115,7 +115,7 @@
 #c28208	'Ver el horario'
 #207656	`Tu masa: de ${lw(at(new Date(Math.min(+new Date(S.cook.start),...c.tl.map(t=>t.doneAt?+new Date(t.doneAt):Infinity)))))} a ${lw(at(c.tl[c.tl.length-1].doneAt))}.`
 #bed65a	`<br><button class="sup-link" data-sheet-open="supSheet">¿Te ha gustado? Apoya Tempasto ♥</button>`
-#8b95e8	'Planificar una nueva masa'
+#8b95e8	'Planificar otra masa'
 #e6756b	`<b>Listo cuando:</b> `
 #c0bec5	'Hecho'
 #7dead3	`${a.t}. ${a.a?a.a+' '+(a.u||'')+'. ':''}${a.li?a.li.map(r=>r[0]+' '+r[1]).join('. ')+'. ':''}${a.d||''}${(()=>{const hw=howOf(x.s,c.P);return hw.crit&&i===A.length-1?' Listo cuando: '+hw.crit.join(', ')+'.':''})()}`
@@ -804,3 +804,14 @@
 #2e0bcf	`Nueva hora: ${at(new Date(S.bake))}`
 #004853	'Ahora planificado sin prefermento'
 #3b2a17	`Tapa y deja madurar ${R.pf.where} hasta <b>${at(new Date(e))}</b> (unas ${Math.round((e-a)/std)} h).`
+#9d0f78	`<span class="st-d">${day} a las</span> <span class="st-t">${z[0]}</span><span class="st-u"> ${z[1]||''}</span>`
+#7f99a0	'A la mesa'
+#6d9652	`<span class="st-r ${n.st}${late?' late':''}" data-ph="${n.ph||''}">${n.st==='ziel'?PZ_O:'<i></i>'}<span><b>${n.l}</b><span class="mono">${late&&!on?'ahora':dShort(n.d)}</span></span></span>`
+#e4a8d6	`<div class="pk-r${r.done?' done':''}${r.cur?' cur':''}${r.hl?' hl':''}" data-ph="${r.wait?r.wait.cold?'cold':'warm':r.hl?'hot':''}"><span class="bn">${r.t==='Sacar'?(sub?'Sacar':'Fuera de la nevera'):r.t==='Plegar, a la nevera'?'Plegar':(NAME[r.t]||r.t)} ${sub}</span><i></i><span class="bt">${tm(r.d)}</span></div>`
+#d5172c	`<div class="pk-r ziel"><span class="bn">A la mesa</span>${PZ_O}<span class="bt">${tm(ziel)}</span></div></div>`
+#895a12	` · ${n} ${n===1?'pizza':'pizzas'}`
+#d709e8	`${c.P.p.h} h de fermentación`
+#6e22c0	'Plan terminado'
+#d3696e	'Comprar ahora'
+#94a59e	`Comprar fresco · ${freshWhen}`
+#8b7fbd	'Pausa'

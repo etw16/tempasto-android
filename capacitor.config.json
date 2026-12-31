@@ -3,7 +3,7 @@
   "appName": "Tempasto",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#F3F4EF",
+    "backgroundColor": "#F6F0E6",
     "minWebViewVersion": 80
   },
   "plugins": {

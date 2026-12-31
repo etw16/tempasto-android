@@ -32,7 +32,7 @@ def page(srcfile,out,lang):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 {title}
-<style>{css}html,body{{background:#F3F4EF}}</style>
+<style>{css}html,body{{background:#F6F0E6}}</style>
 <script>window.TEMPASTO_PAGES={{de:'index.html',en:'en.html',it:'it.html',fr:'fr.html',es:'es.html'}};</script>
 <script src="capacitor.js"></script>
 <script src="bridge.js"></script>
