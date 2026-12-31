@@ -54,7 +54,10 @@
    fr:['Partager le plan','Enregistrer ou partager','Ça n’a pas marché','Plan de pâte','Rappels pour les étapes de la pâte','Fait','+10 min','Réveil','Sonne quand une étape de la pâte arrive','Prochaine étape'],
    es:['Compartir el plan','Guardar o compartir','No ha funcionado','Plan de masa','Recordatorios de los pasos de la masa','Hecho','+10 min','Alarma','Suena cuando toca un paso de la masa','Siguiente paso']}[LG]||null;
   if(!T)T=['Plan teilen','Speichern oder teilen','Das hat nicht geklappt','Backplan','Erinnerungen an die Teigschritte','Erledigt','+10 Min','Wecker','Klingelt, wenn ein Teigschritt dran ist','Nächster Schritt'];
+  var SB=reg('SystemBars'), bSig='';
   window.TEMPASTO_NATIVE={
+    // Zeichen der Systemleisten: oben und unten getrennt, dunkler Grund = helle Zeichen
+    bars:function(o,u){var g=o+'|'+u;if(g===bSig)return;bSig=g;try{Promise.resolve(SB.setStyle({bar:'StatusBar',style:o?'DARK':'LIGHT'})).catch(function(){});Promise.resolve(SB.setStyle({bar:'NavigationBar',style:u?'DARK':'LIGHT'})).catch(function(){});}catch(e){}},
     shareText:async function(t){if(!SH)return false;try{await SH.share({text:t,dialogTitle:T[0]});}catch(e){if(!/cancel/i.test((e&&e.message)||''))return false;}return true;},
     save:async function(name,blob){
       try{var r=await FS.writeFile({path:name,data:await b64(blob),directory:'CACHE'});

@@ -815,3 +815,22 @@
 #d3696e	'Comprar ahora'
 #94a59e	`Comprar fresco · ${freshWhen}`
 #8b7fbd	'Pausa'
+#e255fc	`<span>${DAYL[B.getDay()]}, ${tm(B)}</span>${PZ_O}`
+#69158e	`Una buena masa necesita tiempo. Ahora la noche es vuestra.<span class="fin-z"><span><b class="mono">${c.P.p.h} h</b><small>Fermentación</small></span><span><b class="mono">${c.P.p.n}</b><small>${c.P.p.n===1?'pizza':'pizzas'}</small></span></span>`
+#297053	`Empieza · ${rr}`
+#92e5b6	`Inicio a las ${tm(d)}`
+#a9698c	`${rr} · quedan ${cdLong(d-now)}`
+#d9a1b9	`<span class="kr-l">Retomas</span><b class="kr-n">${tm(d)}</b><span class="kr-u">${rr}</span>`
+#3fe8ce	`hasta las ${tm(d)}`
+#696b82	'Organiza tu noche de pizza. Elige las pizzas. Tempasto te acompaña desde la compra hasta la última pizza que salga del horno.'
+#971a76	`<div class="ot${t>=BS?' done':''}${msg==='¡Gira!'?' turn':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" class="ot-tr" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(left/BS)).toFixed(1)}" transform="rotate(-90 30 30)"/></svg><div><b>${o.name}</b><span>${msg}</span></div><span class="ot-n">${Math.floor(L/60)}:${String(L%60).padStart(2,'0')}</span><button class="ot-x" data-ots="${i}" aria-label="Parar el temporizador">✕</button></div>`
+#805297	`<p class="hw-p">El plan y todos los recordatorios se detienen. Tus pizzas, la lista de la compra y tus ajustes se mantienen.</p><div class="hw-btns"><button class="cta" id="endNo">Seguir</button><button class="cta soft warn" id="endYes">Sí, cancelar</button></div>`
+#00fa20	`<div class="tk-emptyart"><span class="ebox" aria-hidden="true"><span class="ebox-w"><span class="ebox-b"><span class="ebox-base"><i class="st"></i><i class="cr" style="left:28%;top:62%"></i><i class="cr" style="left:64%;top:30%"></i><i class="cr" style="left:56%;top:72%"></i></span><span class="ebox-lid"></span></span></span></span><b>¿Qué le ponemos?</b><span>La masa y la salsa ya están en la lista. Elige tus pizzas y se añaden los ingredientes.</span><button data-go="pizzen">Elegir pizzas</button></div>`
+#5b05f2	'Para 1 pizza'
+#6a7925	`Para ${n} pizzas`
+#d6265b	`<div class="card${c?' on':''}" data-id="${p.id}"><div class="tagrow"><span class="tag ${tagCls[p.tag]||''}">${p.tag}${p.dessert?' · sin salsa':''}</span><span class="pos mono">${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</span></div>${pzBild(p)}<h3>${p.n}</h3>${p.by?`<span class="by">${p.by}</span>`:''}${zutTxt(p)}<div class="pz-sel"><span>Elegidas</span>${pzStep(p,c)}</div>${p.own?`<button class="own-del" data-owndel="${p.id}" aria-label="Borrar la pizza propia">Borrar</button>`:''}</div>`
+#723283	`${got} de ${all.length} comprados`
+#d03658	'Oscuro'
+#c6d9d3	'Claro'
+#bd3370	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}" aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Seleccionado</em></span><span class="lk-r" aria-hidden="true"></span></button>`
+#6556c3	'El idioma y la apariencia se conservan'

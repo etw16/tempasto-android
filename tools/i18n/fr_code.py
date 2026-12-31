@@ -9,7 +9,6 @@ _N={
 "const tagCls":"const tagCls={Épicée:'hot',Dessert:'bianca',Vegan:'veg',Fraîche:'veg',Végétarienne:'veg'};",
 "!/^Ab /":"!/^Direction /.test(x.s.t)",
 "r.wait.txt.replace":"r.wait.txt.replace(/ (au frigo|à température ambiante)$/,'')",
-"||/^Teig ruht/":"||/^La pâte repose/.test(x.s.wait)?'':x.s.wait+'. ';",
 "/^(Heute":"/^(Aujourd’hui|Demain|Hier)/",
 "/Backen|BACKEN/":"/Enfourner|ENFOURNER/.test(r.t)",
 "/\\b(weiter":"/\\b(suivant|fait|fini|go|okay|ok)\\b/",

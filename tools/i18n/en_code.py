@@ -13,7 +13,6 @@ P=[
  "const tagCls={Spicy:'hot',Dessert:'bianca',Vegan:'veg',Fresh:'veg',Vegetarian:'veg'};",1),
 ("!/^Ab /.test(x.s.t)","!/^Off /.test(x.s.t)",1),
 ("r.wait.txt.replace(/ (kalt|Raumtemperatur)$/,'')","r.wait.txt.replace(/ (cold|room temperature)$/,'')",1),
-("||/^Teig ruht/.test(x.s.wait)?'':x.s.wait+'. ';","||/^Dough rest/.test(x.s.wait)?'':x.s.wait+'. ';",1),
 ("/Backen|BACKEN/.test(r.t)","/Bake|BAKE/.test(r.t)",1),
 ("/\\b(weiter|erledigt|fertig|los|okay|ok)\\b/","/\\b(next|done|finished|go|okay|ok)\\b/",1),
 ("/zurück/.test(t)","/\\bback\\b/.test(t)",1),
