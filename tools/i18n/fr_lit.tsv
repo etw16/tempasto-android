@@ -872,3 +872,23 @@
 #d45817	'À acheter frais'
 #2baee6	`<p class="ek-h">${`À acheter frais · ${freshWhen}`}</p>`
 #17b071	`Placard (${D.pan.length})`
+#ff4b79	`<h2 class="ck-title" id="ckT"></h2><p class="ck-m" id="ckM" hidden></p><p class="ck-w mono" id="ckW" hidden></p><div class="ck-ru" id="ckRu" hidden><p class="ck-u" id="ckU" hidden></p><b class="ck-z" id="ckZ"></b><p class="ck-u2" id="ckU2" hidden></p><span class="faden" id="ckFa" aria-hidden="true" hidden><i></i></span><div class="ck-nx" id="ckNx" hidden><small>Prochaine étape</small><b id="ckNn"></b><em class="mono" id="ckNd"></em></div></div><p class="ck-hd" id="ckHd" hidden></p><div class="ck-pz" id="ckPz" hidden></div><div class="ck-li" id="ckLi"></div><p class="ck-d" id="ckD"></p><div class="ck-crit" id="ckCrit"></div><div class="ck-dots" id="ckDots"></div>`
+#e4c56c	`<p class="ov-sum">${`${got} sur ${tot} cuites`}</p><div class="ots" id="ovTimer" ${OTS.length?'':'hidden'}></div><div class="sek">Prochaine pizza</div><p class="hw-p">Touche une pizza quand elle entre au four. Le minuteur compte ${bsTxt().replace(' s',' secondes').replace(' min',' minutes')} et te dit quand la tourner.</p><div class="ov-list">${list.map(p=>{const n=S.pz[p.id],d=ovDone(p.id),r=ovRun(p.id);return `<button class="ov-row${d>=n?' full':''}" data-ov="${p.id}"><span class="ov-pz">${pzBild(p)}</span><span class="ov-n"><b>${p.n}</b><span class="ov-dots">${Array.from({length:n},(_,j)=>`<i class="${j<d?'d':j<d+r?'r':''}"></i>`).join('')}</span><small class="ov-b">${belagOf(p,1)}</small></span><span class="ov-c">${d+r?`<i class="ov-m" data-ovm="${p.id}" role="button" aria-label="Une de moins">−</i>`:''}<em>${d}/${n}</em></span></button>`;}).join('')}</div>${got||OTS.length?'<button class="ov-reset" id="ovReset">Réinitialiser</button>':''}<button class="cta" id="ovZu">Retour au mode cuisson</button>`
+#a988e6	`<p class="hw-p">Le plan et tous les rappels s’arrêtent. Tes pizzas, la liste de courses et tes réglages restent.</p><div class="hw-btns"><button class="cta" id="endNo">Continuer</button><button class="cta soft warn" id="endYes">Oui, arrêter</button></div><p class="hw-n">Annulé par erreur ? Tu peux revenir en arrière pendant un court instant.</p>`
+#23296c	`<div class="ck-pk"><div><small>${`Pizza ${got+1} sur ${tot}`}</small><b>${p.n}</b></div><strong>${bsTxt()}</strong></div><div class="ck-li">${kurz?'':[...(p.rossa?[['Sauce tomate',75,'g']]:[]),...p.ing].map(([n,v,u])=>`<div><span>${n}</span><b>${fmtQ(v,u)}</b></div>`).join('')}</div>`
+#82bde5	`<button class="ck-ot" id="ckOven">${OTS.length?'Voir le minuteur du four':'Ouvrir le minuteur du four'}</button>`
+#61647d	'Ta soirée pizza'
+#02e1d0	'Terminer le plan'
+#274dd9	'Terminer la cuisson'
+#9a8615	'Les pâtons reposent'
+#497dc6	'Jusqu’au rappel'
+#731940	'Temps de repos restant'
+#dd01b1	'Temps de préchauffage restant'
+#362f64	'Minuteur du four'
+#ea06cc	'Ouvrir le minuteur du four'
+#bd83d0	'Voir le minuteur du four'
+#710cbc	'Au four'
+#180766	'Mode cuisson'
+#dd627a	`Pizza ${got+1} sur ${tot}`
+#44fd54	`C’est parti · ${tagTxt(d,DAYL)}`
+#ef6124	`${ovenP().ut} à ${ovenP().t}.`
