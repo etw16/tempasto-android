@@ -3515,28 +3515,26 @@ input[type=text],input[type=time],input[type=number],input[type=datetime-local],
   </section>
 
   <!-- PIZZEN -->
-  <section class="view" id="v-pizzen" hidden>
-    <header class="band red">
-      <div class="pz-hd"><h2 class="bandh ptitle">Pizzas<i>.</i></h2><button class="pz-pill" id="pzPill" data-sheet="selSheet"><span id="pzPillT" aria-hidden="true"></span><em aria-hidden="true">›</em></button></div>
-      <span class="pz-fort" aria-hidden="true"><i id="pzFort"></i></span>
+  <section class="view" id="v-pizzen" data-ans="karte" hidden>
+    <header class="band red pz-kopf"><div class="marke" aria-hidden="true"><span class="logo sm">Tempast<svg class="pz-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.6" fill="#D9A963"/><circle cx="12" cy="12" r="10.6" fill="#E8BE7C"/><circle cx="12" cy="12" r="8.2" fill="#C2281B"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#9E1E14" stroke-width=".6"/><ellipse cx="9" cy="9.4" rx="2.3" ry="2" fill="#FFF8EA"/><ellipse cx="15" cy="14.2" rx="2.1" ry="1.9" fill="#FFF8EA"/><circle cx="14.6" cy="8.2" r="1.4" fill="#FFF8EA"/><circle cx="9.2" cy="15.4" r="1.2" fill="#FFF8EA"/><ellipse cx="11.6" cy="12.2" rx="2.1" ry="1" transform="rotate(-35 11.6 12.2)" fill="#3E8A47"/><ellipse cx="16.6" cy="10.8" rx="1.5" ry=".75" transform="rotate(50 16.6 10.8)" fill="#3E8A47"/><circle cx="3.4" cy="9" r=".75" fill="#3B2A1F" opacity=".55"/><circle cx="19.6" cy="17" r=".65" fill="#3B2A1F" opacity=".55"/><circle cx="17" cy="3.6" r=".55" fill="#3B2A1F" opacity=".55"/></svg><i>.</i></span><em class="in-sub">fatto a mano</em></div>
+      <div class="pz-hd"><h2 class="bandh ptitle">Carte</h2><button class="lk pz-alle" id="pzAlle"></button></div>
+      <div class="pz-sum"><span id="pzSum"></span><button class="lk" id="pzPill" data-sheet="selSheet"></button></div>
     </header>
-    <div class="chips filt" id="pzFilter" role="group" aria-label="Filtres"></div>
+    <div class="reiter filt" id="pzFilter" role="group" aria-label="Filtres"></div>
     <div class="railwrap"><button class="railbtn prev" id="railPrev" aria-label="Pizza précédente">‹</button><div class="rail" id="pzRail"></div><button class="railbtn next" id="railNext" aria-label="Pizza suivante">›</button></div>
-    <div class="raildots" id="railDots" aria-hidden="true"></div>
-    <div class="pz-foot"><button class="btn pz-own" id="pzOwn">+ Ta propre pizza</button><button class="cta" id="pzMenu" hidden>Partager la carte</button></div>
+    <div class="pz-l" id="pzL"></div>
+    <div class="pz-foot"><button class="lk" id="pzDet">Garniture et quantités</button><button class="lk" id="pzOwn">+ Ta propre pizza</button><button class="lk" id="pzMenu">Partager le menu</button></div>
   </section>
 
   <!-- EINKAUF -->
   <section class="view" id="v-einkauf" hidden>
-    <header class="band red">
-      <h2 class="bandh ptitle">Courses<i>.</i></h2>
-      <p class="tk-fuer" id="tkFuer"></p>
-    </header>
-    <div class="ticket">
-      <div class="tk-hd"><span class="tk-prog" id="tkProg"><span class="tk-bar"><i id="tkBar"></i></span><b id="tkSub"></b></span></div>
-      <div class="tk-rule thick"></div>
+    <header class="raum" id="ekKopf"><i class="hero-f" aria-hidden="true"></i><div class="welt-k"><div class="marke" aria-hidden="true"><span class="logo sm">Tempast<svg class="pz-o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.6" fill="#D9A963"/><circle cx="12" cy="12" r="10.6" fill="#E8BE7C"/><circle cx="12" cy="12" r="8.2" fill="#C2281B"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#9E1E14" stroke-width=".6"/><ellipse cx="9" cy="9.4" rx="2.3" ry="2" fill="#FFF8EA"/><ellipse cx="15" cy="14.2" rx="2.1" ry="1.9" fill="#FFF8EA"/><circle cx="14.6" cy="8.2" r="1.4" fill="#FFF8EA"/><circle cx="9.2" cy="15.4" r="1.2" fill="#FFF8EA"/><ellipse cx="11.6" cy="12.2" rx="2.1" ry="1" transform="rotate(-35 11.6 12.2)" fill="#3E8A47"/><ellipse cx="16.6" cy="10.8" rx="1.5" ry=".75" transform="rotate(50 16.6 10.8)" fill="#3E8A47"/><circle cx="3.4" cy="9" r=".75" fill="#3B2A1F" opacity=".55"/><circle cx="19.6" cy="17" r=".65" fill="#3B2A1F" opacity=".55"/><circle cx="17" cy="3.6" r=".55" fill="#3B2A1F" opacity=".55"/></svg><i>.</i></span><em class="in-sub">fatto a mano</em></div></div></header>
+    <div class="ek">
+      <h2 class="bandh ptitle">Courses</h2>
+      <div class="ek-z"><p class="tk-fuer" id="tkFuer"></p><p id="tkSub"></p></div>
+      <span class="balken" id="ekB"><i id="tkBar"></i></span>
       <div id="tkBody"></div>
-      <div class="tk-ft tk-ft1"><button class="tk-shareall" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button><a class="tk-shareall wa" id="waShare" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+      <div class="ek-f"><button class="lk" data-help="h-sosse" id="ekF0">La sauce de Nonna</button><button class="lk" data-act="pan" id="ekF1">Placard</button></div><div class="ek-f"><button class="lk" id="copy">Copier</button><a class="lk" id="waShare" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </section>
 
@@ -3885,15 +3883,15 @@ input[type=text],input[type=time],input[type=number],input[type=datetime-local],
     </div>
   </div>
 </div>
-<div class="sheet" id="ownSheet" hidden>
+<div class="sheet seite" id="ownSheet" hidden>
   <div class="sh-bg" data-close></div>
   <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Ta propre pizza">
-    <div class="sh-hd"><h2>Ta propre pizza</h2><button class="sh-x" data-close aria-label="Fermer">✕</button></div>
+    <div class="sh-hd"><h2>Ta propre pizza</h2><button class="sh-x zur" data-close aria-label="Fermer">←</button></div>
     <p class="sh-gr" role="heading" aria-level="3">Ta création</p>
     <div class="sh-in own-in">
-      <div class="own-top"><div class="own-prev" id="ownPrev"></div><div class="own-f"><input id="ownName" maxlength="28" placeholder="Nom, p. ex. La Bella" autocomplete="off"><label class="own-sw"><input type="checkbox" id="ownSauce" checked><span></span>Avec sauce tomate</label></div></div>
+      <label class="ez"><span>Name</span><input type="text" id="ownName" maxlength="28" placeholder="Nom, p. ex. La Bella" autocomplete="off"></label><div class="own-prev" id="ownPrev"></div><label class="own-sw"><input type="checkbox" id="ownSauce" checked><span></span>Avec sauce tomate</label>
       <div class="own-k">Choisir les garnitures</div>
-      <div class="own-chips" id="ownChips"></div>
+      <div class="own-l" id="ownChips"></div>
       <div class="own-free"><input id="ownFree" maxlength="24" placeholder="Ingrédient perso, p. ex. jambon blanc" autocomplete="off"><button id="ownFreeAdd" class="own-addb">Ajouter</button></div>
       <p class="own-hint" id="ownHint"></p>
       <button class="cta" id="ownSave" disabled>Ajouter à la carte</button>
@@ -3931,15 +3929,34 @@ input[type=text],input[type=time],input[type=number],input[type=datetime-local],
     </div>
   </div>
 </div>
+<div class="sheet" id="pzdSheet" hidden>
+  <div class="sh-bg" data-close></div>
+  <div class="sh-pan" role="dialog" aria-modal="true" aria-labelledby="pzdN">
+    <div class="sh-hd"><h2>Carte</h2><button class="sh-x" data-close aria-label="Fermer">✕</button></div>
+    <p class="sh-gr" role="heading" aria-level="3" id="pzdN"></p>
+    <div class="sh-in"><div id="pzdB"></div><button class="cta" data-close>Retour à la carte</button></div>
+  </div>
+</div>
+<div class="sheet" id="panSheet" hidden>
+  <div class="sh-bg" data-close></div>
+  <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Placard">
+    <div class="sh-hd"><h2>Placard</h2><button class="sh-x" data-close aria-label="Fermer">✕</button></div>
+    <p class="sh-gr" role="heading" aria-level="3">Toujours à la maison ?</p>
+    <p class="sh-un">Touche ce que tu as toujours à la maison. Ça disparaît alors de la liste.</p>
+    <div class="sh-in"><div id="panL"></div><button class="cta" data-close>Terminé</button></div>
+  </div>
+</div>
 <div class="sheet" id="selSheet" hidden>
   <div class="sh-bg" data-close></div>
   <div class="sh-pan" role="dialog" aria-modal="true" aria-labelledby="selT">
     <div class="sh-hd"><h2>Carte</h2><button class="sh-x" data-close aria-label="Fermer">✕</button></div>
     <p class="sh-gr" role="heading" aria-level="3" id="selT">Ta sélection</p>
     <div class="sh-in">
-      <div class="pzrow"><span class="bandsub mono" id="pzCount" role="status"></span><button class="pzreset" id="pzReset" hidden>Vider</button></div>
-      <div class="pzdots" id="pzDots" aria-hidden="true"></div>
+      <p class="sel-z" id="pzCount" role="status"></p><span class="balken"><i id="pzFort"></i></span>
+      <p class="notiz" id="selN" hidden></p>
       <div class="sel-l" id="selL"></div>
+      <button class="lk sel-leer" id="pzReset" hidden>Vider la sélection</button>
+      <button class="cta" id="selTg" hidden>Ajuster les pâtons</button>
       <button class="cta" data-close>Terminé</button>
     </div>
   </div>
@@ -5117,8 +5134,10 @@ const shortName=n=>({'Fior di Latte':'Fior di Latte','Prosciutto crudo':'Crudo',
 function zutTxt(p){const L=[...(p.rossa?['Tomate']:[]),...p.ing.map(x=>x[0])];return `<p class="zut">${[...new Set(L.map(shortName))].join(' · ')}</p>`;}
 // Foto nur für die Pizzen der Karte. Eigene Pizzen, fehlende Bilder und das geteilte Menü behalten die Zeichnung.
 const pzFoto=p=>!p.own&&FOTOS.has('pz/pizza_'+p.id);
-const pzBild=p=>pzFoto(p)?`<span class="pz-b" data-pf="${p.id}"><img src="img/pz/pizza_${p.id}.webp" width="620" height="620" alt="" decoding="async"></span>`:pizzaSVG(p);
-document.addEventListener('error',e=>{const b=e.target.closest&&e.target.closest('[data-pf]');if(!b)return;FOTOS.delete('pz/pizza_'+b.dataset.pf);const p=PIZZAS.find(z=>z.id===b.dataset.pf);if(p)b.outerHTML=pizzaSVG(p);},true);
+// Espresso zeigt dieselbe Pizza im Abendlicht
+const pzSrc=id=>`img/${lookNow()==='espresso'&&FOTOS.has('pze/pizza_'+id)?'pze':'pz'}/pizza_${id}.webp`;
+const pzBild=p=>pzFoto(p)?`<span class="pz-b" data-pf="${p.id}"><img src="${pzSrc(p.id)}" width="620" height="620" alt="" decoding="async"></span>`:pizzaSVG(p);
+document.addEventListener('error',e=>{const b=e.target.closest&&e.target.closest('[data-pf]');if(!b)return;const im=b.querySelector('img');if(im&&im.src.includes('/pze/')){FOTOS.delete('pze/pizza_'+b.dataset.pf);im.src=pzSrc(b.dataset.pf);return;}FOTOS.delete('pz/pizza_'+b.dataset.pf);const p=PIZZAS.find(z=>z.id===b.dataset.pf);if(p)b.outerHTML=pizzaSVG(p);},true);
 const pzStep=(p,c)=>`<div class="pzst"><button data-pz="${p.id}" data-d="-1" aria-label="${p.n} une de moins"${c?'':' disabled'}>−</button><output>${c}</output><button data-pz="${p.id}" data-d="1" aria-label="${p.n} une de plus"${pzTotal()>=S.n?' class="full"':''}>+</button></div>`;
 /* Pizza-Illustration: organischer Rand, Sauce und Beläge. Anordnung und Farben kommen wie bisher aus rnd(p.id) und p.top;
    die Form folgt aus Farbe und Größe des Belags. Zufall für Details läuft getrennt, damit die Anordnung stabil bleibt. */
@@ -5237,56 +5256,55 @@ function toPizza(o0){const o=Object.assign({},o0,{ing:o0.ing.map(zLocal)});retur
 function syncOwn(){if(S.shop)Object.keys(S.shop).forEach(k=>{if(k.startsWith('g_'))delete S.shop[k];});(S.own||[]).forEach(o=>{o.n=cleanName(o.n)||'Ta propre pizza';});for(let i=PIZZAS.length-1;i>=0;i--)if(PIZZAS[i].own)PIZZAS.splice(i,1);(S.own||[]).forEach(o=>PIZZAS.push(toPizza(o)));}
 let ownSel=new Set();
 function openOwn(){ownSel=new Set();ownFree=[];if($('ownFree'))$('ownFree').value='';$('ownName').value='';$('ownSauce').checked=true;drawOwn();$('ownSheet').hidden=false;document.body.classList.add('lock');setTimeout(()=>$('ownName').focus(),50);}
-let ownFree=[];function drawOwn(){const cat=ownCatalog().concat(ownFree);$('ownChips').innerHTML=cat.map(([n])=>`<button class="oc${ownSel.has(n)?' on':''}" data-oc="${n}">${TOPI(n)}${n.startsWith('Poivron')?n.replace(',',''):shortName(n)}</button>`).join('');
+let ownFree=[];function drawOwn(){const cat=ownCatalog().concat(ownFree);$('ownChips').innerHTML=cat.map(([n,v,u])=>`<button class="tk-row oc${ownSel.has(n)?' on':''}" data-oc="${n}" aria-pressed="${ownSel.has(n)}"><span class="bx" aria-hidden="true"></span><span class="n">${n.startsWith('Paprika')?n.replace(',',''):shortName(n)}</span><span class="q"><b>${v?fmtQ(v,u):''}</b></span></button>`).join('');
   const tmp=toPizza({id:'preview',n:'',rossa:$('ownSauce').checked,ing:cat.filter(x=>ownSel.has(x[0]))});$('ownPrev').innerHTML=pizzaSVG(tmp);
   const nm=!!$('ownName').value.trim();$('ownSave').disabled=!(nm&&ownSel.size);$('ownHint').textContent=nm&&ownSel.size?'':!nm&&!ownSel.size?'Il manque encore un nom et au moins une garniture.':!nm?'Il manque encore un nom pour ta pizza.':'Choisis au moins une garniture.';}
 const escH=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cleanName=t=>String(t||'').replace(/[<>&"`]/g,'').replace(/\s+/g,' ').trim().slice(0,28);
-function saveOwn(){const cat=ownCatalog().concat(ownFree),n=cleanName($('ownName').value);if(!n||!ownSel.size)return;S.own=S.own||[];const o={id:'own'+Date.now().toString(36),n,rossa:$('ownSauce').checked,ing:cat.filter(x=>ownSel.has(x[0])).map(x=>[x[0],x[1],x[2],zid(x[0])])};S.own.push(o);syncOwn();if(pzTotal()<S.n)S.pz[o.id]=1;save();$('ownSheet').hidden=true;document.body.classList.remove('lock');S.pzf='alle';renderShop();toast(`${n} est à la carte`);setTimeout(()=>{const c=document.querySelector(`.card[data-id="${o.id}"]`);c&&c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});},60);}
+function saveOwn(){const cat=ownCatalog().concat(ownFree),n=cleanName($('ownName').value);if(!n||!ownSel.size)return;S.own=S.own||[];const o={id:'own'+Date.now().toString(36),n,rossa:$('ownSauce').checked,ing:cat.filter(x=>ownSel.has(x[0])).map(x=>[x[0],x[1],x[2],zid(x[0])])};S.own.push(o);syncOwn();if(pzTotal()<S.n)S.pz[o.id]=1;save();$('ownSheet').hidden=true;document.body.classList.remove('lock');S.pzf='alle';pzListe(0);toast(`${n} est à la carte`);setTimeout(()=>{const c=document.querySelector(`.card[data-id="${o.id}"]`);c&&c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});},60);}
+// Zwei Ansichten derselben Karte: eine Pizza groß oder alle als Liste
+let pzAns='karte',pzdId='';
+function pzListe(an,id){pzAns=an?'liste':'karte';renderShop();scrollTo(0,0);if(!an){const r=$('pzRail'),k=id?[...r.children].findIndex(c=>c.dataset.id===id):+r.dataset.i||0;r.scrollLeft=Math.max(0,k)*r.clientWidth;railUpd();}}
+function drawDet(){const p=PIZZAS.find(x=>x.id===pzdId);if(!p)return;$('pzdN').textContent=p.n;
+ $('pzdB').innerHTML=zutTxt(p)+`<div class="sek">Garniture par pizza</div><div class="mgrp">${[...(p.rossa?[['Sauce tomate',75,'g']]:[]),...p.ing].map(([n,v,u])=>`<div class="mrow"><span class="lbl2">${n}</span><b class="mg">${fmtQ(v,u)}</b></div>`).join('')}</div><div class="pz-sel"><b>Choisies</b>${pzStep(p,S.pz[p.id]||0)}</div>`;}
+function openDet(){const r=$('pzRail'),c=r.children[+r.dataset.i||0];pzdId=c?c.dataset.id:PIZZAS[0].id;drawDet();$('pzdSheet').hidden=false;document.body.classList.add('lock');}
 const FILTERS=[['alle','Toutes'],['klassiker','Classiques'],['scharf','Épicées'],['veg','Veggie'],['dessert','Dessert']];
 function pzMatch(p,f){return f==='alle'||(f==='klassiker'&&p.tag==='Classiques')||(f==='scharf'&&p.tag==='Épicées')||(f==='veg'&&p.veg&&!p.dessert)||(f==='dessert'&&p.dessert);}
-let panEdit=false,shopDoneOpen=false,freshWhen='';const EMPTY_TOP=`<div class="tk-emptyart"><span class="ebox" aria-hidden="true"><span class="ebox-w"><span class="ebox-b"><span class="ebox-base"><i class="st"></i><i class="cr" style="left:28%;top:62%"></i><i class="cr" style="left:64%;top:30%"></i><i class="cr" style="left:56%;top:72%"></i></span><span class="ebox-lid"></span></span></span></span><b>On met quoi dessus ?</b><span>La pâte et la sauce sont déjà sur la liste. Choisis tes pizzas et les garnitures s’ajoutent.</span><button data-go="pizzen">Choisir les pizzas</button></div>`;
+let shopDoneOpen=false,freshWhen='',ekTab='maintenant';
+function drawPan(){const A=shopDataAll(),f=document.activeElement&&document.activeElement.dataset.pan;$('panL').innerHTML=[['Pâte',A.dough],['Sauce',A.sauce],['Garnitures',A.top]].filter(x=>x[1].length).map(([t,a])=>`<div class="sek">${t}</div><div class="ek-l">${a.map(x=>`<button class="tk-row pan" data-pan="${x.k}" aria-pressed="${!!S.pantry[x.k]}"><span class="bx" aria-hidden="true"></span><span class="n">${x.n}</span></button>`).join('')}</div>`).join('');if(f){const q=$('panL').querySelector(`[data-pan="${f}"]`);if(q)q.focus({preventScroll:true});}}
 function renderShop(){
   const D=shopData(), tot=pzTotal(), n=S.n;$('tkFuer').textContent=n===1?'Pour 1 pizza':`Pour ${n} pizzas`;
-  // Teiglinge-Leiste
-  const cols=[];PIZZAS.forEach(p=>{for(let i=0;i<(S.pz[p.id]||0);i++)cols.push(p.dot);});
-  let dots='';for(let i=0;i<Math.max(n,cols.length);i++){dots+=i<cols.length?`<i style="background:${cols[i]}"${i>=n?' class="over"':''}></i>`:'<i class="e"></i>';}
-  $('pzDots').style.setProperty('--n',10);$('pzDots').innerHTML=dots;
-  $('pzReset').hidden=!tot;$('pzMenu').hidden=false;$('pzMenu').style.visibility='';$('pzCount').textContent=tot>n?`${tot} choisies · ${tot-n} de plus que de pâtons`:tot===n?`Les ${n} pâtons sont attribués`:`${tot} attribuées · ${n-tot} libres`;if(S.cook)$('pzCount').textContent+=' · pâtons fixés';
+  $('pzReset').hidden=!tot;$('pzCount').textContent=tot>n?`${tot} choisies · ${tot-n} de plus que de pâtons`:tot===n?`Les ${n} pâtons sont attribués`:`${tot} attribuées · ${n-tot} libres`;if(S.cook)$('pzCount').textContent+=' · pâtons fixés';
   const f=S.pzf||'alle';
-  $('pzFilter').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+  $('pzFilter').innerHTML=FILTERS.map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');$('v-pizzen').dataset.ans=pzAns;
   const tagCls={Épicée:'hot',Dessert:'bianca',Vegan:'veg',Fraîche:'veg',Végétarienne:'veg'};
   setTimeout(railUpd,0);
   // Fokus auf Plus/Minus überlebt das Neuzeichnen
-  const fo=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.pz?document.activeElement:null,fk=fo&&[fo.dataset.pz,fo.dataset.d,!!fo.closest('#selL')];
-  const L=PIZZAS.filter(p=>pzMatch(p,f));
-  $('pzRail').innerHTML=L.map((p,i)=>{const c=S.pz[p.id]||0;return `<div class="card${c?' on':''}" data-id="${p.id}"><div class="tagrow"><span class="tag ${tagCls[p.tag]||''}">${p.tag}${p.dessert?' · sans sauce':''}</span><span class="pos mono">${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</span></div>${pzBild(p)}<h3>${p.n}</h3>${p.by?`<span class="by">${p.by}</span>`:''}${zutTxt(p)}<div class="pz-sel"><span>Choisies</span>${pzStep(p,c)}</div>${p.own?`<button class="own-del" data-owndel="${p.id}" aria-label="Supprimer la pizza perso">Supprimer</button>`:''}</div>`;}).join('')+(f==='alle'||f==='own'?`<button class="card own-add" id="ownAdd"><span class="oa-plus">+</span><b>Ta propre pizza</b><span>Choisis tes garnitures</span></button>`:'');
+  const fo=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.pz?document.activeElement:null,fk=fo&&[fo.dataset.pz,fo.dataset.d,fo.closest('#selL')?'#selL':fo.closest('#pzL')?'#pzL':fo.closest('#pzdB')?'#pzdB':'#pzRail'];
+  const L=PIZZAS,LF=PIZZAS.filter(p=>pzMatch(p,f)),vpl=`${tot} sur ${n} pâtons attribués`;
+  const tagT=p=>`<span class="tag ${tagCls[p.tag]||''}">${p.tag}${p.dessert?' · sans sauce':''}</span>`,weg=p=>p.own?`<button class="own-del lk" data-owndel="${p.id}" aria-label="Supprimer ta pizza">Supprimer</button>`:'';
+  $('pzRail').innerHTML=L.map((p,i)=>{const c=S.pz[p.id]||0;return `<div class="card${c?' on':''}" data-id="${p.id}"><div class="card-b">${pzBild(p)}</div><div class="tagrow">${tagT(p)}<span class="pos mono">${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</span></div><h3>${p.n}</h3>${p.by?`<span class="by">${p.by}</span>`:''}${zutTxt(p)}${weg(p)}<div class="pz-sel"><button class="pz-aw" data-aus><b>Choisies</b><small>${vpl}</small></button>${pzStep(p,c)}</div></div>`;}).join('');
+  $('pzL').innerHTML=pzAns!=='liste'?'':LF.map(p=>`<div class="pz-r" data-id="${p.id}"><button class="pz-rb" data-zeig="${p.id}" tabindex="-1" aria-hidden="true">${pzBild(p)}</button><div><button class="pz-rn" data-zeig="${p.id}">${p.n}</button><p>${p.d}</p>${weg(p)}${pzStep(p,S.pz[p.id]||0)}</div></div>`).join('')||`<div class="pz-leer"><b>Aucune pizza trouvée</b><button class="lk" data-f="alle">Réinitialiser le filtre</button></div>`;
+  $('pzAlle').innerHTML=`Les ${PIZZAS.length} <em aria-hidden="true">›</em>`;$('pzSum').textContent=`${LF.length} ${LF.length===1?'pizza':'pizzas'} · ${tot} sur ${n} prévues`;
   // Auswahl: dieselben Mengen, nur als Liste
-  $('pzPillT').textContent=`${tot} sur ${n}`;$('pzFort').style.width=Math.min(100,n?tot/n*100:0)+'%';$('pzPill').setAttribute('aria-label',`${tot} pizzas prévues sur ${n}, ouvrir la sélection`);
-  $('selL').innerHTML=PIZZAS.filter(p=>S.pz[p.id]).map(p=>`<div class="sel-r" data-id="${p.id}"><span class="sel-p">${pizzaSVG(p)}</span><b>${p.n}</b>${pzStep(p,S.pz[p.id])}</div>`).join('')||'<p class="sel-e">Aucune pizza choisie pour l’instant.</p>';
-  if(fk&&!document.contains(fo)){const q=document.querySelector(`${fk[2]?'#selL':'#pzRail'} [data-pz="${fk[0]}"][data-d="${fk[1]}"]`)||(fk[2]&&($('selL').querySelector('[data-d="-1"]')||document.querySelector('#selSheet .cta')));if(q)q.focus({preventScroll:true});}
+  const frei=n-tot;$('pzPill').textContent=frei>0?`${frei} libres`:frei<0?`${-frei} en trop`:'Sélection';$('pzFort').style.width=Math.min(100,n?tot/n*100:0)+'%';$('pzPill').setAttribute('aria-label',`${tot} pizzas prévues sur ${n}, ouvrir la sélection`);
+  $('selT').textContent=frei<0?`${tot} sur ${n} pâtons`:'Ta sélection';$('selN').hidden=frei>=0;$('selN').textContent=-frei===1?'Tu as choisi une pizza de plus que de pâtons prévus.':`Tu as choisi ${-frei} pizzas de plus que de pâtons prévus.`;$('selTg').hidden=frei>=0||!!S.cook;
+  $('selL').innerHTML=PIZZAS.filter(p=>S.pz[p.id]).map(p=>`<div class="sel-r" data-id="${p.id}"><span class="sel-p">${pzBild(p)}</span><div><b>${p.n}</b><small>${p.tag}</small>${pzStep(p,S.pz[p.id])}</div></div>`).join('')||'<p class="sel-e">Aucune pizza choisie pour l’instant.</p>';
+  if(!$('pzdSheet').hidden)drawDet();
+  if(fk&&!document.contains(fo)){const q=document.querySelector(`${fk[2]} [data-pz="${fk[0]}"][data-d="${fk[1]}"]:not(:disabled)`)||document.querySelector(`${fk[2]} [data-pz="${fk[0]}"][data-d="1"]`)||(fk[2]==='#selL'&&($('selL').querySelector('[data-d="-1"]')||document.querySelector('#selSheet .cta[data-close]')));if(q)q.focus({preventScroll:true});}
   // Comanda
   const P0=S.cook?cookP():P, B=new Date(P0.p.bake);
-  const sw={cuoco:'#D3302A',nuvola:'#E58FA8',semola:'#E2B227'};
-  const row=x=>`<button class="tk-row" data-k="${x.k}" aria-pressed="${!!S.shop[x.k]}"><span class="bx" aria-hidden="true"></span><span class="n">${x.n}${x.s?`<small>${x.s}</small>`:''}</span><span class="q"><b>${x.q}</b>${x.g?`<small>${x.g}</small>`:''}</span></button>`+(x.k==='tom'?`<button class="tk-link tk-sauce" data-help="h-sosse">${REC_HELP} ›</button>`:'');
-  const sec=(t,items,empty)=>`<div class="tk-sec"><span>${t}</span>${items.length?items.map(row).join(''):`<div class="tk-empty">${empty}</div>`}</div><div class="tk-rule"></div>`;
-  if(panEdit){const A=shopDataAll(),prow=x=>`<button class="tk-row pan" data-pan="${x.k}" aria-pressed="${!!S.pantry[x.k]}"><span class="tg" aria-hidden="true"></span><span class="n">${x.n}</span><span class="q">${S.pantry[x.k]?'j’en ai':''}</span></button>`;
-    $('tkBody').innerHTML=`<p class="pan-h">Touche ce que tu as toujours à la maison. Ça disparaît de la liste.</p>`+[['Pâte',A.dough],['Sauce',A.sauce],['Garnitures',A.top]].filter(x=>x[1].length).map(([t,a])=>`<div class="tk-sec"><span>${t}</span>${a.map(prow).join('')}</div><div class="tk-rule"></div>`).join('');
-    $('tkBody').insertAdjacentHTML('beforeend','<div class="tk-meta"><button data-act="pan">Terminé</button></div>');$('tkSub').textContent='Placard';$('tkBar').style.width='0';return;}
-  const hideD=!!S.shopHide, open=a=>hideD?a.filter(x=>!S.shop[x.k]):a, done=[...D.dough,...D.sauce,...D.top].filter(x=>S.shop[x.k]);
-  const byStore=true;
-  const secO=(t,items,extra)=>items.length?`<div class="tk-sec"><span>${t}</span>${items.map(row).join('')}${extra||''}</div><div class="tk-rule"></div>`:'';
+  const row=x=>`<button class="tk-row" data-k="${x.k}" aria-pressed="${!!S.shop[x.k]}"><span class="bx" aria-hidden="true"></span><span class="n">${x.n}${x.s?`<small>${x.s}</small>`:''}</span><span class="q"><b>${x.q}</b>${x.g?`<small>${x.g}</small>`:''}</span></button>`;
+  const allI=[...D.dough,...D.sauce,...D.top],gotN=allI.filter(x=>S.shop[x.k]).length,finNow=allI.length>0&&gotN===allI.length,hideD=!!S.shopHide,open=a=>hideD?a.filter(x=>!S.shop[x.k]):a;
+  const leer=!D.top.length,vor=D.pan.length?`Placard (${D.pan.length})`:'Placard',liste=a=>a.length?`<div class="ek-l">${a.map(row).join('')}</div>`:`<p class="ek-h">Tout est fait ici.</p>`;
+  const mehr=gotN?`<div class="ek-m"><button class="lk tk-hide" data-act="hide" aria-pressed="${hideD}"><span class="hb" aria-hidden="true"></span>Masquer les articles cochés</button><button class="lk" data-act="reset">Tout décocher</button></div>`:'';
   let body='';
-  if(byStore){const all=open([...D.dough,...D.sauce,...D.top]);body=secO('À acheter maintenant',all.filter(x=>!x.fr))+secO(`À acheter frais · ${freshWhen}`,all.filter(x=>x.fr));}
-  else body=secO('Pâte',open(D.dough))+secO('Sauce',open(D.sauce))+secO('Garnitures',open(D.top));
-  // Noch keine Pizza: der leere Karton steht ganz oben, damit klar ist, was noch fehlt
-  if(!D.top.length)body=`<div class="tk-sec tk-boxtop${atm('05_mise_en_place')?' mitfoto':''}"${atm('05_mise_en_place')?` style='--foto:${atm('05_mise_en_place')}'`:''}><div class="tk-empty">${EMPTY_TOP}</div></div><div class="tk-rule"></div>`+body;
-  if(done.length)body+=`<div class="tk-meta tk-tools"><button class="tk-hide" data-act="hide" aria-pressed="${hideD}"><span class="hb" aria-hidden="true"></span>Masquer ce qui est coché</button><button data-act="reset">Tout décocher</button></div>`;
-  if(D.pan.length)body+=`<div class="tk-meta"><button data-act="pan">Placard (${D.pan.length}) · modifier</button></div>`;
-  const allI=[...D.dough,...D.sauce,...D.top], finNow=allI.length>0&&allI.every(x=>S.shop[x.k]);
-  if(finNow)body=`<div class="tk-fin"><span class="tk-stamp${renderShop.fin?'':' hit'}">ACHETÉ</span></div>`+body;
-  $('tkBody').innerHTML=body;
-  const dd=$('tkBody').querySelector('.tk-done');if(dd)dd.ontoggle=()=>{shopDoneOpen=dd.open;};
+  if(leer)body=`<p class="ek-h gr">Aucune pizza choisie pour l’instant.</p><div class="sek">Pour ta pâte</div>`+liste(open(allI))+`<p class="ek-h">Tempasto ajoute les garnitures dès que tu choisis des pizzas.</p>`+mehr+`<button class="cta" data-go="pizzen">Choisir des pizzas</button>`;
+  else if(finNow&&!shopDoneOpen)body=`<div class="sek">Tout est acheté</div><p class="ek-h gr">Tes ingrédients sont prêts pour la soirée pizza.</p><div class="mlist"><button class="mli" data-act="zeig"><span>Articles cochés</span><b>${gotN}</b><em>›</em></button><button class="mli" data-act="pan"><span>Gérer le placard</span><em>›</em></button></div><button class="cta" data-act="plan">Voir le planning</button>`;
+  else{const fr=ekTab==='fri',L=open(allI).filter(x=>!!x.fr===fr);
+   body=`<div class="reiter" role="group">`+[['maintenant','À acheter maintenant'],['fri','À acheter frais']].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${ekTab===k}">${l}</button>`).join('')+'</div>'+(fr&&L.length?`<p class="ek-h">${`À acheter frais · ${freshWhen}`}</p>`:'')+liste(L)+mehr;}
+  $('ekKopf').parentElement.dataset.leer=leer?1:finNow&&!shopDoneOpen?2:0;welt($('ekKopf'),leer?'':finNow&&!shopDoneOpen?'prep':'start','kurz');
+  $('tkBody').innerHTML=body;$('ekF1').textContent=vor;if(!$('panSheet').hidden)drawPan();
   const all=[...D.dough,...D.sauce,...D.top], got=all.filter(x=>S.shop[x.k]).length;
   $('tkSub').textContent=`${got} sur ${all.length} achetés`;$('tkBar').style.width=(all.length?got/all.length*100:0)+'%';
   const fin=all.length>0&&got===all.length;renderShop.fin=fin;
@@ -5331,7 +5349,7 @@ $('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)retur
   S.bake=isoLocal(withTime(new Date(S.bake),+b.dataset.h,0));S.bakeOwn=1;render();};
 $('kalV').onclick=$('kalW').onclick=e=>{const b=new Date(S.bake),m=kalM||b;kalM=new Date(m.getFullYear(),m.getMonth()+(e.currentTarget.id==='kalV'?-1:1),1);renderWhen();};
 $('bTime').onchange=()=>{const v=$('bTime').value;if(!v)return;const [h,m]=v.split(':').map(Number);const x=withTime(new Date(S.bake),h,m);if(!feasible(x)){toast('Trop tôt pour cette fermentation');const o=new Date(S.bake);$('bTime').value=pad(o.getHours())+':'+pad(o.getMinutes());return;}S.bake=isoLocal(x);S.bakeOwn=1;render();};
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='kochen'){openPlan();}else setView(v);});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='kochen'){openPlan();}else{if(v==='pizzen'&&pzAns==='liste')pzListe(0);setView(v);}});
 function planText(){const c=cookPlan(),P0=c?c.P:P,R=P0.R,p=P0.p,B=new Date(p.bake),DL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const L=[`Pâte à pizza pour ${p.n} × ${p.w} g, ${p.h} h de fermentation`,...(R.pf?[vorTxt(P0,S.cook&&S.cook.start?new Date(S.cook.start):null)]:[]),`Dîner : ${DL[B.getDay()]} ${B.getDate()} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][B.getMonth()]}, ${tm(B)}`,'','Ingrédients',
     ...R.fl.map(f=>`${f.n} ${g(f.g)} g`),`Eau froide ${g(R.water)} g`,`${yName()} ${yg(yAmt(R))} g`,`Sel ${g(R.salt)} g`,...(R.pf?['',`Dont préferment (${R.pf.k==='biga'?'biga':'poolish'}), la veille`,...R.pf.fl.map(f=>`${f.n} ${g(f.g)} g`),`Eau, ${R.pf.w} ${g(R.pf.W)} g`,`${yName()} ${yg(yAmtP(R))} g`]:[]),'','Planning'];
@@ -5345,11 +5363,13 @@ $('planShare').onclick=sharePlan;
 $('copy').onclick=copyList;
 $('waShare').onclick=function(){this.href='https://wa.me/?text='+encodeURIComponent(tpU(shopText()));};
 
-function railUpd(){const r=$('pzRail'),cards=[...r.children];if(!cards.length)return;const w=cards[0].getBoundingClientRect().width+10;const i=Math.round(r.scrollLeft/w);$('railPrev').disabled=r.scrollLeft<8;$('railNext').disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;{const g=cards[0].querySelector(':scope>svg,:scope>.pz-b');if(g){const q=g.getBoundingClientRect(),o=r.parentElement.getBoundingClientRect();r.parentElement.style.setProperty('--rx',Math.round(Math.max(0,q.left-cards[0].getBoundingClientRect().left+(parseFloat(getComputedStyle(r).paddingLeft)||0)))+'px');r.parentElement.style.setProperty('--rb',Math.round(q.top-o.top+q.height/2)+'px');}}$('railDots').innerHTML=cards.length>1?cards.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join(''):'';}
-$('railPrev').onclick=()=>{const r=$('pzRail'),c=r.children[0];if(c)r.scrollBy({left:-(c.getBoundingClientRect().width+10),behavior:'smooth'});};
-$('railNext').onclick=()=>{const r=$('pzRail'),c=r.children[0];if(c)r.scrollBy({left:c.getBoundingClientRect().width+10,behavior:'smooth'});};
+function railUpd(){const r=$('pzRail'),cards=[...r.children];if(!cards.length)return;const w=cards[0].getBoundingClientRect().width;const i=Math.round(r.scrollLeft/w);$('railPrev').disabled=r.scrollLeft<8;$('railNext').disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;r.dataset.i=i;}
+$('railPrev').onclick=()=>{const r=$('pzRail'),c=r.children[0];if(c)r.scrollBy({left:-(c.getBoundingClientRect().width),behavior:'smooth'});};
+$('railNext').onclick=()=>{const r=$('pzRail'),c=r.children[0];if(c)r.scrollBy({left:c.getBoundingClientRect().width,behavior:'smooth'});};
 $('pzRail').addEventListener('scroll',()=>{clearTimeout(railUpd.t);railUpd.t=setTimeout(railUpd,60);},{passive:true});
-$('pzFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;S.pzf=b.dataset.f;renderShop();save();$('pzRail').scrollLeft=0;};
+$('pzFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;S.pzf=b.dataset.f;renderShop();save();};
+$('pzAlle').onclick=()=>pzListe(1);$('pzDet').onclick=openDet;$('selTg').onclick=()=>{$('selSheet').hidden=true;$('pzSheet').hidden=false;};
+$('pzdB').addEventListener('click',e=>{const pb=e.target.closest('[data-pz]');if(pb)pzTap(pb);});
 $('pzMenu').onclick=openMenu;
 /* Nonnas Zettel */
 const NZ_SUP={sup:1,from:'Encore un petit mot',title:'Pizza sospesa',html:'<ul class="nz-lines"><li>À Naples, on paie parfois</li><li>une pizza de plus qu’on n’en mange.</li><li>On l’appelle pizza sospesa,</li><li>la pizza « suspendue ».</li><li>Elle attend</li><li>celui qui viendra après toi.</li><li>Tempasto ne te coûte rien.</li><li>Si ça t’a plu,</li><li>laisse un paquet de farine à pizza.</li></ul><div class="nz-sig">– Nonna</div><div class="nz-sup"><button class="cta" data-nz-don>Offrir la farine · 3 €</button><button class="nz-later" data-nz-close>Peut-être plus tard</button><button class="nz-later nz-never" data-nz-never>Ne plus afficher</button></div>'};
@@ -5396,8 +5416,8 @@ $('mnNone').onclick=()=>{mnSel=new Set();drawMenu();};
 $('mnPlan').onclick=()=>{mnSel=new Set(PIZZAS.filter(p=>S.pz[p.id]).map(p=>p.id));drawMenu();};
 $('mnGo').onclick=async()=>{const b=$('mnGo');if(!mnSel.size||b.disabled)return;S.menuSel=PIZZAS.map(p=>p.id).filter(i=>mnSel.has(i));save();const t=b.textContent;b.disabled=true;b.classList.add('busy');b.innerHTML=`<span class="spin" aria-hidden="true"></span>Création du menu …`;const done=()=>{b.disabled=false;b.classList.remove('busy');b.textContent=t;$('menuSheet').hidden=true;document.body.classList.remove('lock');};try{await shareMenu(done);}finally{if(b.disabled)done();}};
 $('menuClose').onclick=()=>$('menuOv').hidden=true;
-$('pzReset').onclick=e=>{const r=e.currentTarget;if(r.dataset.sure){S.pz={};delete r.dataset.sure;r.textContent='Vider';save();renderShop();renderSauce();toast('Toutes les pizzas remises à zéro');}else{r.dataset.sure='1';r.textContent='Sûr ? Touche encore';setTimeout(()=>{if(r.dataset.sure){delete r.dataset.sure;r.textContent='Vider';}},3000);}};
-$('v-pizzen').addEventListener('click',e=>{if(e.target.closest('#ownAdd')){openOwn();return;}const od=e.target.closest('[data-owndel]');if(od){if(od.dataset.sure){S.own=(S.own||[]).filter(x=>x.id!==od.dataset.owndel);delete S.pz[od.dataset.owndel];syncOwn();save();renderShop();renderSauce();toast('Pizza supprimée');}else{od.dataset.sure='1';{const t0=od.textContent,o2=od;o2.textContent='Sûr ? Touche encore';setTimeout(()=>{if(o2.dataset.sure){delete o2.dataset.sure;o2.textContent=t0;}},3000);}}return;}const pb=e.target.closest('[data-pz]');if(pb)pzTap(pb);});
+$('pzReset').onclick=e=>{const r=e.currentTarget;if(r.dataset.sure){S.pz={};delete r.dataset.sure;r.textContent='Vider la sélection';save();renderShop();renderSauce();toast('Toutes les pizzas remises à zéro');}else{r.dataset.sure='1';r.textContent='Sûr ? Touche encore';setTimeout(()=>{if(r.dataset.sure){delete r.dataset.sure;r.textContent='Vider la sélection';}},3000);}};
+$('v-pizzen').addEventListener('click',e=>{if(e.target.closest('[data-aus]')){$('pzPill').click();return;}const zg=e.target.closest('[data-zeig]');if(zg){pzListe(0,zg.dataset.zeig);return;}if(e.target.closest('#pzL [data-f]')){S.pzf='alle';save();renderShop();return;}const od=e.target.closest('[data-owndel]');if(od){if(od.dataset.sure){S.own=(S.own||[]).filter(x=>x.id!==od.dataset.owndel);delete S.pz[od.dataset.owndel];syncOwn();save();renderShop();renderSauce();toast('Pizza supprimée');}else{od.dataset.sure='1';{const t0=od.textContent,o2=od;o2.textContent='Sûr ? Touche encore';setTimeout(()=>{if(o2.dataset.sure){delete o2.dataset.sure;o2.textContent=t0;}},3000);}}return;}const pb=e.target.closest('[data-pz]');if(pb)pzTap(pb);});
 $('selL').addEventListener('click',e=>{const pb=e.target.closest('[data-pz]');if(pb)pzTap(pb);});
 $('pzOwn').onclick=openOwn;
 function pzTap(pb){const id=pb.dataset.pz;if(+pb.dataset.d>0&&pzTotal()>=S.n){toast(`Les ${S.n} pâtons sont attribués`);try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(_){}return;}S.pz[id]=Math.max(0,(S.pz[id]||0)+(+pb.dataset.d));if(!S.pz[id])delete S.pz[id];const sl=$('pzRail').scrollLeft;renderShop();renderSauce();$('pzRail').scrollLeft=sl;save();if(+pb.dataset.d>0)tipp();}
@@ -5455,14 +5475,15 @@ $('kfWhen').onclick=()=>{$('konfSheet').hidden=true;kalM=null;render();$('whenSh
 new MutationObserver(()=>{if($('gehSheet').hidden&&konfOn){konfOn=false;render();}}).observe($('gehSheet'),{attributes:true,attributeFilter:['hidden']});
 $('v-einkauf').addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){setView(g.dataset.go);return;}
-  const pb=e.target.closest('[data-pan]');if(pb){const k=pb.dataset.pan;if(S.pantry[k])delete S.pantry[k];else{S.pantry[k]=1;delete S.shop[k];}renderShop();save();return;}
-  const ac=e.target.closest('[data-act]');if(ac){if(ac.dataset.act==='pan'){panEdit=!panEdit;renderShop();}else if(ac.dataset.act==='hide'){S.shopHide=S.shopHide?0:1;save();renderShop();}else{S.shop={};shopDoneOpen=false;renderShop();save();toast('Tout est décoché');}return;}
+  const tb=e.target.closest('[data-tab]');if(tb){ekTab=tb.dataset.tab;renderShop();const q=$('tkBody').querySelector(`[data-tab="${ekTab}"]`);if(q)q.focus({preventScroll:true});return;}
+  const ac=e.target.closest('[data-act]');if(ac){if(ac.dataset.act==='pan'){drawPan();$('panSheet').hidden=false;document.body.classList.add('lock');}else if(ac.dataset.act==='zeig'){shopDoneOpen=true;renderShop();}else if(ac.dataset.act==='plan'){$('tlSheet').hidden=false;document.body.classList.add('lock');}else if(ac.dataset.act==='hide'){S.shopHide=S.shopHide?0:1;save();renderShop();}else{S.shop={};shopDoneOpen=false;renderShop();save();toast('Tout est décoché');}return;}
   const so=e.target.closest('[data-sort]');if(so){S.shopSort=so.dataset.sort;renderShop();save();return;}
-  const sb=e.target.closest('.tk-row');if(sb){if(lpFired){lpFired=false;return;}const k=sb.dataset.k;S.shop[k]=!S.shop[k];const vf=renderShop.fin;renderShop();save();if(renderShop.fin&&!vf){try{navigator.vibrate&&navigator.vibrate([20,40,30]);}catch(_){}}else tipp();}
+  const sb=e.target.closest('.tk-row');if(sb){if(lpFired){lpFired=false;return;}const k=sb.dataset.k;S.shop[k]=!S.shop[k];if(!S.shop[k])shopDoneOpen=true;const vf=renderShop.fin;if([...document.querySelectorAll('#tkBody .tk-row')].length&&S.shop[k])shopDoneOpen=false;renderShop();save();if(renderShop.fin&&!vf){try{navigator.vibrate&&navigator.vibrate([20,40,30]);}catch(_){}}else tipp();}
 });
+$('panL').onclick=e=>{const pb=e.target.closest('[data-pan]');if(!pb)return;const k=pb.dataset.pan;if(S.pantry[k])delete S.pantry[k];else{S.pantry[k]=1;delete S.shop[k];}renderShop();save();};
 // Lange drücken: „hab ich immer da“
 let lpT=null,lpFired=false,lpXY=null;
-$('tkBody').addEventListener('pointerdown',e=>{const r=e.target.closest('.tk-row');if(!r||r.dataset.pan||panEdit)return;lpXY=[e.clientX,e.clientY];clearTimeout(lpT);lpT=setTimeout(()=>{lpFired=true;const k=r.dataset.k,n=r.querySelector('.n').firstChild.textContent||'';S.pantry[k]=1;delete S.shop[k];try{navigator.vibrate&&navigator.vibrate(30);}catch(_){}renderShop();save();toast(`${n.trim()} : toujours là`);},550);});
+$('tkBody').addEventListener('pointerdown',e=>{const r=e.target.closest('.tk-row');if(!r||r.dataset.pan)return;lpXY=[e.clientX,e.clientY];clearTimeout(lpT);lpT=setTimeout(()=>{lpFired=true;const k=r.dataset.k,n=r.querySelector('.n').firstChild.textContent||'';S.pantry[k]=1;delete S.shop[k];try{navigator.vibrate&&navigator.vibrate(30);}catch(_){}renderShop();save();toast(`${n.trim()} : toujours là`);},550);});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$('tkBody').addEventListener(t,()=>clearTimeout(lpT)));
 $('tkBody').addEventListener('pointermove',e=>{if(lpXY&&Math.hypot(e.clientX-lpXY[0],e.clientY-lpXY[1])>10)clearTimeout(lpT);});
 $('tkBody').addEventListener('contextmenu',e=>{if(e.target.closest('.tk-row'))e.preventDefault();});
@@ -5471,7 +5492,7 @@ const LOOK={espresso:['Espresso','Sombre'],carta:['Carta','Clair']};
 function lookNow(){return document.documentElement.getAttribute('data-appearance')==='espresso'?'espresso':'carta';}
 function applyTheme(){const D=document.documentElement,a=lookNow(),e=a==='espresso';D.setAttribute('data-mode',e?'dark':'light');D.style.colorScheme=e?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=e?'#1B1A17':'#F3F4EF';$('lookCur').textContent=LOOK[a][0];
  document.querySelectorAll('#lookOpts [data-look]').forEach(b=>b.setAttribute('aria-checked',b.dataset.look===a));barUpd();}
-function setLook(a){if(!LOOK[a])return;ruheAus();document.documentElement.setAttribute('data-appearance',a);try{localStorage.setItem('tempasto-look',a);}catch(e){}applyTheme();}
+function setLook(a){if(!LOOK[a])return;ruheAus();document.documentElement.setAttribute('data-appearance',a);try{localStorage.setItem('tempasto-look',a);}catch(e){}applyTheme();document.querySelectorAll('[data-pf] img').forEach(i=>{i.src=pzSrc(i.parentElement.dataset.pf);});}
 // Systemleisten: helle Zeichen auf dunklem Grund. Über einem Raumfoto ist der obere Rand auch in Carta dunkel.
 function barUpd(){const N=window.TEMPASTO_NATIVE;if(!N||!N.bars)return;const e=lookNow()==='espresso',h=q=>{const x=document.querySelector(q);return !!x&&x.getClientRects().length>0&&x.getBoundingClientRect().bottom>30;};
  const zu=[...document.querySelectorAll('.sheet:not([hidden]),#intro:not([hidden])')].length>0;N.bars(e||!zu&&(cookOpen?h('#cook .ck-top.dunkel'):S.view==='rezept'&&h('#hero.mitwelt .ptop')),e);}
@@ -5723,6 +5744,7 @@ window.TEMPASTO_APP={notifEvents,live:liveInfo,openCook(){if(S.cook&&!cookOpen)o
   if(cookOpen)return false;
   const v=S.view||'rezept';
   if(v==='consigli'&&window.__goBack){$('recBack').click();return true;}if(['hilfe','consigli','anleitung','impressum','storia'].includes(v)){setView('mehr');return true;}
+  if(v==='pizzen'&&pzAns==='liste'){pzListe(0);return true;}
   if(v!=='rezept'){setView('rezept');return true;}
   return false;}};
 setTimeout(()=>{try{tpUnitsAll();}catch(e){}},60);

@@ -20,7 +20,6 @@ P=[
  "function spk(t){return t.replace(/(\\d),(\\d{3})/g,'$1$2').replace(/(\\d)\\s?g\\b/g,'$1 grams').replace(/°C/g,' degrees').replace(/\\bmin\\b/g,'minutes').replace(/×/g,' times ').replace(/(\\d)\\s?s\\b/g,'$1 seconds').replace(/–/g,' to ').replace(/·/g,', ');}",1),
 ("${msg==='Drehen!'?' turn':''}","${msg==='Turn!'?' turn':''}",1),
 ('aria-label="Timer stoppen"','aria-label="Stop timer"',1),
-("${S.pantry[x.k]?'hab ich da':''}","${S.pantry[x.k]?'got it':''}",1),
 ("$('glT').textContent=b.dataset.gl;$('glB').textContent=GLOSS[b.dataset.gl]||'';",
  "{const gk=Object.keys(GLOSS).find(k=>k.toLowerCase()===b.dataset.gl.toLowerCase())||b.dataset.gl;$('glT').textContent=gk.charAt(0).toUpperCase()+gk.slice(1);$('glB').textContent=GLOSS[gk]||'';}",1),
 (")(?![A-Za-zÄÖÜäöüß])','');",")(?![A-Za-zÄÖÜäöüß])','i');",1),

@@ -16,7 +16,6 @@ _N={
 "function spk":"function spk(t){return t.replace(/(\\d)\\.(\\d{3})/g,'$1$2').replace(/(\\d)\\s?g\\b/g,'$1 gramos').replace(/°C/g,' grados').replace(/\\bmin\\b/g,'minutos').replace(/×/g,' por ').replace(/(\\d)\\s?s\\b/g,'$1 segundos').replace(/–/g,' a ').replace(/·/g,', ');}",
 "${msg==='Drehen!'":"${msg==='¡Gírala!'?' turn':''}",
 'aria-label="Timer stoppen"':'aria-label="Parar el temporizador"',
-"${S.pantry[x.k]?'hab ich da'":"${S.pantry[x.k]?'lo tengo':''}",
 "$('glT')":None,
 ")(?![A-Za-zÄÖÜäöüß])','');":")(?![A-Za-zÀ-ÿ])','i');",
 "${bsTxt(o)} pro Pizza":"${bsTxt(o)} por pizza</small>",

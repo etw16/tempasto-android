@@ -846,3 +846,30 @@
 #6f9df1	`<div class="in-z"><span class="st-pre">La tua serata pizza</span><b>${tm(B)}</b><span>${tagLang(B)} · ${S.n} ${S.n===1?'pizza':'pizze'}</span></div>`
 #065daa	'Forno + pietra'
 #231f5d	'Forno + teglia'
+#c30e40	'Svuota la scelta'
+#c792f8	'Salsa di pomodoro'
+#76546c	'Scelta'
+#b6ff08	'La tua scelta'
+#744c0e	'Hai scelto una pizza in più rispetto ai panetti previsti.'
+#5a42b6	`Hai scelto ${-frei} pizze in più rispetto ai panetti previsti.`
+#76ac36	`${frei} liberi`
+#338e25	`${-frei} di troppo`
+#60f559	`${tot} di ${n} panetti`
+#15f09c	`${tot} di ${n} panetti assegnati`
+#34e802	`Tutte e ${PIZZAS.length} <em aria-hidden="true">›</em>`
+#6c2b25	`${LF.length} ${LF.length===1?'pizza':'pizze'} · ${tot} di ${n} assegnate`
+#6848c6	`<div class="sek">Condimento per pizza</div><div class="mgrp">${[...(p.rossa?[['Salsa di pomodoro',75,'g']]:[]),...p.ing].map(([n,v,u])=>`<div class="mrow"><span class="lbl2">${n}</span><b class="mg">${fmtQ(v,u)}</b></div>`).join('')}</div><div class="pz-sel"><b>Scelte</b>${pzStep(p,S.pz[p.id]||0)}</div>`
+#40bbd3	`<button class="own-del lk" data-owndel="${p.id}" aria-label="Elimina la tua pizza">Elimina</button>`
+#a70058	`<div class="card${c?' on':''}" data-id="${p.id}"><div class="card-b">${pzBild(p)}</div><div class="tagrow">${tagT(p)}<span class="pos mono">${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</span></div><h3>${p.n}</h3>${p.by?`<span class="by">${p.by}</span>`:''}${zutTxt(p)}${weg(p)}<div class="pz-sel"><button class="pz-aw" data-aus><b>Scelte</b><small>${vpl}</small></button>${pzStep(p,c)}</div></div>`
+#37126d	`<div class="pz-leer"><b>Nessuna pizza trovata</b><button class="lk" data-f="alle">Azzera il filtro</button></div>`
+#b2bd04	`<span class="tag ${tagCls[p.tag]||''}">${p.tag}${p.dessert?' · senza salsa':''}</span>`
+#b9a385	'Qui è tutto fatto.'
+#b5abe1	`<p class="ek-h">Qui è tutto fatto.</p>`
+#bd3fd6	`<p class="ek-h gr">Nessuna pizza ancora scelta.</p><div class="sek">Per il tuo impasto</div>`
+#b18963	`<p class="ek-h">Tempasto aggiunge i condimenti appena scegli le pizze.</p>`
+#0fdeea	`<button class="cta" data-go="pizzen">Scegli le pizze</button>`
+#5245b3	`<div class="sek">Tutto preso</div><p class="ek-h gr">I tuoi ingredienti sono pronti per la serata pizza.</p><div class="mlist"><button class="mli" data-act="zeig"><span>Articoli presi</span><b>${gotN}</b><em>›</em></button><button class="mli" data-act="pan"><span>Gestisci la dispensa</span><em>›</em></button></div><button class="cta" data-act="plan">Vai al programma</button>`
+#085d80	`<div class="ek-m"><button class="lk tk-hide" data-act="hide" aria-pressed="${hideD}"><span class="hb" aria-hidden="true"></span>Nascondi i presi</button><button class="lk" data-act="reset">Togli tutte le spunte</button></div>`
+#d45817	'Da comprare fresco'
+#2baee6	`<p class="ek-h">${`Da comprare fresco · ${freshWhen}`}</p>`
+#17b071	`Dispensa (${D.pan.length})`
