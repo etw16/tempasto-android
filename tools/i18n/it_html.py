@@ -1,5 +1,13 @@
 # HTML-Texte it (alt, neu)
 P=[
+('id="tplNeu">Aktuellen Plan speichern<', 'id="tplNeu">Salva il piano attuale<'),
+('placeholder="Name, z. B. Freitagspizza"', 'placeholder="Nome, es. Pizza del venerdì"'),
+('aria-label="Auswahl"', 'aria-label="Selezione"'),
+('data-pkzu>Übernehmen<', 'data-pkzu>Applica<'),
+('data-tplzu>Abbrechen<', 'data-tplzu>Annulla<'),
+('id="tplAdd">Speichern<', 'id="tplAdd">Salva<'),
+('Name deiner Vorlage', 'Nome del modello'),
+('Diesen Abend merken', 'Ricorda questa serata'),
 ('data-close>Zurück</button>', 'data-close>Indietro</button>'),
 ('aria-level="3">Pünktlich erinnert.<', 'aria-level="3">Avvisi puntuali.<'),
 ('Beim ersten Start folgt Tempasto der Gerätesprache.', 'Al primo avvio Tempasto segue la lingua del dispositivo.'),
@@ -189,7 +197,6 @@ P=[
 ('<span class="lbl2">Backzeit<small>pro Pizza</small></span>', '<span class="lbl2">Cottura<small>per pizza</small></span>'),
 ('aria-label="Vorlagen"', 'aria-label="Modelli"'),
 ('<h2>Vorlagen</h2>', '<h2>Modelli</h2>'),
-('placeholder="Name, z. B. Freitagspizza"><button class="btn" id="tplAdd">Aktuellen Plan speichern</button>', 'placeholder="Nome, es. Pizza del venerdì"><button class="btn" id="tplAdd">Salva il piano attuale</button>'),
 ('aria-label="Tempasto unterstützen"', 'aria-label="Sostieni Tempasto"'),
 ('<p class="sup-t">Tempasto ist kostenlos, ohne Werbung und sammelt keine Daten. Gebaut habe ich die App in meiner Freizeit, für alle, die Pizza lieber selbst machen.</p>', '<p class="sup-t">Tempasto è gratuito, senza pubblicità e non raccoglie dati. L’ho fatto nel tempo libero, per chi la pizza preferisce farsela da sé.</p>'),
 ('<p class="sup-t">Wenn sie dir einen guten Pizzaabend beschert hat, freue ich mich über eine Tüte Pizzamehl.</p>', '<p class="sup-t">Se ti ha regalato una bella serata pizza, un pacco di farina mi farebbe felice.</p>'),

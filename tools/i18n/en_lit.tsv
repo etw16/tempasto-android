@@ -924,3 +924,12 @@
 #bece18	'Pictures in baking mode'
 #5e56c3	'The picture shows how much of the planned time has passed. It does not measure your dough. The poke test tells you whether it is ready.'
 #0dd89f	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}${WELT('start')?' foto':''}" ${WELT('start')?`style="background-image:url('img/world/${k}_start.webp')"`:''} aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Selected</em></span><span class="lk-r" aria-hidden="true"></span></button>`
+#edfcbf	'Your oven'
+#25cd40	'Tempasto adjusts baking and preheating times to your oven.'
+#9d764f	'How do you make your dough?'
+#de42fa	'Tempasto includes the preferment’s ripening time in your schedule.'
+#78ebd4	'Your blend'
+#70f8c3	'Recipe & settings'
+#e5d768	'Proofing time'
+#7b8f4f	'Oven'
+#b37f05	`${S.h} hours`

@@ -896,3 +896,12 @@
 #bece18	'Immagini nella modalità cottura'
 #5e56c3	'L’immagine mostra l’avanzare del tempo previsto. Non misura il tuo impasto. Se è pronto te lo dice la prova del dito.'
 #0dd89f	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}${WELT('start')?' foto':''}" ${WELT('start')?`style="background-image:url('img/world/${k}_start.webp')"`:''} aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Selezionato</em></span><span class="lk-r" aria-hidden="true"></span></button>`
+#edfcbf	'Il tuo forno'
+#25cd40	'Tempasto adatta cottura e preriscaldamento al tuo forno.'
+#9d764f	'Come prepari l’impasto?'
+#de42fa	'Tempasto considera la maturazione del prefermento nel tuo programma.'
+#78ebd4	'La tua miscela'
+#70f8c3	'Ricetta e impostazioni'
+#e5d768	'Lievitazione'
+#7b8f4f	'Forno'
+#b37f05	`${S.h} ore`

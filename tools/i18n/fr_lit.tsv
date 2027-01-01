@@ -895,3 +895,12 @@
 #bece18	'Images du mode cuisson'
 #5e56c3	'L’image montre l’avancée du temps prévu. Elle ne mesure pas ta pâte. C’est le test du doigt qui te dit si elle est prête.'
 #0dd89f	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}${WELT('start')?' foto':''}" ${WELT('start')?`style="background-image:url('img/world/${k}_start.webp')"`:''} aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Sélectionné</em></span><span class="lk-r" aria-hidden="true"></span></button>`
+#edfcbf	'Ton four'
+#25cd40	'Tempasto adapte la cuisson et le préchauffage à ton four.'
+#9d764f	'Comment mènes-tu ta pâte ?'
+#de42fa	'Tempasto tient compte de la maturation du préferment dans ton planning.'
+#78ebd4	'Ton mélange'
+#70f8c3	'Recette et réglages'
+#e5d768	'Temps de pousse'
+#7b8f4f	'Four'
+#b37f05	`${S.h} heures`

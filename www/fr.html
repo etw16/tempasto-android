@@ -3664,6 +3664,84 @@ body.kocht .toast,body.lock .toast,body[data-seite=unter] .toast{bottom:calc(84p
 .gd-demo{margin:4px 0 12px!important}
 }
 @layer lp{.kf-in .go-later{width:100%!important;box-sizing:border-box!important}}
+/* ---- Zielflächen und kleine Schirme ---- */
+@layer lp{
+.pz-rn{min-height:48px!important;display:flex!important;align-items:center!important}
+.pz-pill,#pzPill,.reiter button,#pzFilter button,.of-cur,#mnAll,.mn-l button{min-width:48px!important}
+.fn-rec summary{min-height:48px!important;display:flex!important;align-items:center!important}.imp a{padding:12px 0!important}
+#miniS{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important}
+}
+@layer lp{
+.kal .day{min-height:48px!important;height:48px!important}#hyR{min-height:48px!important}#stPz,#stGeh,.st-rez{min-height:48px!important}
+:is(.stepper,.pzst,.ot-st,.sel-l) button,button[data-d]{min-width:48px!important}
+.ot b,.mini-t b,.mini-t small,#miniS,#miniB{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+:root.gross :is(.ck-z,.ck-z[data-l]){font-size:calc(min(15vmin,80px)/var(--tz))!important}
+:root.gross :is(.sh-gr,.ck-title,#ckShT,.ptitle,#introSl h2,.fn-rt){font-size:calc(min(11.5vmin,46px)/var(--tz))!important;overflow-wrap:break-word!important}
+:root.gross :is(#tlT,.ot-n,.ck-pk strong){font-size:calc(min(14vmin,64px)/var(--tz))!important}
+:root.gross .ck-pk,:root.gross .ck-li>div,:root.gross #sauce li,:root.gross .pz-zut li,:root.gross .pz-zut>div,:root.gross .ot{flex-wrap:wrap!important}
+:root.gross :is(#startTxt,.mg,.ck-li b,#sauce b,.st-r .mono,.mli b,.cta){white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important}
+:root.gross :is(.ck-li span,#sauce li span,.ck-pk b){min-width:0!important;overflow-wrap:anywhere!important}
+:root.gross .sh-in>.cta,:root.gross .sh-in>.cta+.go-later{position:static!important;margin-top:8px!important}:root.gross .sh-in>.cta+.go-later{height:auto!important}
+:root.gross .mini{position:static!important;margin:8px 10px!important;width:auto!important}
+:root.gross .fn-secret small{white-space:normal!important}
+}
+/* Querformat: Handlung neben dem Text statt darunter */
+@media (max-height:430px) and (orientation:landscape){@layer lp{
+.ck-foot{flex-direction:row!important;align-items:center!important;gap:20px!important}.ck-foot .cta{flex:1 1 45%!important;min-height:48px!important}.ck-sec{flex:1 1 auto!important;gap:0 18px!important;flex-wrap:nowrap!important}
+}}
+@layer lp{
+.ot>div b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}#ekF0,#ekF1{min-width:48px!important}
+:root.gross .mrow,:root.gross .pz-sel{flex-wrap:wrap!important}:root.gross #startTxt{max-width:100%!important;display:block!important}:root.gross #startTxt,:root.gross #startTxt *{white-space:normal!important;overflow-wrap:anywhere!important}
+}
+@layer lp{
+.ck-top{flex:0 0 auto!important}.sh-in{grid-template-columns:minmax(0,1fr)!important}.sh-in>*{min-width:0!important;max-width:100%!important}
+#v-rezept>#planBody{z-index:6!important;background:linear-gradient(transparent,var(--bg) 6px)!important}#v-rezept:has(#lv:not([hidden])) .st-main{z-index:6!important}
+.ot>div{min-width:0!important;flex:1!important}
+:root.gross .ck-top{font-size:16px!important}:root.gross .ck-top :is(#ckCnt,#ckCnt *,#ckEnd){font-size:calc(22px/var(--tz))!important}
+:root.gross .ck-nx>*{min-width:0!important;overflow-wrap:break-word!important}:root.gross .ck-nx{flex-wrap:wrap!important}
+:root.gross .ot :is(b){font-size:calc(24px/var(--tz))!important}:root.gross .ot{display:flex!important}:root.gross .ot-n{font-size:calc(min(11vmin,46px)/var(--tz))!important}
+:root.gross :is(#stWhen,#stWhen .st-d){white-space:normal!important}:root.gross #stWhen .st-d{font-size:calc(26px/var(--tz))!important}
+:root.gross :is(#stPz,#stGeh,.st-rez){font-size:calc(22px/var(--tz))!important}
+:root.gross .cta{height:auto!important;min-height:54px!important;padding-top:8px!important;padding-bottom:8px!important;white-space:normal!important;font-size:calc(24px/var(--tz))!important;line-height:1.2!important}
+}
+@media (max-height:430px) and (orientation:landscape){@layer lp{
+.ck-foot{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:18px!important}.ck-foot .nz-wrap{flex:0 1 200px!important;width:auto!important;min-width:0!important}.ck-foot .nz{width:100%!important;border:0!important}.ck-foot .cta{flex:1 1 180px!important;width:auto!important;min-width:150px!important;min-height:48px!important;height:48px!important}.ck-sec{flex:0 0 auto!important}
+}}
+@layer lp{
+.sh-in .cta,.cta{text-align:center!important}
+.kf-in .go-later{box-shadow:0 24px 0 var(--bg)!important}
+details.box .in{grid-template-columns:minmax(0,1fr)!important}details.box :is(input,select){max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+:root:is(.gross,.mittel) .sh-in>.cta:not(#kfGeh,#kfAlt):has(+.go-later),:root:is(.gross,.mittel) .sh-in>.cta+.go-later{position:static!important}
+:root.gross .kal :is(.day,span,b,small){font-size:calc(22px/var(--tz))!important}
+:root.gross #shiftL button *,:root.gross #shiftL button{font-size:calc(17px/var(--tz))!important;overflow-wrap:anywhere!important}
+:root.gross #ckH{font-size:calc(min(11.4vmin,46px)/var(--tz))!important}:root.gross .card h3{font-size:calc(min(11vmin,46px)/var(--tz))!important}
+}
+@media (max-height:430px) and (orientation:landscape){@layer lp{
+.ck-foot{width:100%!important;max-width:none!important;box-sizing:border-box!important}.ck-foot .nz-wrap{flex:0 0 auto!important}.ck-foot .nz{width:max-content!important;gap:10px!important}.ck-foot .nz em{display:none!important}.ck-foot .nz-wrap[hidden]{display:none!important}
+}}
+@layer lp{
+:is(.hero,.raum,.intro,.cook[data-st=fin])>.hero-f::before{content:""!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse 300px 130px at max(90px,calc(50% - 190px)) 46px,rgba(16,13,11,.62) 0,rgba(16,13,11,.5) 45%,rgba(16,13,11,0) 100%)!important}
+.welt-k.dunkel :is(.in-sub,.brand-sub,.brand-sub.script),.cook[data-st=fin]:not(.ohne) .dunkel .in-sub{color:#F7EFE3!important;text-shadow:0 1px 8px rgba(0,0,0,.6)!important}
+}
+@layer lp{:root:root:root:root .welt-k.dunkel span.brand-sub.script{color:#F7EFE3!important}}
+@media (max-height:430px) and (orientation:landscape){@layer lp{
+:root.gross .ck-foot{flex-wrap:wrap!important;gap:0 24px!important;justify-content:center!important}:root.gross .ck-foot .cta{order:-1!important;flex:1 0 100%!important}:root.gross .ck-foot :is(.nz b,.ck-sec button){font-size:calc(21px/var(--tz))!important}
+}}
+@layer lp{
+body:has(#mini:not([hidden])) :is(#v-pizzen,#v-einkauf,#v-mehr){padding-bottom:84px!important}:root.gross body:has(#mini:not([hidden])) :is(#v-pizzen,#v-einkauf,#v-mehr){padding-bottom:0!important}
+:root.gross #startBtn,:root.gross #startBtn *{font-size:calc(24px/var(--tz))!important;white-space:normal!important}
+}
+@layer lp{.ov-n b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}:root.gross .ov-n b{font-size:calc(22px/var(--tz))!important}}
+@layer lp{
+#pkB .of-pick{display:grid!important;gap:10px!important;padding:4px 0 0!important}#pkB .mix-own:not([hidden]){display:grid!important;gap:10px!important;padding:20px 0 0!important;border:0!important;margin:0!important}
+#pickSheet,#tplNewSheet{z-index:62!important}
+.tpl-n{display:grid!important;gap:6px!important}.tpl-n small{font:400 14px/1.4 var(--f-body)!important;color:var(--muted)!important}.tpl-n input{width:100%!important;box-sizing:border-box!important;min-height:54px!important}
+#tplWas b{font:400 16px/1.4 var(--f-body)!important;color:var(--muted)!important}#tplNeu{width:100%!important;min-height:54px!important}
+}
+@layer lp{
+body:has(#recSheet:not([hidden])) #pickSheet .sh-bg,body:has(#tplSheet:not([hidden])) #tplNewSheet .sh-bg{background:none!important}
+.tpl-n input{padding:0 14px!important}
+}
 /* LP-ENDE */
 </style>
 
@@ -3901,7 +3979,7 @@ body.kocht .toast,body.lock .toast,body[data-seite=unter] .toast{bottom:calc(84p
     <div class="sh-in">
       <p class="mnote" id="cookNote" hidden></p>
       <div class="mgrp">
-        <div class="mrow of-row"><span class="lbl2">Four<small id="ovSub"></small></span><button class="of-cur" id="ovCur" aria-expanded="false"><span id="ovCurT"></span><em aria-hidden="true">›</em></button><div class="of-pick" id="ovOpts" hidden></div></div>
+        <div class="mrow of-row"><span class="lbl2">Four<small id="ovSub"></small></span><button class="of-cur" id="ovCur" aria-haspopup="dialog"><span id="ovCurT"></span><em aria-hidden="true">›</em></button><div class="of-pick" id="ovOpts" hidden></div></div>
         <div class="mrow"><span class="lbl2">Pâton<small id="wDia"></small></span><div class="chips" id="wOpts"></div></div>
         <div class="mrow"><span class="lbl2">Levure</span><div class="chips" id="ytOpts"></div></div>
         <div class="mrow"><span class="lbl2">Hydratation<small>eau sur la farine</small></span><div class="hy-s"><input type="range" id="hyR" min="58" max="70" step="1" aria-label="Hydratation en pourcentage"><b id="hyV"></b></div></div>
@@ -3937,6 +4015,22 @@ body.kocht .toast,body.lock .toast,body[data-seite=unter] .toast{bottom:calc(84p
       <button class="cta" data-close>Terminé</button></div>
   </div>
 </div>
+<div class="sheet" id="pickSheet" hidden>
+  <div class="sh-bg" data-pkzu></div>
+  <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Choix">
+    <div class="sh-hd"><h2 id="pkT"></h2><button class="sh-x" data-pkzu aria-label="Fermer">✕</button></div>
+    <p class="sh-gr" role="heading" aria-level="3" id="pkG"></p>
+    <div class="sh-in"><div id="pkB"></div><p class="lk-n" id="pkN"></p><button class="cta" data-pkzu>Appliquer</button></div>
+  </div>
+</div>
+<div class="sheet" id="tplNewSheet" hidden>
+  <div class="sh-bg" data-tplzu></div>
+  <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Modèles">
+    <div class="sh-hd"><h2>Modèles</h2><button class="sh-x" data-tplzu aria-label="Fermer">✕</button></div>
+    <p class="sh-gr" role="heading" aria-level="3">Mémoriser cette soirée</p>
+    <div class="sh-in"><label class="tpl-n"><small>Nom de ton modèle</small><input type="text" id="tplName" maxlength="24" placeholder="Nom, p. ex. Pizza du vendredi"></label><div class="mlist" id="tplWas"></div><p class="lk-n" id="tplHint"></p><button class="cta" id="tplAdd">Enregistrer</button><button class="go-later" data-tplzu>Annuler</button></div>
+  </div>
+</div>
 <div class="sheet" id="tplSheet" hidden>
   <div class="sh-bg" data-close></div>
   <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Modèles">
@@ -3945,8 +4039,8 @@ body.kocht .toast,body.lock .toast,body[data-seite=unter] .toast{bottom:calc(84p
     <p class="sh-un">Ta recette éprouvée, quand tu veux.</p>
     <div class="sh-in">
       <div class="tpl-l" id="tplL"></div>
-      <div class="tpl-new"><input type="text" id="tplName" maxlength="24" placeholder="Nom, p. ex. Pizza du vendredi"><button class="btn" id="tplAdd">Enregistrer le plan actuel</button></div>
-      <p class="small muted" id="tplHint"></p>
+      <button class="btn" id="tplNeu">Enregistrer le plan actuel</button>
+      <button class="cta" data-close>Terminé</button>
     </div>
   </div>
 </div>
@@ -4023,7 +4117,7 @@ body.kocht .toast,body.lock .toast,body[data-seite=unter] .toast{bottom:calc(84p
     <i class="hero-f" aria-hidden="true"></i><div class="sh-hd welt-k"><h2>Avant de commencer</h2><button class="sh-x zur" data-close aria-label="Fermer">←</button></div>
     <p class="sh-gr" role="heading" aria-level="3">Tout est prêt ?</p>
     <p class="sh-un">Vérifie ce qu’il te faut pour ta soirée pizza.</p>
-    <div class="sh-in"><div class="mgrp go-mg"><div class="mrow of-row"><span class="lbl2">Four<small id="goOvSub"></small></span><button class="of-cur" id="goOvCur" aria-expanded="false"><span id="goOvT"></span><em aria-hidden="true">›</em></button><div class="of-pick" id="goOvOpts" hidden></div></div><div class="mrow"><span class="lbl2">Pétrissage</span><div class="chips" id="goKm"></div></div></div><div class="mlist go-links"><button class="mli" data-sheet="recSheet"><span>Autres réglages</span><b>Préferment, farine …</b><em>›</em></button><button class="mli" id="goTool"><span>Mon matériel</span><b>Ce qu’il te faut</b><em>›</em></button></div><p class="go-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span>Tant que le plan n’est pas lancé, aucun rappel. Ensuite, Tempasto pense à tout : l’eau, la pâte, chaque étape.</span></p><button class="cta" id="goStart">Lancer le plan</button><button class="go-later" data-close>Plus tard</button></div>
+    <div class="sh-in"><div class="mgrp go-mg"><div class="mrow of-row"><span class="lbl2">Four<small id="goOvSub"></small></span><button class="of-cur" id="goOvCur" aria-haspopup="dialog"><span id="goOvT"></span><em aria-hidden="true">›</em></button><div class="of-pick" id="goOvOpts" hidden></div></div><div class="mrow"><span class="lbl2">Pétrissage</span><div class="chips" id="goKm"></div></div></div><div class="mlist go-links"><button class="mli" data-sheet="recSheet"><span>Autres réglages</span><b>Préferment, farine …</b><em>›</em></button><button class="mli" id="goTool"><span>Mon matériel</span><b>Ce qu’il te faut</b><em>›</em></button></div><p class="go-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span>Tant que le plan n’est pas lancé, aucun rappel. Ensuite, Tempasto pense à tout : l’eau, la pâte, chaque étape.</span></p><button class="cta" id="goStart">Lancer le plan</button><button class="go-later" data-close>Plus tard</button></div>
   </div>
 </div>
 <div class="sheet" id="glSheet" hidden>
@@ -4424,9 +4518,15 @@ const HAND=t=>kmNow()==='h'?String(t).replace(/se détache bien de la cuve du p�
 // Geschichte: Schrift so weit verkleinern, dass alles ohne Scrollen auf eine Seite passt (nicht unter 13 px)
 function fitStory(){const st=document.querySelector('#v-storia .story'),v=$('v-storia');if(!st||v.hidden)return;const nav=document.querySelector('.nav'),lim=(nav?nav.getBoundingClientRect().top:innerHeight)-12;
  for(let f=16.5;f>=13;f-=.5){st.style.setProperty('--stfs',f+'px');if(st.getBoundingClientRect().bottom<=lim&&document.scrollingElement.scrollHeight<=innerHeight+1)break;}}
-function ovPick(on){if(on)pkOpen=null,pkAll();$('ovOpts').hidden=!on;$('ovCur').setAttribute('aria-expanded',on);$('ovCur').classList.toggle('open',on);}
+
 /* Auswahllisten im Stil der Ofenauswahl, die Chips bleiben versteckt als Schalter */
-let pkOpen=null;
+let pkWeg=null;
+const PK_K={ovOpts:['Ton four','Tempasto adapte la cuisson et le préchauffage à ton four.'],pfOpts:['Comment mènes-tu ta pâte ?','Tempasto tient compte de la maturation du préferment dans ton planning.'],mxOpts:['Ton mélange','']};
+function pkAuf(id,pk){pkZu();const l=pk.closest('.mrow').querySelector('.lbl2').firstChild.textContent.trim(),K=PK_K[id]||[l,''];
+  pkWeg=[pk,...(id==='mxOpts'?[$('mixOwn')]:[])].map(e=>[e,e.parentNode,e.nextSibling]);pkWeg.von=document.activeElement;pkWeg.id=id;
+  $('pkT').textContent=PK_K[id]?l:'Recette et réglages';$('pkG').textContent=K[0];$('pkN').textContent=K[1];$('pkN').hidden=!K[1];pkWeg.forEach(([e])=>$('pkB').appendChild(e));pk.hidden=false;$('pickSheet').hidden=false;$('pickSheet').querySelector('.sh-in').scrollTop=0;}
+function pkZu(){if(!pkWeg)return false;const w=pkWeg;pkWeg=null;[...w].reverse().forEach(([e,p,n])=>p.insertBefore(e,n));w[0][0].hidden=true;$('pickSheet').hidden=true;pkAll();if(w.von&&w.von.isConnected)w.von.focus({preventScroll:true});return true;}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pkzu]')){e.stopPropagation();pkZu();}},true);
 const PK_D={
   ytOpts:['Cube du rayon frais','Sachet, un tiers de la quantité'],
   kmOpts:['Pétrin à spirale ou robot','À la main sur le plan de travail'],
@@ -4442,17 +4542,16 @@ function pkDesc(id,i){if(id==='goKm')id='kmOpts';
   if(id==='mxOpts'){const m=Object.values(MIXES)[i];return m?m.d:'Jusqu’à trois farines, mélange perso';}
   return (PK_D[id]||[])[i]||'';}
 function pkAll(){PK_IDS.forEach(id=>{const src=$(id);if(!src)return;const row=src.closest('.mrow');row.classList.add('of-row');src.hidden=true;
-  let cur=row.querySelector(':scope>.of-cur'),pk=row.querySelector(':scope>.of-pick');
+  let cur=row.querySelector(':scope>.of-cur'),pk=cur&&cur._pk;
   if(!cur){cur=document.createElement('button');cur.className='of-cur';cur.type='button';cur.innerHTML='<span></span><em aria-hidden="true">›</em>';src.before(cur);
-    pk=document.createElement('div');pk.className='of-pick';src.after(pk);
-    cur.onclick=()=>{pkOpen=pkOpen===id?null:id;ovPick(false);if($('goOvOpts')){$('goOvOpts').hidden=true;$('goOvCur').classList.remove('open');}pkOpen=pkOpen;pkAll();};}
+    pk=document.createElement('div');pk.className='of-pick';src.after(pk);cur._pk=pk;pk.hidden=true;cur.setAttribute('aria-haspopup','dialog');
+    cur.onclick=()=>{pkAuf(id,pk);};}
   const cs=[...src.querySelectorAll('.chip')],on=cs.find(c=>c.getAttribute('aria-pressed')==='true');
   cur.firstChild.textContent=on?on.textContent:'auto';
   pk.textContent='';cs.forEach((c,i)=>{const o=document.createElement('button');o.type='button';o.className='of-o';o.setAttribute('aria-pressed',c===on);
     o.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span>';o.querySelector('b').textContent=c.textContent;
     const d=pkDesc(id,i),sm=o.querySelector('small');if(d)sm.textContent=d;else sm.remove();
-    o.onclick=()=>{pkOpen=null;c.click();pkAll();};pk.appendChild(o);});
-  const op=pkOpen===id;pk.hidden=!op;cur.setAttribute('aria-expanded',op);cur.classList.toggle('open',op);});}
+    o.onclick=()=>{c.click();pkAll();const q=pk.children[i];if(q)q.focus({preventScroll:true});};pk.appendChild(o);});});}
 function bsTxt(o){o=o||ovenP();return o.bs>=180?`${Math.round(o.bs/60)} min`:`${o.bs} s`;}
 function ytNow(){return (S.cook&&S.cook.snap&&S.cook.snap.yt)||S.yt||'f';}
 function yAmt(R){return ytNow()==='t'?R.yeast/YDRY:R.yeast;}
@@ -4700,8 +4799,8 @@ function render(){
   document.querySelectorAll('#hOpts .opt').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.h===S.h);b.disabled=konfOn&&!hPasst(+b.dataset.h);});$('hKonf').hidden=!konfOn;if(konfOn)$('hKonf').textContent=`Tu peux choisir ce qui tient encore : repas ${essTxt(bk)}.`;
   chips('wOpts',[250,280,300],'w',v=>v+' g');chips('pzW',[250,280,300],'w',v=>v+' g');$('recUn').textContent=`${S.h} heures · ${S.n} × ${S.w} g`;$('wDia').textContent=`env. Ø ${DIA[S.w]||30} cm`;
   $('ytOpts').innerHTML=[['f','Fraîche'],['t','Sèche']].map(([v,l])=>`<button class="chip" data-yt="${v}" aria-pressed="${(S.yt||'f')===v}">${l}</button>`).join('');
-  $('ovOpts').onclick=e=>{const b=e.target.closest('[data-ov]');if(!b)return;S.oven=b.dataset.ov;save();render();ovPick(false);};
-  $('ovCur').onclick=()=>ovPick($('ovOpts').hidden);
+  $('ovOpts').onclick=e=>{const b=e.target.closest('[data-ov]');if(!b)return;S.oven=b.dataset.ov;save();render();};
+  $('ovCur').onclick=()=>pkAuf('ovOpts',$('ovOpts'));
   $('ytOpts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.yt=b.dataset.yt;S.ckYeast=null;render();};
   if($('pzDia'))$('pzDia').textContent=`Des pâtons de ${S.w} g donnent des pizzas de Ø ${DIA[S.w]||30} cm.`;
   {const PO=[['none','Pâte directe'],['poolish','Poolish'],['biga','Biga']],cur=S.pf||'none';$('pfOpts').innerHTML=PO.map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${cur===k}">${l}</button>`).join('');$('pfOpts').onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;if(S.cook&&b.dataset.pf!==(S.pf||'none')){toast('Tu pourras changer le préferment quand aucun plan n’est en cours.');return;}S.pf=b.dataset.pf;render();};}
@@ -4836,6 +4935,9 @@ function fitPlan(){return;
     const free=lim-t.getBoundingClientRect().bottom, rows=t.querySelectorAll('.pk-r').length, days=t.querySelectorAll('.pk-it').length;
     if(!rows)return;const u=free/(rows*2+days*2.2+1.6);R.style.setProperty('--pkpad',Math.max(2,Math.min(6,2+u)).toFixed(1)+'px');});
 }
+// Sehr große Systemschrift: Große Ziffern wachsen dann nicht weiter, Zeilen dürfen umbrechen
+function setGross(){const e=document.createElement('span');e.textContent='Tempasto 1900';e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:400 50px sans-serif';document.body.appendChild(e);const c=document.createElement('canvas').getContext('2d');c.font='400 50px sans-serif';const z=e.getBoundingClientRect().width/(c.measureText(e.textContent).width||1);e.remove();document.documentElement.style.setProperty('--tz',z.toFixed(2));document.documentElement.classList.toggle('gross',z>=1.4);document.documentElement.classList.toggle('mittel',z>=1.2);}
+setGross();addEventListener('resize',setGross);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setGross();});
 function setNavH(){const n=document.querySelector('.nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');}
 window.addEventListener('resize',setNavH);
 /* ---------- Kochmodus ---------- */
@@ -4927,7 +5029,7 @@ function phaseOf(x,st,now){if(!x||st==='fin')return '';if(st==='long'||st==='wai
 function fitCook(neu){const b=$('ckBody'),ck=$('cook');if(!b||!ck||ck.hidden)return;const y=neu?0:b.scrollTop,H=ck.clientHeight,foto=ck.dataset.bild;
   ck.classList.remove('aucun');
   if(foto){const ziel=Math.round(H*(foto==='fin'?.62:foto==='ruhe'?.5:.36)),min=foto==='fin'?170:Math.max(150,ck.querySelector('.ck-top').offsetHeight+76);ck.style.setProperty('--fh',ziel+'px');
-    const ueber=b.scrollHeight-b.clientHeight,h=ueber>0?ziel-ueber-2:ziel;if(h<min)ck.classList.add('aucun');else if(h!==ziel)ck.style.setProperty('--fh',h+'px');}
+let h=ziel;for(let i=0;i<4;i++){const u=b.scrollHeight-b.clientHeight;if(u<=0)break;h-=u+2;if(h<min)break;ck.style.setProperty('--fh',h+'px');}if(h<min)ck.classList.add('aucun');}
   ck.querySelector('.ck-top').classList.toggle('dunkel',!!foto&&!ck.classList.contains('aucun'));ck.classList.toggle('roll',b.scrollHeight>b.clientHeight+2);b.scrollTop=y;ldMal(true);ckMore();}
 function ckMore(){const b=$('ckBody');$('cook').classList.toggle('more',b.scrollHeight-b.clientHeight-b.scrollTop>6);}
 function spaetTxt(x,now){const late=now-effDue(x);return late<=15*M?'À toi de jouer.':late<=45*M?`${cdLong(late)} de retard. Pas grave.`:['pf','mix'].includes(x.s.id)&&late>60*M?`${cdLong(late)} de retard. La pâte a maintenant moins de temps. « En retard ? » décale le plan.`:late<=3*H?`${cdLong(late)} de retard. Le mieux, c’est de le faire tout de suite.`:`${cdLong(late)} de retard. La pâte a continué de lever, fais le test du doigt avant d’enfourner.`;}
@@ -5043,7 +5145,7 @@ function tickCook(full){
   if(st!=='alarm')alarmStop();else if(!alarmT){if(!alarmLast)alarmLast=now;else if(now-alarmLast>=11*M)alarmStart();}
   const key=st+(x?x.s.id+subIdx(x.s.id):'');
   if(full||$('ckIn').dataset.state!==key){const neu=ckNeu=key!==ckKey;ckKey=key;$('ckIn').dataset.state=key;setCook(st,x,c,now);
-    const sg=[$('ckT'),$('ckM'),$('ckRu'),$('ckD')].map(e=>e&&!e.hidden?[...e.childNodes].map(n=>n.textContent).join(' ').trim():'').filter(Boolean).join('. ').replace(/\.\. /g,'. ');if(neu||st!=='alarm')setz('ckSay',sg);requestAnimationFrame(()=>fitCook(neu));}
+    const sg=[$('ckT'),$('ckM'),$('ckRu'),$('ckD')].map(e=>e&&!e.hidden?[...e.childNodes].map(n=>n.textContent).join(' ').trim():'').filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');if(neu||st!=='alarm')setz('ckSay',sg);requestAnimationFrame(()=>fitCook(neu));}
   else ckZeit(st,x,c,now);
 }
 // Ein Impuls je bestätigter Handlung, erst nach dem Speichern
@@ -5192,7 +5294,8 @@ const POST=/Roquette|Prosciutto|Burrata|Mortadelle|Pistaches|Miel|Fraises|Sucre 
 const qName=(q,n)=>/\d/.test(q)?q+(/^[aeiouyhâéèêî]/i.test(n)?' d’':' de ')+n.toLowerCase():q+' '+n.toLowerCase();
 function belagOf(p,split){const L=[],A=[];if(p.rossa)L.push('75 g de sauce tomate');p.ing.forEach(([n,v,u])=>(split&&POST.test(n)?A:L).push(qName(u==='g'?v+' g':u==='pincée'?'un peu':v+' '+u,shortName(n))));if(p.love)L.push('beaucoup d’amore');if(split&&A.length)return L.join(' · ')+'<br><b>Après cuisson :</b> '+A.join(' · ');return L.join(' · ');}
 async function menuCanvas(){
-  try{await document.fonts.ready;}catch(e){}
+  // Die Schriften ausdrücklich laden: Auf der Startseite kommen nicht mehr alle vor
+  try{await Promise.all(["700 44px 'IBM Plex Mono'","600 24px 'IBM Plex Mono'","800 42px 'Bricolage Grotesque'","400 28px Figtree"].map(f=>document.fonts.load(f)));await document.fonts.ready;}catch(e){}
   const ms=S.menuSel&&S.menuSel.length?new Set(S.menuSel):null, sel=PIZZAS.filter(p=>!ms||ms.has(p.id)), list=sel.filter(p=>!p.dessert).concat(sel.filter(p=>p.dessert)), W=1080, pad=90;
   const c=document.createElement('canvas'),x=c.getContext('2d');
   const disp="'Bricolage Grotesque', Figtree, sans-serif", mono="'IBM Plex Mono', monospace", body="Figtree, sans-serif";
@@ -5656,7 +5759,7 @@ function openSet(){setView('mehr');}
 function closeSet(){}
 document.querySelectorAll('[data-go-help]').forEach(b=>b.onclick=()=>{closeSet();const id=b.dataset.goHelp;if(id)openHelp(id);else setView('hilfe');});
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);if(!cookOpen)document.body.classList.remove('lock');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pkZu()||tplZu())return;document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);if(!cookOpen)document.body.classList.remove('lock');}});
 $('recOpen').onclick=()=>{renderRec();setView('consigli');};
 $('recBack').onclick=()=>{if(window.__goBack){window.__goBack=0;setView('rezept');openGo();return;}setView('mehr');};
 $('ckIn').addEventListener('click',e=>{const b=e.target.closest('.crit-b');if(!b||!S.cook)return;const c=cookPlan(),x=c&&c.tl.find(y=>y.cur);if(!x)return;S.cook.crit=S.cook.crit||{};const a=S.cook.crit[x.s.id]=S.cook.crit[x.s.id]||[];const j=+b.dataset.j;a[j]=!a[j];b.setAttribute('aria-pressed',!!a[j]);try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}save();});
@@ -5737,11 +5840,11 @@ $('stMore').onclick=openPlan;$('lvAll').onclick=openPlan;$('lvGo').onclick=()=>{
 function renderGo(){const km=S.km||'m',ov=S.oven||'gas';
   {const ok=ov,oc=ovenP();$('goOvT').textContent=OVENS[ok].n;$('goOvSub').textContent=`${oc.t} · ${bsTxt(oc)}`;$('goOvOpts').innerHTML=Object.entries(OVENS).map(([k,o])=>`<button class="of-o" data-ov="${k}" aria-pressed="${ok===k}"><i aria-hidden="true"></i><span><b>${o.n}</b><small>${o.t} · ${bsTxt(o)} par pizza</small></span></button>`).join('');}
   $('goKm').innerHTML=[['m','Pétrin'],['h','À la main']].map(([k,l])=>`<button class="chip" data-km="${k}" aria-pressed="${km===k}">${l}</button>`).join('');pkAll();}
-function openGo(){welt($('goPan'),'prep');renderGo();$('goOvOpts').hidden=true;$('goOvCur').classList.remove('open');$('goSheet').hidden=false;document.body.classList.add('lock');}
+function openGo(){welt($('goPan'),'prep');renderGo();$('goSheet').hidden=false;document.body.classList.add('lock');}
 $('wkOk').onclick=()=>{$('wkSheet').hidden=true;try{TEMPASTO_NATIVE.exactAsk();}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden||$('wkSheet').hidden||!window.TEMPASTO_NATIVE||!TEMPASTO_NATIVE.exactOk)return;TEMPASTO_NATIVE.exactOk().then(ok=>{if(ok)$('wkSheet').hidden=true;});});
-$('goOvCur').onclick=()=>{const on=$('goOvOpts').hidden;if(on){pkOpen=null;pkAll();}$('goOvOpts').hidden=!on;$('goOvCur').setAttribute('aria-expanded',on);$('goOvCur').classList.toggle('open',on);};
-$('goOvOpts').onclick=e=>{const b=e.target.closest('[data-ov]');if(!b)return;S.oven=b.dataset.ov;save();render();renderGo();$('goOvOpts').hidden=true;$('goOvCur').setAttribute('aria-expanded',false);$('goOvCur').classList.remove('open');};
+$('goOvCur').onclick=()=>pkAuf('ovOpts',$('goOvOpts'));
+$('goOvOpts').onclick=e=>{const b=e.target.closest('[data-ov]');if(!b)return;S.oven=b.dataset.ov;save();render();renderGo();};
 $('goKm').onclick=e=>{const b=e.target.closest('[data-km]');if(!b)return;S.km=b.dataset.km;save();render();renderGo();};
 $('goTool').onclick=()=>{$('goSheet').hidden=true;document.body.classList.remove('lock');renderRec();window.__goBack=1;setView('consigli');};
 $('goStart').onclick=()=>{S.goSeen=1;save();$('goSheet').hidden=true;document.body.classList.remove('lock');unlockAudio();startCook();};
@@ -5766,7 +5869,7 @@ $('ckBack').onclick=cookBack;
 $('ckIn').addEventListener('click',e=>{const b=e.target.closest('[data-sheet-open]');if(b){$(b.dataset.sheetOpen).hidden=false;}});
 $('ckShift').onclick=()=>{shPend=null;renderShift();$('shiftSheet').hidden=false;};
 $('ckPrev').onclick=()=>{const n=Date.now();if(n-(window.__ckP||0)<700)return;window.__ckP=n;$('ckBack').dataset.act='back';cookBack();};
-$('ckFert').onclick=()=>cookNext(true);$('ckTpl').onclick=()=>{renderTpl();$('tplSheet').hidden=false;};
+$('ckFert').onclick=()=>cookNext(true);$('ckTpl').onclick=()=>tplAuf();
 $('ckEnd').onclick=openEnd;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recOn=false;
 if(SR&&!window.TEMPASTO_NATIVE)$('ckMic').hidden=false;
@@ -5895,7 +5998,10 @@ function renderTpl(){const L=S.tpl||[];
   if($('tplSum'))$('tplSum').textContent=L.length?`${L.length}`:'';
   $('tplL').innerHTML=L.length?L.map((t,i)=>{const nx=tplNext(t);return `<div class="tpl-r"><button class="tpl-go" data-tpl="${i}"><b>${escH(t.name)}</b><span>${DAYL[t.wd]} ${String(t.hh).padStart(2,'0')}:${String(t.mm).padStart(2,'0')} · ${t.n} ${t.n===1?'pizza':'pizzas'} · ${t.h} h</span><small>${nx?'prochaine date : '+at(nx):'aucune date possible dans les 2 semaines'}</small></button><button class="tpl-x" data-tdel="${i}" aria-label="Supprimer le modèle">✕</button></div>`;}).join(''):'<p class="small muted">Pas encore de modèles. Prépare un plan, donne-lui un nom, enregistre-le.</p>';
   const b=new Date(S.bake);$('tplHint').textContent=`Sera enregistré : ${DAYL[b.getDay()]} ${tm(b)} · ${S.n} ${S.n===1?'pâton':'pâtons'} · ${S.h} h · pizzas et recette.`;}
-$('tplAdd').onclick=()=>{const n=cleanName($('tplName').value);if(!n){$('tplName').focus();return;}const b=new Date(S.bake);S.tpl=S.tpl||[];S.tpl.push({name:n,wd:b.getDay(),hh:b.getHours(),mm:b.getMinutes(),n:S.n,h:S.h,pz:{...S.pz},rec:{mix:S.mix,mixOwn:S.mixOwn,otx:S.otx,bsx:S.bsx,w:S.w,hy:S.hy,k:S.k,yt:S.yt,wz:S.wz,km:S.km,room:S.room,oven:S.oven}});$('tplName').value='';save();renderTpl();toast(`Modèle « ${n} » enregistré`);};
+function tplAuf(){renderTpl();$('tplWas').innerHTML=[['Pâtons',`${S.n} × ${S.w} g`],['Temps de pousse',`${S.h} heures`],['Four',ovenP().n||OVENS[S.oven||'gas'].n],['Hydration',`${S.hy} %`]].map(([a,b])=>`<div class="mrow"><span class="lbl2">${a}</span><b class="mg">${b}</b></div>`).join('');$('tplNewSheet').hidden=false;document.body.classList.add('lock');}
+function tplZu(){if($('tplNewSheet').hidden)return false;$('tplNewSheet').hidden=true;if(!cookOpen&&$('tplSheet').hidden)document.body.classList.remove('lock');return true;}
+$('tplNeu').onclick=tplAuf;document.querySelectorAll('[data-tplzu]').forEach(b=>b.onclick=tplZu);
+$('tplAdd').onclick=()=>{const n=cleanName($('tplName').value);if(!n){$('tplName').focus();return;}const b=new Date(S.bake);S.tpl=S.tpl||[];S.tpl.push({name:n,wd:b.getDay(),hh:b.getHours(),mm:b.getMinutes(),n:S.n,h:S.h,pz:{...S.pz},rec:{mix:S.mix,mixOwn:S.mixOwn,otx:S.otx,bsx:S.bsx,w:S.w,hy:S.hy,k:S.k,yt:S.yt,wz:S.wz,km:S.km,room:S.room,oven:S.oven}});$('tplName').value='';save();renderTpl();tplZu();toast(`Modèle « ${n} » enregistré`);};
 $('tplL').addEventListener('click',e=>{const d=e.target.closest('[data-tdel]');if(d){S.tpl.splice(+d.dataset.tdel,1);save();renderTpl();return;}
   const g=e.target.closest('[data-tpl]');if(!g)return;const t=S.tpl[+g.dataset.tpl];S.n=t.n;S.h=t.h;S.pz={...t.pz};if(t.rec)Object.entries(t.rec).forEach(([k,v])=>{if(v!=null)S[k]=v;});const nx=tplNext(t);if(nx){S.bake=isoLocal(nx);S.bakeOwn=1;}
   save();$('tplSheet').hidden=true;document.body.classList.remove('lock');render();renderShop();setView('rezept');toast(nx?`${t.name} : ${at(nx)}`:`${t.name} appliqué, choisis une date`);});
@@ -5970,6 +6076,7 @@ window.TEMPASTO_APP={notifEvents,live:liveInfo,openCook(){if(S.cook&&!cookOpen)o
   if(nzOpenNow){nzClose();return true;}
   if(!$('menuOv').hidden){$('menuOv').hidden=true;return true;}
   if(!$('intro').hidden){$('introSkip').click();return true;}
+  if(pkZu()||tplZu())return true;
   const open=[...document.querySelectorAll('.sheet:not([hidden]),#ckSheet:not([hidden])')];
   if(open.length){open.forEach(x=>x.hidden=true);if(!cookOpen)document.body.classList.remove('lock');return true;}
   if(cookOpen)return false;

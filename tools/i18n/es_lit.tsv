@@ -897,3 +897,12 @@
 #bece18	'Imágenes del modo horneado'
 #5e56c3	'La imagen muestra el avance del tiempo previsto. No mide tu masa. Si está lista te lo dice la prueba del dedo.'
 #0dd89f	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}${WELT('start')?' foto':''}" ${WELT('start')?`style="background-image:url('img/world/${k}_start.webp')"`:''} aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Seleccionado</em></span><span class="lk-r" aria-hidden="true"></span></button>`
+#edfcbf	'Tu horno'
+#25cd40	'Tempasto ajusta el horneado y el precalentamiento a tu horno.'
+#9d764f	'¿Cómo preparas la masa?'
+#de42fa	'Tempasto tiene en cuenta la maduración del prefermento en tu horario.'
+#78ebd4	'Tu mezcla'
+#70f8c3	'Receta y ajustes'
+#e5d768	'Tiempo de fermentación'
+#7b8f4f	'Horno'
+#b37f05	`${S.h} horas`
