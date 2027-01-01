@@ -921,3 +921,6 @@
 #dd627a	`Pizza ${got+1} of ${tot}`
 #44fd54	`Starts · ${tagTxt(d,DAYL)}`
 #ef6124	`${ovenP().ut} to ${ovenP().t}.`
+#bece18	'Pictures in baking mode'
+#5e56c3	'The picture shows how much of the planned time has passed. It does not measure your dough. The poke test tells you whether it is ready.'
+#0dd89f	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}${WELT('start')?' foto':''}" ${WELT('start')?`style="background-image:url('img/world/${k}_start.webp')"`:''} aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Selected</em></span><span class="lk-r" aria-hidden="true"></span></button>`

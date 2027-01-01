@@ -892,3 +892,6 @@
 #dd627a	`Pizza ${got+1} sur ${tot}`
 #44fd54	`C’est parti · ${tagTxt(d,DAYL)}`
 #ef6124	`${ovenP().ut} à ${ovenP().t}.`
+#bece18	'Images du mode cuisson'
+#5e56c3	'L’image montre l’avancée du temps prévu. Elle ne mesure pas ta pâte. C’est le test du doigt qui te dit si elle est prête.'
+#0dd89f	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}${WELT('start')?' foto':''}" ${WELT('start')?`style="background-image:url('img/world/${k}_start.webp')"`:''} aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Sélectionné</em></span><span class="lk-r" aria-hidden="true"></span></button>`
