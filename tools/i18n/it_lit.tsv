@@ -833,3 +833,10 @@
 #c6d9d3	'Chiaro'
 #bd3370	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}" aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Selezionato</em></span><span class="lk-r" aria-hidden="true"></span></button>`
 #6556c3	'Lingua e aspetto restano invariati'
+#94e79d	'Prossimo passo'
+#68ef66	'Tutto nei tempi'
+#7de01f	'Ora tocca a te'
+#a9c2a2	'La pausa è finita.'
+#78aeea	'Si mangia'
+#1860a6	`tra ${cdLong(d-now)}`
+#e7ac84	`${x.s.wait}. Ora non devi fare nulla.`

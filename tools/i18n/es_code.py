@@ -23,7 +23,6 @@ _N={
 "${bsTxt(o)} pro Pizza":"${bsTxt(o)} por pizza</small>",
 "hrTxt=":"hrTxt=tm(bk);",
 "hr=B.":"hr=tm(B);",
-"$('stAm')":"$('stAm').textContent=dd===0||dd===1?'':'el';{const vb=$('stAm').previousSibling;if(vb&&vb.nodeType===3)vb.nodeValue=B.getHours()<17?'Comemos ':'Cenamos ';}",
 "MON=[":"MON=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];",
 "const tm=":"SKIP",
 "[['22','22–7']":"[['22','22–7'],['23','23–8'],['0','0–9'],['off','no']]",

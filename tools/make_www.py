@@ -9,7 +9,7 @@ SRCS={}
 for L in LANGS:
     SRCS[L]=os.path.join(tempfile.gettempdir(),f'tempasto-{L}.html')
     subprocess.run([sys.executable,os.path.join(root,'tools','i18n','build_lang.py'),L,SRC_DE,SRCS[L]],check=True,stdout=subprocess.DEVNULL)
-# Vorschau mit noch nicht freigegebenen Fotos: TP_FOTOS=<Ordner mit atm/ und pz/> TP_OUT=<Zielordner>. Ohne beides entsteht www/.
+# Vorschau mit noch nicht freigegebenen Fotos: TP_FOTOS=<Ordner mit pz/, pze/, world/ und living/> TP_OUT=<Zielordner>. Ohne beides entsteht www/.
 www=os.environ.get('TP_OUT') or os.path.join(root,'www'); os.makedirs(os.path.join(www,'fonts'),exist_ok=True)
 F=[('Bricolage Grotesque','bricolage-grotesque',[600,800]),('Figtree','figtree',[400,500,600,700]),('IBM Plex Mono','ibm-plex-mono',[500,600])]
 css=''
@@ -22,7 +22,7 @@ shutil.copy(os.path.join(root,'node_modules','@capacitor','core','dist','capacit
 shutil.copy(os.path.join(root,'tools','bridge.js'),os.path.join(www,'bridge.js'))
 shutil.copytree(os.path.join(root,'tempasto','img'),os.path.join(www,'img'),dirs_exist_ok=True)
 if os.environ.get('TP_FOTOS'):shutil.copytree(os.environ['TP_FOTOS'],os.path.join(www,'img'),dirs_exist_ok=True)
-FOTOS=sorted(f'{d}/{f[:-5]}' for d in('atm','pz') if os.path.isdir(os.path.join(www,'img',d)) for f in os.listdir(os.path.join(www,'img',d)) if f.endswith('.webp'))
+FOTOS=sorted(f'{d}/{f[:-5]}' for d in('pz','pze','world','living') if os.path.isdir(os.path.join(www,'img',d)) for f in os.listdir(os.path.join(www,'img',d)) if f.endswith('.webp'))
 def page(srcfile,out,lang):
     src=open(srcfile,encoding='utf-8').read()
     # Google Fonts raus, lokale Schriften rein
@@ -35,7 +35,7 @@ def page(srcfile,out,lang):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 {title}
-<style>{css}html,body{{background:#F3F4EF}}html[data-appearance=espresso],html[data-appearance=espresso] body{{background:#141311}}</style>
+<style>{css}html,body{{background:#F3F4EF}}html[data-appearance=espresso],html[data-appearance=espresso] body{{background:#1B1A17}}</style>
 <script>window.TEMPASTO_PAGES={{de:'index.html',en:'en.html',it:'it.html',fr:'fr.html',es:'es.html'}};window.TP_FOTOS={json.dumps(FOTOS)};</script>
 <script src="capacitor.js"></script>
 <script src="bridge.js"></script>

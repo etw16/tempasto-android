@@ -861,3 +861,10 @@
 #c6d9d3	'Light'
 #bd3370	`<button class="lk-o" role="radio" data-look="${k}" aria-checked="false"><span class="lk-v lk-${k}" aria-hidden="true"><i></i><b>19:00</b><s></s><u></u></span><span class="lk-t"><b>${n}</b><small>${t}</small><em>Selected</em></span><span class="lk-r" aria-hidden="true"></span></button>`
 #6556c3	'Language and appearance are kept'
+#94e79d	'Next step'
+#68ef66	'All on schedule'
+#7de01f	'Your turn now'
+#a9c2a2	'The rest is over.'
+#78aeea	'Time to eat'
+#1860a6	`in ${cdLong(d-now)}`
+#e7ac84	`${x.s.wait}. Nothing to do right now.`

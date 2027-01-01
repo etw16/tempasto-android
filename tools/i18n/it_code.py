@@ -24,7 +24,6 @@ _N={
 "${bsTxt(o)} pro Pizza":"${bsTxt(o)} a pizza</small>",
 "hrTxt=":"hrTxt=tm(bk);",
 "hr=B.":"hr=tm(B);",
-"$('stAm')":"$('stAm').textContent='';",
 "MON=[":"MON=['GEN','FEB','MAR','APR','MAG','GIU','LUG','AGO','SET','OTT','NOV','DIC'];",
 "const tm=":"SKIP",
 "[['22','22–7']":"[['22','22–7'],['23','23–8'],['0','0–9'],['off','no']]",

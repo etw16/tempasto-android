@@ -23,7 +23,6 @@ _N={
 "${bsTxt(o)} pro Pizza":"${bsTxt(o)} par pizza</small>",
 "hrTxt=":"hrTxt=tm(bk);",
 "hr=B.":"hr=tm(B);",
-"$('stAm')":"$('stAm').textContent='';",
 "MON=[":"MON=['JANV.','FÉVR.','MARS','AVR.','MAI','JUIN','JUIL.','AOÛT','SEPT.','OCT.','NOV.','DÉC.'];",
 "const tm=":"SKIP",
 "[['22','22–7']":"[['22','22–7'],['23','23–8'],['0','0–9'],['off','non']]",
