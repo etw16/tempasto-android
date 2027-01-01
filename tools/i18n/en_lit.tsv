@@ -868,3 +868,9 @@
 #78aeea	'Time to eat'
 #1860a6	`in ${cdLong(d-now)}`
 #e7ac84	`${x.s.wait}. Nothing to do right now.`
+#ade33e	`${S.h} hours · ${S.n} × ${S.w} g`
+#3ce203	`<div class="sh-k">New pizza night</div><b class="sv-z">${tm(E)}</b><p class="sv-d">${tagLang(E)}</p><div class="sh-k">What changes</div>`
+#0b8763	`${p0.n} ${p0.n===1?'pizza':'pizzas'} · ${p0.h} hours`
+#6f9df1	`<div class="in-z"><span class="st-pre">Your pizza night</span><b>${tm(B)}</b><span>${tagLang(B)} · ${S.n} ${S.n===1?'pizza':'pizzas'}</span></div>`
+#065daa	'Oven + stone'
+#231f5d	'Oven + tray'

@@ -21,7 +21,6 @@ P=[
 ("${msg==='Drehen!'?' turn':''}","${msg==='Turn!'?' turn':''}",1),
 ('aria-label="Timer stoppen"','aria-label="Stop timer"',1),
 ("${S.pantry[x.k]?'hab ich da':''}","${S.pantry[x.k]?'got it':''}",1),
-('<span class="dn">${d.getDate()}.</span>','<span class="dn">${d.getDate()}</span>',1),
 ("$('glT').textContent=b.dataset.gl;$('glB').textContent=GLOSS[b.dataset.gl]||'';",
  "{const gk=Object.keys(GLOSS).find(k=>k.toLowerCase()===b.dataset.gl.toLowerCase())||b.dataset.gl;$('glT').textContent=gk.charAt(0).toUpperCase()+gk.slice(1);$('glB').textContent=GLOSS[gk]||'';}",1),
 (")(?![A-Za-zÄÖÜäöüß])','');",")(?![A-Za-zÄÖÜäöüß])','i');",1),

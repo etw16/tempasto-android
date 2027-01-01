@@ -439,7 +439,7 @@
 #ee8a11	'toutes les étapes faites'
 #629cbc	'Terminé'
 #a2a625	'Voir'
-#6f4425	'À toi'
+#6f4425	'À faire maintenant'
 #99e75e	`Lancer ${P.R.pf.k==='biga'?'la':'le'} ${P.R.pf.n}`
 #af692c	'Sortir'
 #899ac1	'ENFOURNER'
@@ -839,3 +839,9 @@
 #78aeea	'On mange'
 #1860a6	`dans ${cdLong(d-now)}`
 #e7ac84	`${x.s.wait}. Rien à faire pour l’instant.`
+#ade33e	`${S.h} heures · ${S.n} × ${S.w} g`
+#3ce203	`<div class="sh-k">Nouvelle soirée pizza</div><b class="sv-z">${tm(E)}</b><p class="sv-d">${tagLang(E)}</p><div class="sh-k">Ce qui change</div>`
+#0b8763	`${p0.n} ${p0.n===1?'pizza':'pizzas'} · ${p0.h} heures`
+#6f9df1	`<div class="in-z"><span class="st-pre">Ta soirée pizza</span><b>${tm(B)}</b><span>${tagLang(B)} · ${S.n} ${S.n===1?'pizza':'pizzas'}</span></div>`
+#065daa	'Four + pierre'
+#231f5d	'Four + plaque'

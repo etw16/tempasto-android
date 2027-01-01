@@ -433,7 +433,7 @@
 #ee8a11	'tutti i passi fatti'
 #629cbc	'Fatto'
 #a2a625	'Vedi'
-#6f4425	'Tocca a te'
+#6f4425	'Ora tocca a te'
 #99e75e	`Prepara ${P.R.pf.k==='biga'?'la':'il'} ${P.R.pf.n}`
 #af692c	'Tira fuori'
 #899ac1	'INFORNARE'
@@ -840,3 +840,9 @@
 #78aeea	'Si mangia'
 #1860a6	`tra ${cdLong(d-now)}`
 #e7ac84	`${x.s.wait}. Ora non devi fare nulla.`
+#ade33e	`${S.h} ore · ${S.n} × ${S.w} g`
+#3ce203	`<div class="sh-k">Nuova serata pizza</div><b class="sv-z">${tm(E)}</b><p class="sv-d">${tagLang(E)}</p><div class="sh-k">Cosa cambia</div>`
+#0b8763	`${p0.n} ${p0.n===1?'pizza':'pizze'} · ${p0.h} ore`
+#6f9df1	`<div class="in-z"><span class="st-pre">La tua serata pizza</span><b>${tm(B)}</b><span>${tagLang(B)} · ${S.n} ${S.n===1?'pizza':'pizze'}</span></div>`
+#065daa	'Forno + pietra'
+#231f5d	'Forno + teglia'

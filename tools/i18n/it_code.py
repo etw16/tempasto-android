@@ -18,7 +18,6 @@ _N={
 "${msg==='Drehen!'":"${msg==='Gira!'?' turn':''}",
 'aria-label="Timer stoppen"':'aria-label="Ferma il timer"',
 "${S.pantry[x.k]?'hab ich da'":"${S.pantry[x.k]?'ce l’ho':''}",
-'<span class="dn">':'<span class="dn">${d.getDate()}</span>',
 "$('glT')":None,
 ")(?![A-Za-zÄÖÜäöüß])','');":None,
 "${bsTxt(o)} pro Pizza":"${bsTxt(o)} a pizza</small>",

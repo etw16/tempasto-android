@@ -439,7 +439,7 @@
 #ee8a11	'todos los pasos hechos'
 #629cbc	'Hecho'
 #a2a625	'Ver'
-#6f4425	'Te toca'
+#6f4425	'Te toca ahora'
 #99e75e	`Preparar ${P.R.pf.k==='biga'?'la':'el'} ${P.R.pf.n}`
 #af692c	'Sacar'
 #899ac1	'HORNEAR'
@@ -841,3 +841,9 @@
 #78aeea	'A comer'
 #1860a6	`en ${cdLong(d-now)}`
 #e7ac84	`${x.s.wait}. Ahora no tienes que hacer nada.`
+#ade33e	`${S.h} horas · ${S.n} × ${S.w} g`
+#3ce203	`<div class="sh-k">Nueva noche de pizza</div><b class="sv-z">${tm(E)}</b><p class="sv-d">${tagLang(E)}</p><div class="sh-k">Qué cambia</div>`
+#0b8763	`${p0.n} ${p0.n===1?'pizza':'pizzas'} · ${p0.h} horas`
+#6f9df1	`<div class="in-z"><span class="st-pre">Tu noche de pizza</span><b>${tm(B)}</b><span>${tagLang(B)} · ${S.n} ${S.n===1?'pizza':'pizzas'}</span></div>`
+#065daa	'Horno + piedra'
+#231f5d	'Horno + bandeja'
