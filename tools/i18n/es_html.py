@@ -1,5 +1,12 @@
 # HTML-Texte es (alt, neu)
 P=[
+('id="mvZu">Zurück<', 'id="mvZu">Volver<'),
+('id="mvGo">Teilen<', 'id="mvGo">Compartir<'),
+('So sehen deine Gäste die Speisekarte.', 'Así ven tus invitados la carta.'),
+('aria-level="3">Dein Menü<', 'aria-level="3">Tu menú<'),
+('<h2>Menüvorschau</h2>', '<h2>Vista previa del menú</h2>'),
+('alt="Menüvorschau"', 'alt="Vista previa del menú"'),
+('aria-label="Menüvorschau">', 'aria-label="Vista previa del menú">'),
 ('id="tplNeu">Aktuellen Plan speichern<', 'id="tplNeu">Guardar el plan actual<'),
 ('placeholder="Name, z. B. Freitagspizza"', 'placeholder="Nombre, p. ej. Pizza del viernes"'),
 ('aria-label="Auswahl"', 'aria-label="Selección"'),

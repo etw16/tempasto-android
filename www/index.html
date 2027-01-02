@@ -3742,6 +3742,20 @@ body:has(#mini:not([hidden])) :is(#v-pizzen,#v-einkauf,#v-mehr){padding-bottom:8
 body:has(#recSheet:not([hidden])) #pickSheet .sh-bg,body:has(#tplSheet:not([hidden])) #tplNewSheet .sh-bg{background:none!important}
 .tpl-n input{padding:0 14px!important}
 }
+@layer lp{
+/* Zwei Aktionen am Blattrand： die Hauptaktion steht immer frei über dem Textlink */
+:root:not(.gross,.mittel) .sh-in>.cta:not(#kfGeh,#kfAlt):has(+.go-later),:root:not(.gross,.mittel) .sh-in>#selTg:not([hidden]){bottom:48px!important}
+:root:is(.gross,.mittel) .sh-in>#selTg:not([hidden]),:root:is(.gross,.mittel) .sh-in>#selTg:not([hidden])+.cta{position:static!important}
+}
+@layer lp{
+.hilfe .nz-end{z-index:3!important;box-shadow:0 0 0 8px var(--bg),0 24px 0 8px var(--bg),0 -9px 0 0 var(--line)!important}
+}
+@layer lp{.mix-own .mo-r input{min-height:48px!important}}
+@layer lp{
+.mv-b{background:var(--surface)!important;border-radius:6px!important;padding:22px 0!important;margin-top:4px!important}.mv-b img{display:block!important;width:100%!important;height:auto!important}
+#mvGo.busy{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+@media (max-height:600px){#lvL{padding:2px 0 0!important}.lv .cta{margin-top:0!important}}
+}
 /* LP-ENDE */
 </style>
 
@@ -4021,6 +4035,15 @@ body:has(#recSheet:not([hidden])) #pickSheet .sh-bg,body:has(#tplSheet:not([hidd
     <div class="sh-hd"><h2 id="pkT"></h2><button class="sh-x" data-pkzu aria-label="Schließen">✕</button></div>
     <p class="sh-gr" role="heading" aria-level="3" id="pkG"></p>
     <div class="sh-in"><div id="pkB"></div><p class="lk-n" id="pkN"></p><button class="cta" data-pkzu>Übernehmen</button></div>
+  </div>
+</div>
+<div class="sheet" id="mvSheet" hidden>
+  <div class="sh-bg" data-close></div>
+  <div class="sh-pan" role="dialog" aria-modal="true" aria-label="Menüvorschau">
+    <div class="sh-hd"><h2>Menüvorschau</h2><button class="sh-x" data-close aria-label="Schließen">✕</button></div>
+    <p class="sh-gr" role="heading" aria-level="3">Dein Menü</p>
+    <p class="sh-un">So sehen deine Gäste die Speisekarte.</p>
+    <div class="sh-in"><div class="mv-b"><img id="mvImg" alt="Menüvorschau"></div><button class="cta" id="mvGo">Teilen</button><button class="go-later" id="mvZu">Zurück</button></div>
   </div>
 </div>
 <div class="sheet" id="tplNewSheet" hidden>
@@ -4524,8 +4547,10 @@ let pkWeg=null;
 const PK_K={ovOpts:['Dein Ofen','Tempasto richtet Backzeit und Vorheizen nach deinem Ofen aus.'],pfOpts:['Wie führst du den Teig?','Tempasto berücksichtigt die Reifezeit des Vorteigs in deinem Zeitplan.'],mxOpts:['Deine Mischung','']};
 function pkAuf(id,pk){pkZu();const l=pk.closest('.mrow').querySelector('.lbl2').firstChild.textContent.trim(),K=PK_K[id]||[l,''];
   pkWeg=[pk,...(id==='mxOpts'?[$('mixOwn')]:[])].map(e=>[e,e.parentNode,e.nextSibling]);pkWeg.von=document.activeElement;pkWeg.id=id;
-  $('pkT').textContent=PK_K[id]?l:'Rezept & Einstellungen';$('pkG').textContent=K[0];$('pkN').textContent=K[1];$('pkN').hidden=!K[1];pkWeg.forEach(([e])=>$('pkB').appendChild(e));pk.hidden=false;$('pickSheet').hidden=false;$('pickSheet').querySelector('.sh-in').scrollTop=0;}
-function pkZu(){if(!pkWeg)return false;const w=pkWeg;pkWeg=null;[...w].reverse().forEach(([e,p,n])=>p.insertBefore(e,n));w[0][0].hidden=true;$('pickSheet').hidden=true;pkAll();if(w.von&&w.von.isConnected)w.von.focus({preventScroll:true});return true;}
+  $('pkT').textContent=PK_K[id]?l:'Rezept & Einstellungen';$('pkG').textContent=K[0];$('pkN').textContent=K[1];$('pkN').hidden=!K[1];pkWeg.forEach(([e])=>$('pkB').appendChild(e));pk.hidden=false;$('pickSheet').hidden=false;hinten('pickSheet');$('pickSheet').querySelector('.sh-in').scrollTop=0;}
+/* Nur das oberste Blatt ist bedienbar und wird vorgelesen */
+function hinten(id){document.querySelectorAll('.sheet').forEach(x=>{x.inert=!!id&&x.id!==id;});}
+function pkZu(){if(!pkWeg)return false;const w=pkWeg;pkWeg=null;[...w].reverse().forEach(([e,p,n])=>p.insertBefore(e,n));w[0][0].hidden=true;$('pickSheet').hidden=true;hinten();pkAll();if(w.von&&w.von.isConnected)w.von.focus({preventScroll:true});return true;}
 document.addEventListener('click',e=>{if(e.target.closest('[data-pkzu]')){e.stopPropagation();pkZu();}},true);
 const PK_D={
   ytOpts:['Würfel aus dem Kühlregal','Päckchen, ein Drittel der Menge'],
@@ -5745,7 +5770,9 @@ $('mnL').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(!
 $('mnAll').onclick=()=>{mnSel=new Set(PIZZAS.map(p=>p.id));drawMenu();};
 $('mnNone').onclick=()=>{mnSel=new Set();drawMenu();};
 $('mnPlan').onclick=()=>{mnSel=new Set(PIZZAS.filter(p=>S.pz[p.id]).map(p=>p.id));drawMenu();};
-$('mnGo').onclick=async()=>{const b=$('mnGo');if(!mnSel.size||b.disabled)return;S.menuSel=PIZZAS.map(p=>p.id).filter(i=>mnSel.has(i));save();const t=b.textContent;b.disabled=true;b.classList.add('busy');b.innerHTML=`<span class="spin" aria-hidden="true"></span>Menü wird erstellt …`;const done=()=>{b.disabled=false;b.classList.remove('busy');b.textContent=t;$('menuSheet').hidden=true;document.body.classList.remove('lock');};try{await shareMenu(done);}finally{if(b.disabled)done();}};
+$('mnGo').onclick=async()=>{const b=$('mnGo');if(!mnSel.size||b.disabled)return;S.menuSel=PIZZAS.map(p=>p.id).filter(i=>mnSel.has(i));save();b.disabled=true;try{$('mvImg').src=(await menuCanvas()).toDataURL('image/png');}finally{b.disabled=false;}if($('menuSheet').hidden)return;$('menuSheet').hidden=true;$('mvSheet').hidden=false;};
+$('mvZu').onclick=()=>{$('mvSheet').hidden=true;$('menuSheet').hidden=false;};
+$('mvGo').onclick=async()=>{const b=$('mvGo');if(b.disabled)return;const t=b.textContent;b.disabled=true;b.classList.add('busy');b.innerHTML=`<span class="spin" aria-hidden="true"></span>Menü wird erstellt …`;const done=()=>{b.disabled=false;b.classList.remove('busy');b.textContent=t;$('mvSheet').hidden=true;document.body.classList.remove('lock');};try{await shareMenu(done);}finally{if(b.disabled)done();}};
 $('menuClose').onclick=()=>$('menuOv').hidden=true;
 $('pzReset').onclick=e=>{const r=e.currentTarget;if(r.dataset.sure){S.pz={};delete r.dataset.sure;r.textContent='Auswahl leeren';save();renderShop();renderSauce();toast('Alle Pizzen zurückgesetzt');}else{r.dataset.sure='1';r.textContent='Sicher? Nochmal tippen';setTimeout(()=>{if(r.dataset.sure){delete r.dataset.sure;r.textContent='Auswahl leeren';}},3000);}};
 $('v-pizzen').addEventListener('click',e=>{if(e.target.closest('[data-aus]')){$('pzPill').click();return;}const zg=e.target.closest('[data-zeig]');if(zg){pzListe(0,zg.dataset.zeig);return;}if(e.target.closest('#pzL [data-f]')){S.pzf='alle';save();renderShop();return;}const od=e.target.closest('[data-owndel]');if(od){if(od.dataset.sure){S.own=(S.own||[]).filter(x=>x.id!==od.dataset.owndel);delete S.pz[od.dataset.owndel];syncOwn();save();renderShop();renderSauce();toast('Pizza gelöscht');}else{od.dataset.sure='1';{const t0=od.textContent,o2=od;o2.textContent='Sicher? Nochmal tippen';setTimeout(()=>{if(o2.dataset.sure){delete o2.dataset.sure;o2.textContent=t0;}},3000);}}return;}const pb=e.target.closest('[data-pz]');if(pb)pzTap(pb);});
@@ -5984,7 +6011,7 @@ document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList
 
 /* Barrierefreiheit: Fokus bleibt im offenen Fenster, beim Öffnen auf das erste Bedienelement */
 (function(){const SEL='button:not([disabled]),a[href],input:not([type=hidden]):not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
-  const topDlg=()=>{for(const q of ['#glSheet:not([hidden]) .sh-pan','#nzo:not([hidden])','#menuOv:not([hidden])','#ckSheet:not([hidden])']){const e=document.querySelector(q);if(e)return e;}const sh=[...document.querySelectorAll('.sheet:not([hidden]) .sh-pan')].pop();if(sh)return sh;return document.querySelector('#intro:not([hidden])');};
+  const topDlg=()=>{for(const q of ['#glSheet:not([hidden]) .sh-pan','#nzo:not([hidden])','#menuOv:not([hidden])','#ckSheet:not([hidden])']){const e=document.querySelector(q);if(e)return e;}const sh=[...document.querySelectorAll('.sheet:not([hidden]):not([inert]) .sh-pan')].pop();if(sh)return sh;return document.querySelector('#intro:not([hidden])');};
   document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=topDlg();if(!d)return;const f=[...d.querySelectorAll(SEL)].filter(x=>x.offsetParent&&!x.closest('[hidden]'));if(!f.length)return;const a=f[0],z=f[f.length-1],cur=document.activeElement;
     if(e.shiftKey&&(cur===a||!d.contains(cur))){e.preventDefault();z.focus();}else if(!e.shiftKey&&(cur===z||!d.contains(cur))){e.preventDefault();a.focus();}});
   new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(el.hidden||!(el.classList.contains('sheet')||['nzo','intro','ckSheet','menuOv'].includes(el.id)))continue;
@@ -6001,8 +6028,8 @@ function renderTpl(){const L=S.tpl||[];
   if($('tplSum'))$('tplSum').textContent=L.length?`${L.length}`:'';
   $('tplL').innerHTML=L.length?L.map((t,i)=>{const nx=tplNext(t);return `<div class="tpl-r"><button class="tpl-go" data-tpl="${i}"><b>${escH(t.name)}</b><span>${DAYL[t.wd]} ${String(t.hh).padStart(2,'0')}:${String(t.mm).padStart(2,'0')} · ${t.n} ${t.n===1?'Pizza':'Pizzen'} · ${t.h} h</span><small>${nx?'nächster Termin: '+at(nx):'kein passender Termin in 2 Wochen'}</small></button><button class="tpl-x" data-tdel="${i}" aria-label="Vorlage löschen">✕</button></div>`;}).join(''):'<p class="small muted">Noch keine Vorlage. Plan einstellen, Namen eingeben, speichern.</p>';
   const b=new Date(S.bake);$('tplHint').textContent=`Gespeichert wird: ${DAYL[b.getDay()]} ${tm(b)} · ${S.n} ${S.n===1?'Teigling':'Teiglinge'} · ${S.h} h · Pizzen und Rezept.`;}
-function tplAuf(){renderTpl();$('tplWas').innerHTML=[['Teiglinge',`${S.n} × ${S.w} g`],['Gehzeit',`${S.h} Stunden`],['Ofen',ovenP().n||OVENS[S.oven||'gas'].n],['Hydration',`${S.hy} %`]].map(([a,b])=>`<div class="mrow"><span class="lbl2">${a}</span><b class="mg">${b}</b></div>`).join('');$('tplNewSheet').hidden=false;document.body.classList.add('lock');}
-function tplZu(){if($('tplNewSheet').hidden)return false;$('tplNewSheet').hidden=true;if(!cookOpen&&$('tplSheet').hidden)document.body.classList.remove('lock');return true;}
+function tplAuf(){renderTpl();$('tplWas').innerHTML=[['Teiglinge',`${S.n} × ${S.w} g`],['Gehzeit',`${S.h} Stunden`],['Ofen',ovenP().n||OVENS[S.oven||'gas'].n],['Hydration',`${S.hy} %`]].map(([a,b])=>`<div class="mrow"><span class="lbl2">${a}</span><b class="mg">${b}</b></div>`).join('');$('tplNewSheet').hidden=false;hinten('tplNewSheet');document.body.classList.add('lock');}
+function tplZu(){if($('tplNewSheet').hidden)return false;$('tplNewSheet').hidden=true;hinten();if(!cookOpen&&$('tplSheet').hidden)document.body.classList.remove('lock');return true;}
 $('tplNeu').onclick=tplAuf;document.querySelectorAll('[data-tplzu]').forEach(b=>b.onclick=tplZu);
 $('tplAdd').onclick=()=>{const n=cleanName($('tplName').value);if(!n){$('tplName').focus();return;}const b=new Date(S.bake);S.tpl=S.tpl||[];S.tpl.push({name:n,wd:b.getDay(),hh:b.getHours(),mm:b.getMinutes(),n:S.n,h:S.h,pz:{...S.pz},rec:{mix:S.mix,mixOwn:S.mixOwn,otx:S.otx,bsx:S.bsx,w:S.w,hy:S.hy,k:S.k,yt:S.yt,wz:S.wz,km:S.km,room:S.room,oven:S.oven}});$('tplName').value='';save();renderTpl();tplZu();toast(`Vorlage „${n}“ gespeichert`);};
 $('tplL').addEventListener('click',e=>{const d=e.target.closest('[data-tdel]');if(d){S.tpl.splice(+d.dataset.tdel,1);save();renderTpl();return;}
